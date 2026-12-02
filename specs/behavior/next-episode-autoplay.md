@@ -262,8 +262,9 @@ Autoplay stops after a run of episodes nobody touched
 ([app#1231](https://github.com/viptv-org/app/issues/1231)).
 
 - **Input** is any key going down (remote, D-pad, keyboard), a touch or
-  pointer press, or a scroll, anywhere in the player or its panels. Input
-  resets the run. Starting an episode by hand also resets it; a source retry
+  pointer press, or a scroll, anywhere in the app: the player, its panels
+  and menus, the Sources picker and every other overlay. Pointer movement
+  alone is not input. Input resets the run. Starting an episode by hand also resets it; a source retry
   of the same episode does not.
 - **The run** counts episodes started by a countdown that reached 0. The
   primary action, Next and the TV pill are input, so they never count.
@@ -276,7 +277,8 @@ Autoplay stops after a run of episodes nobody touched
   episode's still (landscape art, else poster) under a black scrim from 62 %
   at the top to 88 % at the bottom. Centred: `Are you still watching
   [Series]?` (`Are you still watching?` when the series name is unknown), the
-  next episode as `S[s] E[e] · [Episode title]` in secondary text, then
+  next episode as `Up next · S[s] E[e] · [Episode title]` in secondary text,
+  then
   **Continue watching** (primary, initial focus) and **Back to the show**.
   - TV (1920 reference): heading 52/59.8 bold, −1.04 tracking, at most 2
     lines in a 1200 column; episode line 26/37.7; 20 spacer; actions 72 high,
@@ -357,7 +359,7 @@ plays on its own"), is retired.
 | Setting description | `Plays the next episode after a 10-second countdown. Applies to this device.` |
 | Phone settings group | `Next episode` |
 | Still-watching heading | `Are you still watching [Series]?` |
-| Still-watching episode line | `S[s] E[e] · [Episode title]` |
+| Still-watching episode line | `Up next · S[s] E[e] · [Episode title]` |
 | Still-watching actions | `Continue watching`, `Back to the show` |
 | Still-watching setting | `Ask if I’m still watching` |
 | Still-watching values | `Off`, `After 2 episodes`, `After 3 episodes`, `After 5 episodes` |
