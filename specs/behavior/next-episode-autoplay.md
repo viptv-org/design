@@ -296,8 +296,7 @@ Autoplay stops after a run of episodes nobody touched
 ## Setting: Ask if I’m still watching
 
 - Label `Ask if I’m still watching`, description `Stops autoplay after this
-  many episodes, or 90 minutes, without a button press. Applies to this
-  device.` Values `Off`, `After 2 episodes`, `After 3 episodes` (default),
+  many episodes or 90 minutes without input.` Values `Off`, `After 2 episodes`, `After 3 episodes` (default),
   `After 5 episodes`. `Off` never asks.
 - Per device, in the same record as **Autoplay next episode**; a record
   without the value reads as 3.
