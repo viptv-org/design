@@ -68,10 +68,10 @@ needs to say, including a request to update the server.
 ## When the app checks
 
 1. **Automatically:** on launch and on every return to the app once 10 minutes
-   have passed since the last check, and at most once an hour when the
-   connected server changes and when the player closes. The last check is
-   remembered across restarts. The check is quiet: no spinner and no error
-   dialog.
+   have passed since the last check, and at most once an hour while the app
+   stays open, when the connected server changes and when the player closes.
+   The last check is remembered across restarts. The check is quiet: no
+   spinner and no error dialog.
 2. **On demand:** from **Settings › About VIPTV**, any time; it skips both
    limits.
 
@@ -458,8 +458,9 @@ it: they do not install themselves.
     the app stays usable, every return to the app shows it again, and a later
     check that finds no newer build clears it.
 16. **AND-APP-UPDATE-16:** launch and a return to the app check when 10 minutes
-    have passed since the last check, and the other automatic checks at most
-    once an hour; the last check survives a restart; a return while the player
+    have passed since the last check, the app checks again each hour it stays
+    open outside the player, and the other automatic checks run at most once
+    an hour; the last check survives a restart; a return while the player
     is open does not check; `Check for updates` always checks; a failed check
     does not start either limit, is retried on the next return, and leaves a
     downloaded or downloading build in place without showing an error.
