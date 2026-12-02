@@ -1,5 +1,12 @@
 # Design changes
 
+## 2026-12-02 — Settings values show in full
+
+A [dropdown chip](viptv-design-system/components.md#2-chips-and-segmented-controls)
+no longer caps at 280 or ellipsizes: it wraps in a column and stays on one line
+at full width in a scrolling filter strip. A settings row value wraps
+end-aligned instead of being cut ([settings rows](viptv-design-system/components.md#5-selection-and-settings-rows), [app#1234](https://github.com/viptv-org/app/issues/1234)).
+
 ## 2026-11-23 — Downloads for offline playback
 
 [DOWNLOADS-001](specs/behavior/downloads.md) downloads an episode, a season,
