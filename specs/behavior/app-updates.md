@@ -6,7 +6,7 @@ except the planned future feed source noted under [Availability](#availability).
 Source revision:
 app `62e0c949`, `updates/AppUpdatePrompt.kt` (prompt banner and TV card, About
 status and action labels), `updates/AppUpdater.kt` (check, download and install
-states), `updates/UpdatePolicy.kt` (hourly limit, prompt and Back rules,
+states), `updates/UpdatePolicy.kt` (check limits, prompt and Back rules,
 last-check labels), `updates/UpdateFeed.kt` (feed), `updates/AppUpdatingScreen.kt`
 (Updating screen and **Updated to** notice),
 `androidMain/updates/AndroidAppUpdatePlatform.kt` and
@@ -67,15 +67,17 @@ needs to say, including a request to update the server.
 
 ## When the app checks
 
-1. **Automatically:** on launch and on every return to the app, at most once an
-   hour, and also when the connected server changes and when the player closes.
-   The hour is remembered across restarts. The check is quiet: no spinner and no
-   error dialog.
-2. **On demand:** from **Settings › About VIPTV**, any time; it skips the hour.
+1. **Automatically:** on launch and on every return to the app once 10 minutes
+   have passed since the last check, and at most once an hour while the app
+   stays open, when the connected server changes and when the player closes.
+   The last check is remembered across restarts. The check is quiet: no
+   spinner and no error dialog.
+2. **On demand:** from **Settings › About VIPTV**, any time; it skips both
+   limits.
 
-- A check never runs while the player is open; a due check runs when the player
-  closes or the app next returns.
-- Only a check that reached the feed starts the hour. A failed check is retried
+- A check never runs while the player is open, a return to the player
+  included; a due check runs when the player closes or the app next returns.
+- Only a check that reached the feed starts the limits. A failed check is retried
   on the next return.
 - A quiet check that fails keeps a build that is already downloaded or
   downloading, and shows no error. The failure line appears in About only when
@@ -149,9 +151,9 @@ part is:
 - **TV:** one row whose label is that action, whose subtitle is the status line
   and whose trailing value is the last-check line. Activating the row checks, or
   installs when a build is offered. The **Version** row opens the Build panel,
-  which reads `Updates come from the server you are signed in to. VIPTV checks at
-  most once an hour, never while you watch, downloads a new build quietly and
-  asks before installing it.`
+  which reads `Updates come from the server you are signed in to. VIPTV checks
+  when you open the app or come back to it, never while you watch, downloads a
+  new build quietly and asks before installing it.`
 - A build with updates off (the QA torrent build) shows no update line and no
   action; its Build panel reads `Experimental native build. There is no update
   check in this build: updates are installed with a new build.`
@@ -455,7 +457,10 @@ it: they do not install themselves.
     longer supported.` and **`Install`** · **`Later`**; `Later` dismisses it and
     the app stays usable, every return to the app shows it again, and a later
     check that finds no newer build clears it.
-16. **AND-APP-UPDATE-16:** automatic checks run at most once an hour and the hour
-    survives a restart; `Check for updates` always checks; a failed check does
-    not start the hour, is retried on the next return, and leaves a downloaded
-    or downloading build in place without showing an error.
+16. **AND-APP-UPDATE-16:** launch and a return to the app check when 10 minutes
+    have passed since the last check, the app checks again each hour it stays
+    open outside the player, and the other automatic checks run at most once
+    an hour; the last check survives a restart; a return while the player
+    is open does not check; `Check for updates` always checks; a failed check
+    does not start either limit, is retried on the next return, and leaves a
+    downloaded or downloading build in place without showing an error.
