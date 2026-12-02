@@ -256,6 +256,57 @@ Hover and the initial focus placement do not cancel. A dismissed panel stays
 closed until the media ends again. Seeking back and reaching the end again
 opens a new panel, with a new countdown if the setting is on.
 
+## Are you still watching?
+
+Autoplay stops after a run of episodes nobody touched
+([app#1231](https://github.com/viptv-org/app/issues/1231)).
+
+- **Input** is any key going down (remote, D-pad, keyboard), a touch or
+  pointer press, or a scroll, anywhere in the app: the player, its panels
+  and menus, the Sources picker and every other overlay. Pointer movement
+  alone is not input. Input resets the run. Starting an episode by hand also resets it; a source retry
+  of the same episode does not.
+- **The run** counts episodes started by a countdown that reached 0. The
+  primary action, Next and the TV pill are input, so they never count.
+- **The check** runs when a countdown would start. With the setting on, it
+  asks instead of counting down when the run has reached the setting's number
+  of episodes (default 3), or when 90 minutes have passed since the last
+  input, whichever comes first. With 3, three episodes autoplay and the
+  fourth waits.
+- **The prompt** replaces the end panel, full screen over the next
+  episode's still (landscape art, else poster) under a black scrim from 62 %
+  at the top to 88 % at the bottom. Centred: `Are you still watching
+  [Series]?` (`Are you still watching?` when the series name is unknown), the
+  next episode as `Up next · S[s] E[e] · [Episode title]` in secondary text,
+  then
+  **Continue watching** (primary, initial focus) and **Back to the show**.
+  - TV (1920 reference): heading 52/59.8 bold, −1.04 tracking, at most 2
+    lines in a 1200 column; episode line 26/37.7; 20 spacer; actions 72 high,
+    32 side padding, 16 gap, the second a glass action.
+  - Phone, desktop and web: heading 24/30 bold below 560 wide, 30/36 from
+    560; episode line 15; actions 48 high, radius 12, 20 side padding,
+    15 bold. Below 560 wide the actions stack full width with 10 gap; from
+    560 they sit in a row with 12 gap. The column is at most 560 (stacked)
+    or 760 wide.
+- **Continue watching** plays the next episode through the primary action's
+  path and starts a new run. **Back to the show**, Back and Escape close the
+  player. Nothing starts while the prompt is open.
+- The episode that ended keeps the position it reached; the next episode has
+  no progress until it plays. Streamed, downloaded and offline playback
+  behave the same.
+
+## Setting: Ask if I’m still watching
+
+- Label `Ask if I’m still watching`, description `Stops autoplay after this
+  many episodes or 90 minutes without input.` Values `Off`, `After 2 episodes`, `After 3 episodes` (default),
+  `After 5 episodes`. `Off` never asks.
+- Per device, in the same record as **Autoplay next episode**; a record
+  without the value reads as 3.
+- Placement: on TV the row after `Autoplay next episode`, opening the value
+  list; on phone a row in the `Next episode` group with the description
+  under the group, opening a choice dialog; on desktop and web a select under
+  the autoplay switch with the description below it.
+
 ## Setting: Autoplay next episode
 
 - Label `Autoplay next episode`, description
@@ -307,6 +358,11 @@ plays on its own"), is retired.
 | Setting | `Autoplay next episode` |
 | Setting description | `Plays the next episode after a 10-second countdown. Applies to this device.` |
 | Phone settings group | `Next episode` |
+| Still-watching heading | `Are you still watching [Series]?` |
+| Still-watching episode line | `Up next · S[s] E[e] · [Episode title]` |
+| Still-watching actions | `Continue watching`, `Back to the show` |
+| Still-watching setting | `Ask if I’m still watching` |
+| Still-watching values | `Off`, `After 2 episodes`, `After 3 episodes`, `After 5 episodes` |
 
 The phone panel has no footnote.
 
@@ -401,6 +457,11 @@ reduced motion the visible number is the only progress.
     fail to start. The fallback notice and the next ranked row appear as in
     any Best match start, and the third failure returns to the picker with the
     `Didn’t start` labels.
+15. **PLAY-NEXT-AUTOPLAY-15:** with the setting at 3, three countdowns play
+    three episodes with no input and the fourth end shows the prompt with
+    nothing playing; an input in between restarts the run; Continue watching
+    plays the next episode; `Off` never asks; 90 minutes without input asks
+    at the next end; on TV Continue watching has focus.
 
 ## Unknowns
 
