@@ -1,5 +1,12 @@
 # Design changes
 
+## 2026-12-02 — Update check on returning to the app
+
+Android checks for an app update on launch and on every return to the app once
+10 minutes have passed since the last check, never while the player is open.
+Other automatic checks keep the hourly limit, and the TV Build panel says when
+VIPTV checks ([AND-APP-UPDATE-001](specs/behavior/app-updates.md)).
+
 ## 2026-12-02 — Settings values show in full
 
 A [dropdown chip](viptv-design-system/components.md#2-chips-and-segmented-controls)

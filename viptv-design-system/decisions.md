@@ -252,7 +252,8 @@ long-press menus; missing art fills the 2:3 frame.
 
 The 2026-10-11 owner request lets installed Android builds update themselves
 from the server they are signed in to: a quiet check on launch and on each
-return to the app at most once an hour, a quiet download verified against the
+return to the app once 10 minutes have passed since the last check (other
+automatic checks at most once an hour), a quiet download verified against the
 feed, a prompt per version, and Check for updates inside About VIPTV. Nothing
 checks, prompts or installs in the player, and a download pauses while it is
 open. There is one channel and no backend version contract; the feed's notes
