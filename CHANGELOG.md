@@ -1,5 +1,13 @@
 # Design changes
 
+## 2026-12-03 — Let VIPTV reopen after updates on TV
+
+The first app update on Android TV 10 and newer without "Display over other
+apps" adds one step to the Updating screen: **Let VIPTV reopen after updates**
+with **Open settings** · **Skip**. Either choice continues the install and the
+step never shows again; a TV that allows it reopens by itself after each
+update ([AND-APP-UPDATE-001](specs/behavior/app-updates.md), [app#1249](https://github.com/viptv-org/app/issues/1249)).
+
 ## 2026-12-03 — Ask before downloading an app update
 
 An Android update check fetches only the feed. The prompt reads **Update

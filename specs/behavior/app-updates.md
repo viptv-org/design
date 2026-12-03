@@ -240,7 +240,25 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
      `On Fire TV, open Settings › My Fire TV › Developer options › Install
      unknown apps, turn on VIPTV, then come back.`
      with buttons **`Try again`** · **`Later`**.
-2. **Install.** The **Updating screen** covers the app while the APK goes into
+2. **Reopen (TV, once).** On Android TV and Google TV running Android 10 or
+   newer, where VIPTV doesn't hold "Display over other apps" and the device
+   has that setting screen, the first install shows one more step on the
+   Updating screen: title **`Let VIPTV reopen after updates`**, description
+   `Allow VIPTV to display over other apps in the screen that opens, then come
+   back. VIPTV then opens by itself after each update.`, line
+   `The update continues when you come back.` and buttons
+   **`Open settings`** · **`Skip`**. `Open settings` opens the system
+   "Display over other apps" screen for VIPTV and the install continues as
+   soon as the viewer comes back, allowed or not. `Skip` continues the
+   install in the same frame. Either choice is remembered and the step never
+   shows again; Back is **`Later`** as on the permission step and asks again
+   next time. The step comes after the install permission, never shows while
+   the player is open, and a phone or tablet never shows it (their
+   notification reopens VIPTV). A Fire TV without that screen (reported for
+   Fire OS 8, which blocks the permission) skips the step and keeps
+   `Open it again from your apps.`; Fire OS 7 and older reopen by themselves. The owner, 2026-12-03: "also it does not re
+   open after the install".
+3. **Install.** The **Updating screen** covers the app while the APK goes into
    Android's installer session, and stays up behind Android's confirmation and
    the replacement of the process ([below](#updating-screen)). Then VIPTV
    comes back on its own, still signed in with settings and progress kept,
@@ -261,7 +279,7 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
      out of its notification panel, so without "Display over other apps" the
      TV lands on its home screen and the viewer opens VIPTV from their apps.
    The owner, 2026-12-03: "also it does not re open after the install".
-3. **Failure.** **`Couldn't update VIPTV`** with one description and
+4. **Failure.** **`Couldn't update VIPTV`** with one description and
    **`Try again`**, plus the prompt's dismiss action (**`Later`**):
    - Android rejected the install: `Android didn't install the update.`
    - the verified file changed on disk before the write: the prompt says
@@ -316,6 +334,7 @@ write got and what happens next.
 | The session is committed and Android shows its confirmation, or is already replacing the process | **`Updating VIPTV to {version}…`** | `Confirm the update in the dialog Android is showing.` | Indeterminate bar, no percent | same restart line | none |
 | Android needs "Install unknown apps" | **`Allow updates`** | `Allow VIPTV to install apps in the screen that opens, then come back to finish the update.` | none | `The update continues by itself when you come back.` | **`Open settings`** · **`Later`** |
 | The same permission step where the device has no such setting screen (some Fire TV models) | **`Allow updates`** | `On Fire TV, open Settings › My Fire TV › Developer options › Install unknown apps, turn on VIPTV, then come back.` | none | same line | **`Try again`** · **`Later`** |
+| TV, once: VIPTV can't reopen itself and the device has the "Display over other apps" screen | **`Let VIPTV reopen after updates`** | `Allow VIPTV to display over other apps in the screen that opens, then come back. VIPTV then opens by itself after each update.` | none | `The update continues when you come back.` | **`Open settings`** · **`Skip`** |
 
 - `{version}` is the offered build's `versionName`, for example
   `0.1.1301+a1b2c3d`; the title uses the single-character ellipsis `…`.
@@ -328,7 +347,7 @@ write got and what happens next.
   installer owns the decision at that point.
 - The layout has no other text: no step counter, no download speed, no
   remaining time, no cancel action. There is no empty or disabled state: the
-  screen is either writing, confirming, or asking for the permission.
+  screen is either writing, confirming, or asking for a permission.
 
 ### Progress
 
@@ -343,7 +362,7 @@ download, whose progress the prompt showed.
   replacement are no longer measurable.
 - A feed with no usable size (`size` 0) shows the indeterminate bar from the
   start and never shows a percent.
-- The permission step shows no bar at all.
+- The permission and reopen steps show no bar at all.
 
 ### Layout
 
@@ -361,6 +380,7 @@ the board:
 | Bar | column width × 6, `color.accent.default` on `color.surface.2`, rounded | 760 × scale wide, 8 × scale tall |
 | Line under the bar | `bodySmall`, `color.text.tertiary`, centred | 24 × scale, 34 × scale line height, centred |
 | Actions (permission step) | **`Later`** (`color.text.secondary`) then the primary (`color.accent.default`, semibold), 8 apart, centred, no container | 48 × scale below the line: primary 320 × 80 × scale, **`Later`** 200 × 80 × scale, 16 × scale apart |
+| Actions (reopen step, TV only) | — | the same row: **`Open settings`** 320 × 80 × scale, **`Skip`** 200 × 80 × scale |
 
 The colours above are the design-system roles the implementation draws from
 (`color.bg`, the surface, text and accent roles; the raised surfaces are
@@ -384,11 +404,15 @@ TV size.
   D-pad press cannot reach the page behind it. On the permission step the
   primary action (**`Open settings`**, or **`Try again`** on Fire TV) takes
   focus **700 ms** after the screen appears, so the OK press that chose Install
-  cannot also open the system screen; **`Later`** is one step away.
+  cannot also open the system screen; **`Later`** is one step away. The
+  reopen step does the same with **`Open settings`** and **`Skip`**, and
+  focus moves to it again 700 ms after the permission step hands over.
 - **Back:** while the APK is being written and once the session is committed,
   Back does nothing — Android cannot cancel the install at that point. On the
   permission step Back is **`Later`**: it leaves the screen, puts that version
-  off until the app restarts and never reaches the page behind the cover.
+  off until the app restarts and never reaches the page behind the cover. On
+  the reopen step Back is the same **`Later`** and the step asks again on the
+  next install.
 - No long-press, repeat or hold does anything on this screen.
 
 ### Failure and recovery
@@ -400,6 +424,8 @@ TV size.
 | The viewer cancels Android's confirmation | The screen goes away, the page returns and no prompt is shown for that version until the app restarts. |
 | The viewer leaves the app (Home) during the confirmation | Nothing is drawn on return: the app comes back with the update ready and the prompt's **`Install`** again, and a new press starts a fresh session, because Android never gave that session an answer. |
 | The viewer chooses **`Later`** (or Back) on the permission step | The screen goes away and that version is not offered again until the app restarts. |
+| The reopen step's settings screen doesn't open | The install continues at once, as after **`Skip`**. |
+| The player opens while the reopen step is up | The step goes away without being remembered; the prompt offers **`Install`** again after playback. |
 
 ### Timing
 
@@ -409,6 +435,8 @@ TV size.
 | Percent and bar | one update per 64 KiB chunk written into the session |
 | Bar becomes indeterminate | when the session is committed, before Android's confirmation appears |
 | TV permission-step focus | 700 ms after the screen appears |
+| TV reopen-step focus | 700 ms after the step appears |
+| **`Skip`** | the Updating screen's writing state in the same frame |
 | **`Updated to {version}`** | shown after the relaunch for 6 s, then removed; a second announcement restarts the 6 s |
 
 ### Accessibility
@@ -535,3 +563,13 @@ it: they do not install themselves.
     on; when it finishes the prompt returns as **`Update ready`** with
     **`Install`** · **`Later`**. **`Cancel`** stops it, installs nothing and
     hides the prompt for that version until the app restarts.
+20. **AND-APP-UPDATE-20:** on Android TV 10 or newer without "Display over
+    other apps", the first **`Install`** shows **`Let VIPTV reopen after
+    updates`** with **`Open settings`** · **`Skip`** (after **`Allow updates`**
+    when that is needed too). **`Open settings`** opens the system screen and
+    the install continues on return; allowed, the Updating screen says
+    `VIPTV restarts by itself when the update is installed.` and the new build
+    opens by itself. **`Skip`** shows the writing state at once. Neither shows
+    the step again; Back puts the version off and asks again next time. A
+    phone, Android 9 and older, a TV that already allows it and a Fire TV
+    without the screen never see it, and it never shows over the player.

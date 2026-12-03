@@ -276,6 +276,13 @@ open after the install": Android 10 and newer block an app from reopening
 itself after an update, so VIPTV posts a **VIPTV updated** notification that
 opens it; Android 9 and older still reopen it directly.
 
+A Google TV never surfaces that notification, but a build holding "Display
+over other apps" reopens by itself there ([app#1249](https://github.com/viptv-org/app/issues/1249)).
+So the first install on Android TV 10 and newer asks once, on the Updating
+screen, with **Open settings** · **Skip**: skippable because the update must
+not depend on it, remembered because a permission prompt on every update is
+noise. Phones keep the notification and get no step.
+
 ## Updating screen while Android installs (AND-APP-UPDATE-001)
 
 Recorded 2026-10-28 with the 2026-10-28 request
