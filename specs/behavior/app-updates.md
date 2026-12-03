@@ -244,12 +244,14 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
    newer, where VIPTV doesn't hold "Display over other apps" and the device
    has that setting screen, the first install shows one more step on the
    Updating screen: title **`Let VIPTV reopen after updates`**, description
-   `Allow VIPTV to display over other apps in the screen that opens, then come
-   back. VIPTV then opens by itself after each update.`, line
+   `In the screen that opens, find VIPTV and turn it on, then come back. VIPTV
+   then opens by itself after each update.`, line
    `The update continues when you come back.` and buttons
    **`Open settings`** · **`Skip`**. `Open settings` opens the system
-   "Display over other apps" screen for VIPTV and the install continues as
-   soon as the viewer comes back, allowed or not. `Skip` continues the
+   "Display over other apps" screen; Android TV shows it as a side panel that
+   lists every app, not VIPTV's own page, hence "find VIPTV". The install
+   continues as soon as the viewer comes back, allowed or not, including from
+   a panel that only paused VIPTV (the same holds for **`Allow updates`**). `Skip` continues the
    install in the same frame. Either choice is remembered and the step never
    shows again; Back is **`Later`** as on the permission step and asks again
    next time. The step comes after the install permission, never shows while
@@ -334,7 +336,7 @@ write got and what happens next.
 | The session is committed and Android shows its confirmation, or is already replacing the process | **`Updating VIPTV to {version}…`** | `Confirm the update in the dialog Android is showing.` | Indeterminate bar, no percent | same restart line | none |
 | Android needs "Install unknown apps" | **`Allow updates`** | `Allow VIPTV to install apps in the screen that opens, then come back to finish the update.` | none | `The update continues by itself when you come back.` | **`Open settings`** · **`Later`** |
 | The same permission step where the device has no such setting screen (some Fire TV models) | **`Allow updates`** | `On Fire TV, open Settings › My Fire TV › Developer options › Install unknown apps, turn on VIPTV, then come back.` | none | same line | **`Try again`** · **`Later`** |
-| TV, once: VIPTV can't reopen itself and the device has the "Display over other apps" screen | **`Let VIPTV reopen after updates`** | `Allow VIPTV to display over other apps in the screen that opens, then come back. VIPTV then opens by itself after each update.` | none | `The update continues when you come back.` | **`Open settings`** · **`Skip`** |
+| TV, once: VIPTV can't reopen itself and the device has the "Display over other apps" screen | **`Let VIPTV reopen after updates`** | `In the screen that opens, find VIPTV and turn it on, then come back. VIPTV then opens by itself after each update.` | none | `The update continues when you come back.` | **`Open settings`** · **`Skip`** |
 
 - `{version}` is the offered build's `versionName`, for example
   `0.1.1301+a1b2c3d`; the title uses the single-character ellipsis `…`.
