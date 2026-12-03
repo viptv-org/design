@@ -265,6 +265,17 @@ viewer keep using it. GitHub Releases is the planned future source (owner
 decision 2026-10-27).
 See the [app updates contract](../specs/behavior/app-updates.md).
 
+The 2026-12-03 owner request ([app#1245](https://github.com/viptv-org/app/issues/1245)):
+"Instead it shouldbe like hey a download is avaliable then once they accept it,
+then it would download. Rn it seems like its dowonloading in the background
+which isnt good if they are on a limited connection". A check now fetches only
+the feed and the prompt asks first, with the download size; **Update** starts
+the download with progress on the prompt and in About, and a finished accepted
+download goes straight to the install. The same request, "also it does not re
+open after the install": Android 10 and newer block an app from reopening
+itself after an update, so VIPTV posts a **VIPTV updated** notification that
+opens it; Android 9 and older still reopen it directly.
+
 ## Updating screen while Android installs (AND-APP-UPDATE-001)
 
 Recorded 2026-10-28 with the 2026-10-28 request

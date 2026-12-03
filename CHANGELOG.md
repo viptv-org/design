@@ -1,5 +1,15 @@
 # Design changes
 
+## 2026-12-03 — Ask before downloading an app update
+
+An Android update check fetches only the feed. The prompt reads **Update
+available** with the download size and **Update** · **Later**; nothing downloads
+until **Update**, which shows the download's progress on the prompt (**Hide** ·
+**Cancel**) and in About, then installs when it finishes. After the install
+VIPTV reopens by itself on Android 9 and older; Android 10 and newer get a
+**VIPTV updated** notification that opens it
+([AND-APP-UPDATE-001](specs/behavior/app-updates.md), [app#1245](https://github.com/viptv-org/app/issues/1245)).
+
 ## 2026-12-02 — Update check on returning to the app
 
 Android checks for an app update on launch and on every return to the app once
