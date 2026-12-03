@@ -248,12 +248,18 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
    - Android 9 and older (Fire OS 7 and earlier) let the new build open itself:
      it reopens at once on a fresh task.
    - Android 10 and newer block an app from opening itself from the background,
-     and the installer's status callback is blocked the same way. If VIPTV has
-     not opened two seconds after the update, a heads-up notification
-     **`VIPTV updated`** · `Tap to open VIPTV {version}.` opens it, with a
-     full-screen intent where Android allows one. On Android 13 and newer it
-     needs the notification permission; without it the viewer opens VIPTV from
-     their apps. Opening VIPTV clears the notification.
+     and the installer's status callback is blocked the same way, unless VIPTV
+     holds "Display over other apps" (often granted to sideloads on Fire OS):
+     then it reopens at once as above.
+   - Otherwise, if VIPTV has not opened two seconds after the update, a
+     heads-up notification **`VIPTV updated`** · `Tap to open VIPTV
+     {version}.` opens it, with a full-screen intent where Android allows one.
+     On Android 13 and newer it needs the notification permission; without it
+     the viewer opens VIPTV from their apps. Opening VIPTV clears the
+     notification.
+   - TV: Google TV posts that notification but shows no heads-up and leaves it
+     out of its notification panel, so without "Display over other apps" the
+     TV lands on its home screen and the viewer opens VIPTV from their apps.
    The owner, 2026-12-03: "also it does not re open after the install".
 3. **Failure.** **`Couldn't update VIPTV`** with one description and
    **`Try again`**, plus the prompt's dismiss action (**`Later`**):
@@ -313,10 +319,11 @@ write got and what happens next.
 
 - `{version}` is the offered build's `versionName`, for example
   `0.1.1301+a1b2c3d`; the title uses the single-character ellipsis `…`.
-- On Android 10 and newer, which block the reopen, the line under the bar reads
-  `VIPTV closes when the update is installed. Open it again from the
-  notification or your apps.` instead of the restart line. Android 9 and older
-  show the restart line.
+- Where VIPTV cannot reopen itself (Android 10 and newer without "Display
+  over other apps"), the line under the bar reads `VIPTV closes when the update
+  is installed. Open it again from the notification or your apps.` on phones
+  and tablets and `VIPTV closes when the update is installed. Open it again
+  from your apps.` on TV, instead of the restart line.
 - Neither the writing nor the confirming state offers an action: the system
   installer owns the decision at that point.
 - The layout has no other text: no step counter, no download speed, no
@@ -489,9 +496,11 @@ it: they do not install themselves.
     returns the page the viewer was on, installs nothing and shows no prompt for
     that version until the app restarts.
 13. **AND-APP-UPDATE-13:** when Android installs the update, VIPTV reopens by
-    itself on Android 9 and older, and on Android 10 and newer the heads-up
-    **`VIPTV updated`** · `Tap to open VIPTV {version}.` opens it; either way
-    the app opens on its start screen, still signed in with settings and
+    itself on Android 9 and older or with "Display over other apps" allowed;
+    otherwise a phone shows the heads-up **`VIPTV updated`** · `Tap to open
+    VIPTV {version}.` that opens it, and a TV lands on its home screen after
+    the Updating screen said to open VIPTV from the apps; either way the app
+    opens on its start screen, still signed in with settings and
     progress kept, and `Updated to {version}` sits at the bottom for six seconds
     and then goes away on its own.
 14. **AND-APP-UPDATE-14:** with no signed-in server or in local mode, a build
