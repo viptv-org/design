@@ -419,6 +419,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 ### Profile picker
 
 - **Who's watching?** · **Manage profiles** · **Done** while managing · **Add a profile** (the dialog is titled **Add a profile** with the **Name** field and **Add** / **Cancel**) · the per-profile action **Edit profile**.
+- Offline (the server can't be reached and downloads still play), the picker reads **Who's watching?** with "Switching profiles needs a connection." under it. It lists the open profile, or the last one opened on a cold start, at full strength; every other profile is dimmed, and **Manage profiles** and **Add a profile** are hidden. Choosing the open profile opens Downloads; choosing a dimmed one brightens the connection line for a moment and stays on the picker; Back returns to the previous screen, or Downloads.
 - A PIN-protected profile draws the lock glyph; its accessible name is **Locked**. "A space for their favorites, shows, and discoveries." · **Find your favorite** · "[468] avatars. Pick a world, then pick your character."
 
 
