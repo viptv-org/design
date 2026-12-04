@@ -24,14 +24,27 @@ This contract resolves an old conflict. The [Roku baseline](roku-ux-contract.md#
 asked for an auto-advancing countdown. The TV, phone and desktop boards and
 research notes said "Nothing plays on its own." For the KMP app this contract
 replaces both: the end panel counts down 10 seconds and then plays the next
-episode, unless the viewer turned **Autoplay next episode** off or did
-anything at all.
+episode, unless the viewer turned **Autoplay next episode** off or chose
+something else.
+
+The countdown at the credits, the narrower cancel rule, the removed TV
+footnote and the start without the picker follow the owner on the Fire TV,
+2026-12-05 ([app#1260](https://github.com/viptv-org/app/issues/1260),
+[design#257](https://github.com/viptv-org/design/issues/257)): "on the next
+episode screen it says nothing plays on its own like why is that even there
+that's some like random AI slot that was added I swear but like yeah it should
+skip to the next episode automatically as well yeah it should play on its own
+and then whenever I click play next episode and then it goes to choosing a
+source I feel like it takes a long time to still checking sources and it
+doesn't actually auto play like our mobile autoplay is a lot better than what
+the TV autoplay is I don't think the TV actually even has autoplay"
 
 ## Intent
 
-When a series episode ends, offer the next one over the last frame. If the
-viewer does nothing, play it after 10 seconds. Any sign that the viewer is
-there and doing something else stops the countdown for that end. A viewer who
+When a series episode reaches its credits or ends, offer the next one over the
+picture. If the viewer does nothing, play it after 10 seconds. Moving focus
+around the panel is not a choice; choosing something else stops the countdown
+for that end. A viewer who
 never wants this turns it off once, on that device.
 
 ## Next episode during playback
@@ -44,10 +57,21 @@ end of the media only.
 ## How the next episode starts
 
 Next, the TV pill, the panel's primary action and the countdown start the next
-episode through one path, whatever the profile's **Default source** says
-(app `f19e0dc6`). A profile on **Always ask** does not stop at the Sources
-picker on a successor. Only the successor takes this path; every other episode
+episode through one path. A profile on **Always ask** opens the Sources picker
+for the successor, unless a [remembered
+source](source-best-match.md#remembered-source) answers for the series: a
+viewer who set it wants to choose. Every other profile starts the next episode
+without the picker. Only the successor takes this path; every other episode
 keeps the ordinary source flow (see [Picking an episode](#picking-an-episode)).
+
+The start stays on the player. In the same frame as the action, the player
+shows the opening screen with the next episode's art and its startup progress
+(`Finding sources`, then `Still checking sources`, `Opening …` and
+`Buffering…`; [components.md
+§9](../../viptv-design-system/components.md#9-feedback)), on TV too. The
+picker opens only when nothing can start: no row after the hard filters, a
+failed ranking, a remembered source with no row in its audio, or three failed
+starts. Back from the opening screen leaves the player.
 
 The start, in order:
 
@@ -61,9 +85,11 @@ The start, in order:
    audio opens the Sources picker and plays nothing.
 3. **The best match**, otherwise, as [SRC-BEST-MATCH-001](source-best-match.md#start)
    defines it: the target starts as soon as a ranking reports that it fully
-   meets every preference, and at the end of discovery otherwise. The picker
-   plays nothing when no row is left after the hard filters, when the ranking
-   request fails, and after three failed starts.
+   meets every preference, the best [instant row](source-best-match.md#start)
+   not above the Preferred quality starts 2.5 s after discovery began, and the target starts
+   at the end of discovery otherwise. The picker opens, playing nothing, when
+   no row is left after the hard filters, when the ranking request fails, and
+   after three failed starts.
 
 A start that fails falls back like any Best match start: the notice with the
 next ranked row, at most three attempts, then the picker with the `Didn’t
@@ -86,15 +112,24 @@ It starts on a progress tick when all of these hold:
   minutes starts it; an unknown duration, a movie, a live channel and a finale
   never prepare.
 
+A profile on **Always ask** without a remembered source prepares nothing.
+
+Discovery for a preparation gets **30 s**. A provider that has not answered by
+then is left out, and the rows that arrived are ranked and used.
+
 The prepared target is the first of:
 
 - **the series' remembered source**, matched against a fresh discovery: a row
   from the remembered add-on in the remembered audio, then any row in that
-  audio (see [Remembered source](source-best-match.md#remembered-source));
-- **the best match**, and only when a ranking reports that it fully meets every
-  preference.
+  audio (see [Remembered source](source-best-match.md#remembered-source)). With
+  no such row nothing is prepared;
+- **the best match**, when a ranking reports that it fully meets every
+  preference;
+- **the best instant row not above the Preferred quality**, the same row an
+  [early start](source-best-match.md#start) would take;
+- **the best match** of a discovery that finished within its 30 s.
 
-Neither leaves a prepared target; Next then takes the second or third start
+None leaves a prepared target; Next then takes the second or third start
 above.
 
 One preparation runs per next episode, profile, preference revision, source
@@ -161,7 +196,6 @@ keeps it after `ended`. No app background is drawn behind the panel.
     - primary action, 72 high, 28 side padding: the play glyph and the label
       (26/37.7 bold);
     - glass action `Keep watching credits`, 340×72;
-  - footnote at 6 px top padding, 22/32, `color.text.tertiary` (see [Copy](#copy)).
 - Arrival: the caption and column fade in and rise 16 px over 450 ms after a
   350 ms delay, standard easing `cubic-bezier(.2, 0, 0, 1)`. With reduced
   motion they appear in place.
@@ -197,12 +231,14 @@ and the next key reveals them.
 
 ## Countdown
 
-The countdown runs when the panel opens and all of these hold:
+The countdown runs from the moment the panel opens, at the credits or at the
+end, when all of these hold:
 
 - **Autoplay next episode** is on for this device;
-- the media is still ended;
 - the title is a series episode: not a movie, and not a live channel (card
   kind `channel` or `tv`).
+
+At the credits the countdown runs while the credits keep playing.
 
 Each opened panel gets one countdown:
 
@@ -226,33 +262,33 @@ Each opened panel gets one countdown:
    `prefers-reduced-motion`. The desktop app has no portable query, so it
    counts as motion allowed.
 5. At 0 the next episode plays through the same path as the primary action:
-   its best match whatever **Default source** says, from the prepared source
-   when the last three minutes prepared one, otherwise by closing the player
-   and starting the best match over a fresh discovery (see [How the next
-   episode starts](#how-the-next-episode-starts)). That start owns its loading
-   and failure states, and Back from it follows its own rules. It plays only
+   the prepared source when the last three minutes prepared one, otherwise the
+   best match over a fresh discovery on the player's opening screen, and the
+   picker on **Always ask** (see [How the next episode
+   starts](#how-the-next-episode-starts)). That start owns its loading and
+   failure states, and Back from it follows its own rules. It plays only
    if the panel is still open. A tick that lands in the same frame that closed
    the panel plays nothing.
 6. Activating the primary action during the countdown plays at once.
 
 Once cancelled or expired, a countdown never runs again for that panel. The
-panel stays, its primary action reads `Play next episode` (TV) or
-`Next episode` (phone), and the TV footnote changes to the cancelled copy.
+panel stays and its primary action reads `Play next episode` (TV) or
+`Next episode` (phone).
 
 ### What cancels it
 
-Any viewer action cancels the countdown for this end:
+Only an explicit choice cancels the countdown for this end:
 
 - `Watch credits` / `Keep watching credits`, which also dismiss the panel;
 - Back, and Escape on desktop and web, which dismiss the panel;
-- any key going down, including D-pad moves and the TV's play/pause key, which
-  the player handles itself but still counts. The first key-down cancels, so
-  repeat and hold add nothing;
+- the TV's play/pause key, the media keys and any other key that is not
+  navigation;
 - any pointer or touch press over the panel;
-- seeking away from the end (the media is no longer ended).
+- seeking away after the media ended (it is no longer ended).
 
-Opening another panel takes a key or pointer press, so it cancels too.
-Hover and the initial focus placement do not cancel. A dismissed panel stays
+Moving focus does not cancel: the D-pad and arrow keys, Select and Enter
+(which activate the focused action instead), Tab, hover and the initial focus
+placement. A dismissed panel stays
 closed until the media ends again. Seeking back and reaching the end again
 opens a new panel, with a new countdown if the setting is on.
 
@@ -332,8 +368,8 @@ Autoplay stops after a run of episodes nobody touched
   - **Desktop and web:** a switch row with label and description on the
     preferences page. The Playback and Subtitles & audio sections share that
     page, so the switch shows on both.
-- With the setting off, the end panel opens as before with no countdown, and
-  the TV footnote reads `Nothing plays on its own.`
+- With the setting off, the end panel opens as before with no countdown and
+  nothing else in its place.
 
 The `Next episode button` row's description is `Shows during the credits`.
 Its old suffix, "Nothing ever plays on its own" (Tv3SetPlayback,
@@ -348,8 +384,6 @@ plays on its own"), is retired.
 | TV primary, counting | `Next episode in [N]` |
 | TV primary, not counting | `Play next episode` |
 | TV secondary | `Keep watching credits` |
-| TV footnote, counting | `Starts automatically. Press any button to cancel.` |
-| TV footnote, setting off or cancelled | `Nothing plays on its own.` |
 | TV caption | `[Series] · Credits` |
 | Phone/desktop eyebrow | `Up next` |
 | Phone/desktop primary, counting | `Next episode in [N]` |
@@ -364,7 +398,7 @@ plays on its own"), is retired.
 | Still-watching setting | `Ask if I’m still watching` |
 | Still-watching values | `Off`, `After 2 episodes`, `After 3 episodes`, `After 5 episodes` |
 
-The phone panel has no footnote.
+Neither panel has a footnote.
 
 ## Accessibility
 
@@ -404,19 +438,19 @@ reduced motion the visible number is the only progress.
 1. **PLAY-NEXT-AUTOPLAY-01:** on phone, desktop and TV, a series episode
    reaches its end with a known next episode and the setting on. The panel
    opens over the last frame, the primary action counts 10 down to 1, and at 0
-   the next episode plays exactly once. The TV footnote reads
-   `Starts automatically. Press any button to cancel.`
+   the next episode plays exactly once. Neither panel has a footnote.
 2. **PLAY-NEXT-AUTOPLAY-02:** activating the primary action mid-countdown plays
    at once, exactly once.
 3. **PLAY-NEXT-AUTOPLAY-03:** each of these stops the countdown and nothing
    plays at 0:
    - phone: Watch credits, a pointer press, Escape, Back, a seek away from the
      end;
-   - TV: a D-pad move, play/pause, Back, Keep watching credits, a seek, a
+   - TV: play/pause, Back, Keep watching credits, a seek after the end, a
      pointer press.
 
    Where the panel stays open, it reads `Play next episode` / `Next episode`
-   and the TV footnote reads `Nothing plays on its own.`
+   with no footnote. D-pad moves between the two actions keep the countdown
+   running, and at 0 the next episode plays.
 4. **PLAY-NEXT-AUTOPLAY-04:** Back closes the panel in the same frame as the
    last tick. Nothing plays.
 5. **PLAY-NEXT-AUTOPLAY-05:** with the setting off, the panel opens with no
@@ -437,11 +471,13 @@ reduced motion the visible number is the only progress.
 10. **PLAY-NEXT-AUTOPLAY-10:** during playback, the Next control plays the next
     episode at once, with no panel.
 11. **PLAY-NEXT-AUTOPLAY-11:** a profile whose **Default source** is **Always
-    ask** plays a series episode. The Next control, the TV Next pill, the
-    panel's primary action and a countdown that reaches 0 each start the next
-    episode's best match without the picker, and the outgoing episode keeps
-    its saved position. Any other episode picked from the player's list opens
-    the picker.
+    ask** and that has no remembered source for the series plays a series
+    episode. Nothing is prepared, and the Next control, the TV Next pill, the
+    panel's primary action and a countdown that reaches 0 each open the
+    picker for the next episode, which records the outgoing episode as
+    watched. On **Best match** they start the next episode on the player with
+    no picker, showing the opening screen in the same frame. Any other episode
+    picked from the player's list follows the profile's mode.
 12. **PLAY-NEXT-AUTOPLAY-12:** with 3:00 or less left the app prepares once,
     opens no stream, holds no extra lease and does not interrupt the episode
     playing; Next hands off to that source with a single open and no picker.
@@ -462,6 +498,14 @@ reduced motion the visible number is the only progress.
     nothing playing; an input in between restarts the run; Continue watching
     plays the next episode; `Off` never asks; 90 minutes without input asks
     at the next end; on TV Continue watching has focus.
+16. **PLAY-NEXT-AUTOPLAY-16:** on TV and phone, a series episode with a credits
+    segment reaches the credits with the setting on. The panel opens over the
+    playing credits, the primary action counts 10 down to 1 and at 0 the next
+    episode starts. On TV the panel shows no footnote.
+17. **PLAY-NEXT-AUTOPLAY-17:** one provider never answers during the last
+    three minutes. After 30 s the rows that arrived are ranked; an instant
+    1080p row on a 1080p profile that does not fully meet every preference is
+    prepared, and Next hands off to it with no picker.
 
 ## Unknowns
 

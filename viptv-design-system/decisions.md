@@ -313,15 +313,18 @@ switch, until the viewer picks subtitles. See the
 
 The 2026-10-27 owner decision ([app#65](https://github.com/viptv-org/app/issues/65))
 gives the end-of-episode panel a 10-second countdown on its primary action.
-At 0 the next episode plays through the same path as the button. Any key,
-pointer press, seek, Back or the secondary action cancels it for that end.
+At 0 the next episode plays through the same path as the button. A pointer press,
+play/pause, a seek after the end, Back or the secondary action cancels it for
+that end; moving focus does not.
 Finales, movies and live channels never count down. With reduced motion only
 the number counts, with no ring. Settings › Playback gains **Autoplay next
 episode**, on by default. It is stored per device because the profile
 preference API has no field for it.
 
-"Nothing plays on its own" is now the TV footnote only when the setting is off
-or after a cancel. The boards that promise nothing autoplays (`Tv3PlayerNext`,
+The TV panel has no footnote: "Nothing plays on its own" and "Press any button
+to cancel" were removed after the owner called the line "some like random AI
+slot" (2026-12-05). The countdown starts when the panel opens at the credits,
+and moving focus no longer cancels it. The boards that promise nothing autoplays (`Tv3PlayerNext`,
 `Tv3Motion` Play next and the Playback settings boards) are superseded until
 the canvas re-exports them; the
 [next-episode autoplay contract](../specs/behavior/next-episode-autoplay.md#superseded)

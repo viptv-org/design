@@ -1,5 +1,19 @@
 # Design changes
 
+## 2026-12-05 — Autoplay at the credits and an early instant best match
+
+The next-episode countdown starts when the end panel opens, at the credits or
+at the end. Moving focus no longer cancels it; Keep watching credits, Back,
+play/pause and a pointer press do. The TV footnote is gone. Next and the
+countdown start the next episode on the player's opening screen, or open the
+picker on **Always ask** without a remembered source. Preparation keeps a
+partial or instant match and stops waiting for a provider after 30 s. Best
+match starts the best instant row not above the Preferred quality 2.5 s after
+discovery began instead of waiting for the slowest provider
+([PLAY-NEXT-AUTOPLAY-001](specs/behavior/next-episode-autoplay.md),
+[SRC-BEST-MATCH-001](specs/behavior/source-best-match.md#start),
+[app#1260](https://github.com/viptv-org/app/issues/1260)).
+
 ## 2026-12-04 — Close an idle player
 
 A player paused, buffering, starting or failed with no input for 30 minutes
