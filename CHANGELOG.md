@@ -1,5 +1,13 @@
 # Design changes
 
+## 2026-12-04 — Close an idle player
+
+A player paused, buffering, starting or failed with no input for 30 minutes
+saves its position once, closes and lands on Home with the notice **Closed
+after 30 minutes paused**. A device that slept past the 30 minutes closes the
+player as it returns. Input is the same as for "Are you still watching?"
+([PLAY-IDLE-CLOSE-001](specs/behavior/idle-player-close.md), [app#1258](https://github.com/viptv-org/app/issues/1258)).
+
 ## 2026-12-03 — Let VIPTV reopen after updates on TV
 
 The first app update on Android TV 10 and newer without "Display over other
