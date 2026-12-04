@@ -4,7 +4,8 @@
 
 A player paused, buffering, starting or failed with no input for 30 minutes
 saves its position once, closes and lands on Home with the notice **Closed
-after 30 minutes paused**. A device that slept past the 30 minutes closes the
+after 30 minutes paused**, or **Closed after 30 minutes without activity** when
+it was buffering, starting or failed. A device that slept past the 30 minutes closes the
 player as it returns. Input is the same as for "Are you still watching?"
 ([PLAY-IDLE-CLOSE-001](specs/behavior/idle-player-close.md), [app#1258](https://github.com/viptv-org/app/issues/1258)).
 

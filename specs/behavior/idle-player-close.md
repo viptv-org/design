@@ -37,14 +37,22 @@ Home.
 ## Notice
 
 Home shows the standard notice toast ([components §9](../../viptv-design-system/components.md#9-feedback)),
-text only, 5 s: **Closed after 30 minutes paused**. It shows once per close
-and never on another screen.
+text only, 5 s, naming the cause:
+
+- **Closed after 30 minutes paused** when the player was paused on a shown
+  frame (by the viewer, the system or the end of the media);
+- **Closed after 30 minutes without activity** when it was buffering, had
+  not shown its first frame, or showed a playback failure.
+
+It shows once per close and never on another screen.
 
 ## Acceptance
 
 1. **PLAY-IDLE-CLOSE-1:** paused with no input, the player is still open at
    29 minutes; at 30 minutes it closes to Home with one progress write at the
-   paused position and the notice.
+   paused position and **Closed after 30 minutes paused**. Buffering, before
+   the first frame or on a failure, it shows **Closed after 30 minutes
+   without activity** instead.
 2. **PLAY-IDLE-CLOSE-2:** an input at 29 minutes keeps the player open until
    30 minutes after that input.
 3. **PLAY-IDLE-CLOSE-3:** a player that plays for an hour without input never
