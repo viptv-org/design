@@ -85,8 +85,8 @@ The start, in order:
    audio opens the Sources picker and plays nothing.
 3. **The best match**, otherwise, as [SRC-BEST-MATCH-001](source-best-match.md#start)
    defines it: the target starts as soon as a ranking reports that it fully
-   meets every preference, an [instant row](source-best-match.md#start) at the
-   Preferred quality starts 2.5 s after discovery began, and the target starts
+   meets every preference, the best [instant row](source-best-match.md#start)
+   not above the Preferred quality starts 2.5 s after discovery began, and the target starts
    at the end of discovery otherwise. The picker opens, playing nothing, when
    no row is left after the hard filters, when the ranking request fails, and
    after three failed starts.
@@ -125,7 +125,7 @@ The prepared target is the first of:
   no such row nothing is prepared;
 - **the best match**, when a ranking reports that it fully meets every
   preference;
-- **the best instant row at the Preferred quality**, the same row an
+- **the best instant row not above the Preferred quality**, the same row an
   [early start](source-best-match.md#start) would take;
 - **the best match** of a discovery that finished within its 30 s.
 

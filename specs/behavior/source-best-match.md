@@ -99,11 +99,12 @@ episode](next-episode-autoplay.md#how-the-next-episode-starts).
    for its slowest provider.
 5. **Early instant start** (implemented, [app#1260](https://github.com/viptv-org/app/issues/1260)).
    When no ranking has reported a full match **2.5 s** after discovery began,
-   the first Best matches row that is instant and at the profile's
-   **Preferred quality** starts, even while a provider is still answering.
+   the highest-quality Best matches row that is instant and not above the
+   profile's **Preferred quality** starts, even while a provider is still
+   answering; rows of equal height keep the ranking order.
    Instant means direct HTTP(S), or a debrid row its provider marks cached
-   (`⚡` or `+`, shown as `⚡ Instant`). At the Preferred quality means the
-   row's height equals it; with **Auto** any height counts. Without such a row
+   (`⚡` or `+`, shown as `⚡ Instant`). With **Auto** any height counts, and
+   a row of unknown height counts only on **Auto**. Without such a row
    the start waits as before. The remembered-source start keeps its own rule.
    The owner asked for it on the Fire TV, 2026-12-05: "I feel like it takes a
    long time to still checking sources and it doesn't actually auto play".
@@ -527,7 +528,7 @@ No release-type setting: the order above is fixed.
 |---|---|
 | Grace window | 1.5 s after a target that fully meets every preference arrives; then the best full match so far starts |
 | Start cap | 5 s after the first eligible row arrives, or when discovery ends, whichever comes first |
-| Early instant start | 2.5 s after discovery began, when no full match has been reported; the first instant Best matches row at the Preferred quality starts (implemented) |
+| Early instant start | 2.5 s after discovery began, when no full match has been reported; the highest instant Best matches row not above the Preferred quality starts (implemented) |
 | Provider ceiling | 60 s; discovery ends there, the picker keeps the rows that arrived and nothing starts |
 | Direct-source startup deadline | 20 s to first frame |
 | Fallback notice | 2 s |
@@ -661,8 +662,9 @@ preparation has its own timers in
 34. Early instant start: a 1080p profile on **Best match**. At 0.5 s an instant
     1080p row arrives that does not fully meet every preference, and one
     provider is still answering at 40 s. The instant row starts at 2.5 s. On a
-    4K profile the same row does not start early and the best match starts
-    when discovery ends.
+    4K profile the same row starts at 2.5 s too, ahead of an instant 480p row.
+    On a 720p profile it is above the Preferred quality: nothing starts early
+    and the best match starts when discovery ends.
 
 ## Open items
 
