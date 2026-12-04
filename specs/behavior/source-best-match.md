@@ -97,12 +97,23 @@ episode](next-episode-autoplay.md#how-the-next-episode-starts).
    ends, whichever comes first, and the picker closes exactly as above. A row
    arriving after either leaves playback alone. Discovery is never waited out
    for its slowest provider.
-5. When the provider ceiling ends discovery, the picker keeps the rows that
+5. **Early instant start** (implemented, [app#1260](https://github.com/viptv-org/app/issues/1260)).
+   When no ranking has reported a full match **2.5 s** after discovery began,
+   the first Best matches row that is instant and at the profile's
+   **Preferred quality** starts, even while a provider is still answering.
+   Instant means direct HTTP(S), or a debrid row its provider marks cached
+   (`⚡` or `+`, shown as `⚡ Instant`). At the Preferred quality means the
+   row's height equals it; with **Auto** any height counts. Without such a row
+   the start waits as before. The remembered-source start keeps its own rule.
+   The owner asked for it on the Fire TV, 2026-12-05: "I feel like it takes a
+   long time to still checking sources and it doesn't actually auto play".
+6. When the provider ceiling ends discovery, the picker keeps the rows that
    arrived and nothing starts.
-6. With no row passing the hard filters there is no target and nothing starts.
-7. On **Always ask** nothing starts on its own, except a title with a
-   [remembered source](#remembered-source) and the [controlled next
-   episode](next-episode-autoplay.md#how-the-next-episode-starts).
+7. With no row passing the hard filters there is no target and nothing starts.
+8. On **Always ask** nothing starts on its own, except a title with a
+   [remembered source](#remembered-source). The [next
+   episode](next-episode-autoplay.md#how-the-next-episode-starts) opens the
+   picker there too.
 
 A discovery starts at most one source. Group membership is computed before the
 provider and quality filters, so a filter never changes the target. The two
@@ -516,13 +527,14 @@ No release-type setting: the order above is fixed.
 |---|---|
 | Grace window | 1.5 s after a target that fully meets every preference arrives; then the best full match so far starts |
 | Start cap | 5 s after the first eligible row arrives, or when discovery ends, whichever comes first |
+| Early instant start | 2.5 s after discovery began, when no full match has been reported; the first instant Best matches row at the Preferred quality starts (implemented) |
 | Provider ceiling | 60 s; discovery ends there, the picker keeps the rows that arrived and nothing starts |
 | Direct-source startup deadline | 20 s to first frame |
 | Fallback notice | 2 s |
 | Attempts | 3 per session |
 
 The Best matches group size (at most 5 rows) is fixed the same way. Changing a
-value needs a behaviour review. The first three timers govern the automatic
+value needs a behaviour review. The first four timers govern the automatic
 start; the last three belong to [fallback](#fallback); the last-three-minutes
 preparation has its own timers in
 [PLAY-NEXT-AUTOPLAY-001](next-episode-autoplay.md#preparation).
@@ -646,6 +658,11 @@ preparation has its own timers in
 33. Provider affinity is written by an automatic start that presents a frame
     and not by one that fails, is cancelled or never decodes: after the failure
     the stored provider is the one that last played.
+34. Early instant start: a 1080p profile on **Best match**. At 0.5 s an instant
+    1080p row arrives that does not fully meet every preference, and one
+    provider is still answering at 40 s. The instant row starts at 2.5 s. On a
+    4K profile the same row does not start early and the best match starts
+    when discovery ends.
 
 ## Open items
 
