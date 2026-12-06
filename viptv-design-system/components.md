@@ -563,7 +563,8 @@ app never show these senders' controls.
   bottom of the content column; web: bottom bar), 12 side padding: 48 art
   (radius 8), title 15/600 and **Casting to [device]** 13 `text.secondary`, one
   44 control (play/pause for VOD, Stop for live). VOD adds a 2 accent progress
-  line on its top edge. Tap opens the expanded controller.
+  line on its top edge. Tap opens the expanded controller. The Live row of the
+  channel on the TV carries **On TV** (12/700, `color.accent`) after its name.
 - **Expanded controller:** full-screen over the art blurred 40 and dimmed to
   0.4 on `color.bg`. Top bar 56 (down chevron, centred **Casting to [device]**,
   Cast button); art (live: channel logo centred on a 160 surface-2 tile, radius
@@ -575,7 +576,7 @@ app never show these senders' controls.
   states replace the transport row with the message and two 54 tall actions.
 - **Receiver (TV, 1920×1080):** **Ready to cast from [device]** under the VIPTV
   mark; the player opening screen while opening; the **Cast from [device]**
-  toast top-right for 4 s (surface-3, radius 20, 28 avatar, 24 × scale padding,
+  toast top-centre for 4 s (surface-3, radius 20, 28 avatar, 24 × scale padding,
   §9 TV toast position) after a start or a channel change; the channel line
   bottom-left for 4 s on a change.
 

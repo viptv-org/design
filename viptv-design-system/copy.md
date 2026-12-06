@@ -465,7 +465,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 
 - Cast button accessible names: **Cast** · **Connecting to [device]** · **Casting to [device]**. iOS: the system **AirPlay** name.
 - Picker: the system's own words (**Cast to**, **Stop casting**).
-- Mini controller and expanded controller: **Casting to [device]** (AirPlay: **Playing on [device]**) · **Preparing on TV** · **Channel up** · **Channel down** · **Stop** · **Channels** · **Play here** · **Audio & subtitles** · **Streams** · **Volume** · **Mute or unmute**.
+- Mini controller and expanded controller: **Casting to [device]** (AirPlay: **Playing on [device]**) · **Preparing on TV** · **Channel up** · **Channel down** · **Stop** · **Channels** · **Play here** · **Audio & subtitles** · **Streams** · **Volume** · **Mute or unmute**. The Live row of the channel playing on the TV: **On TV**.
 - Disconnected: **Disconnected from [device]** · **Play here** · **Reconnect**. Another sender: **[Device] is playing from another device** (toast).
 - Profile mismatch: **[Device] is playing for [profile]** · **Take over** · **Leave**.
 - Failures: **[Channel] didn't start on [device].** · **Try again** · **Next channel**. **This source can't play on [device].** · **Choose another source** · **Play here**.

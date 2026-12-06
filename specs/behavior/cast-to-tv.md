@@ -173,7 +173,9 @@ bar): 48×48 art (channel logo or poster, radius 8), two lines — the title
 (15/600) and **Casting to [device]** (13, text.secondary) — and one 44 control:
 play/pause for VOD, **Stop** (square) for live. A 2 accent progress line runs
 along its top edge for VOD. Tapping the bar opens the expanded controller.
-It is hidden inside the expanded controller and the player.
+It is hidden inside the expanded controller and the player. While a channel
+plays on the TV, its Live row carries **On TV** (12/700, accent) after the
+channel name.
 
 ### Expanded controller
 
@@ -237,10 +239,10 @@ Drawn at 1920×1080 by the VIPTV receiver, in the TV design system.
 - **Opening:** the player opening screen (title art filling left to right with
   real progress, the stage line under it).
 - **Cast from [device]:** for 4 s after a cast starts, and after a channel
-  change, a top-right toast (surface-3, radius 20, 24 × scale padding): the
+  change, a toast at the TV toast place, top-centre (surface-3, radius 20, 24 × scale padding): the
   profile's avatar, **[Profile] · Cast from [device]**, then the channel line or
   title. [device] is the sender's name as Cast reports it ("Pixel 9").
-- **Playing:** live shows the player's live status pill top-right; a channel
+- **Playing:** live shows the player's live status pill top-right once the toast is gone; a channel
   change shows the channel line (logo, **[number] · [channel]**, the programme)
   bottom-left for 4 s. Controls are the phone's; the TV remote's play/pause works
   through CAF's media session.
