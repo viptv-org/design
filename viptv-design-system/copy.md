@@ -461,6 +461,18 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 - Delete account: type the username to confirm ("Type [username] to confirm"), the account password, plus the household PIN when one is set. "The username or password is not correct." · "The parent PIN is not correct." · "Other accounts still need an owner. Have them delete their accounts first." · "Could not delete your account. Nothing was changed. Try again." Success signs out with "Your account was deleted."
 - A TV cannot manage the account: those rows are disabled with "Manage this from a signed-in phone, computer or the web dashboard.", and **Devices & sessions** opens read-only with that line in place of its sign-out actions.
 
+## Casting — proposed ([PLAY-CAST-001](../specs/behavior/cast-to-tv.md))
+
+- Cast button accessible names: **Cast** · **Connecting to [device]** · **Casting to [device]**. iOS: the system **AirPlay** name.
+- Picker: the system's own words (**Cast to**, **Stop casting**).
+- Mini controller and expanded controller: **Casting to [device]** (AirPlay: **Playing on [device]**) · **Preparing on TV** · **Channel up** · **Channel down** · **Stop** · **Channels** · **Play here** · **Audio & subtitles** · **Streams** · **Volume** · **Mute or unmute**.
+- Disconnected: **Disconnected from [device]** · **Play here** · **Reconnect**. Another sender: **[Device] is playing from another device** (toast).
+- Profile mismatch: **[Device] is playing for [profile]** · **Take over** · **Leave**.
+- Failures: **[Channel] didn't start on [device].** · **Try again** · **Next channel**. **This source can't play on [device].** · **Choose another source** · **Play here**.
+- Track panel while casting: **Not available while casting** under an image subtitle track.
+- Receiver (TV): **Ready to cast from [device]** · **[Profile] · Cast from [device]**.
+- VIPTV to VIPTV (later): picker group **VIPTV apps** · **[TV] can't use [profile]** · TV notification **[Profile] wants to play [title]** with **Open**.
+
 ## Watch on TV (phone remote) — proposed for Android phone and tablet
 
 The remote is proposed for the KMP app on Android phone and tablet
