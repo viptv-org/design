@@ -544,6 +544,42 @@ top bar over flat white artwork, samples the brightest background around every
 drawn line and fails the ones under 4.5:1. It skips a line whose ground is a coloured fill
 rather than the artwork, which is how the LIVE badge is left to its own colour.
 
+## 15. Casting (proposed, PLAY-CAST-001)
+
+Google Cast from Android phone, tablet and the web app in Chrome; AirPlay from
+iPhone and iPad second. Rules, delivery, states and acceptance are in
+[cast-to-tv.md](../specs/behavior/cast-to-tv.md). TV, Fire TV and the desktop
+app never show these senders' controls.
+
+- **Cast button:** the platform's own button and glyph (Android
+  `MediaRouteButton`, web `google-cast-launcher`; iOS uses the AirPlay route
+  button) with available, connecting and connected states. It draws only while
+  a receiver is discovered. In the Home, Live and My List headers it is a 44
+  round surface-1 disc with a 20 glyph, first of the header's round buttons;
+  in the phone player's top bar and the web player's right group it is a 44
+  transparent player button; the web title bar uses its existing cast slot.
+- **Device picker:** the system dialog, not redrawn.
+- **Mini controller:** 64 tall, `color.surface.2`, above the bottom nav (tablet:
+  bottom of the content column; web: bottom bar), 12 side padding: 48 art
+  (radius 8), title 15/600 and **Casting to [device]** 13 `text.secondary`, one
+  44 control (play/pause for VOD, Stop for live). VOD adds a 2 accent progress
+  line on its top edge. Tap opens the expanded controller. The Live row of the
+  channel on the TV carries **On TV** (12/700, `color.accent`) after its name.
+- **Expanded controller:** full-screen over the art blurred 40 and dimmed to
+  0.4 on `color.bg`. Top bar 56 (down chevron, centred **Casting to [device]**,
+  Cast button); art (live: channel logo centred on a 160 surface-2 tile, radius
+  24; VOD: 16:9 backdrop, radius 16); title block; transport row (live: 64 round
+  surface-3 **Channel down** and **Channel up** around a 72 accent **Stop**;
+  VOD: −10, a 72 accent play/pause, +10, then the §10 timeline); a volume
+  slider with mute; a tools row of 44 labelled buttons (**Audio & subtitles**,
+  **Channels** on live, **Streams**, **Play here**). Disconnected and failure
+  states replace the transport row with the message and two 54 tall actions.
+- **Receiver (TV, 1920×1080):** **Ready to cast from [device]** under the VIPTV
+  mark; the player opening screen while opening; the **Cast from [device]**
+  toast top-centre for 4 s (surface-3, radius 20, 28 avatar, 24 × scale padding,
+  §9 TV toast position) after a start or a channel change; the channel line
+  bottom-left for 4 s on a change.
+
 ## Implemented component contracts (2026-10-19)
 
 - **TV focus**: `TvFocusTreatment.kt` — `tvFocusOutline` (content), `tvFocusColumn`

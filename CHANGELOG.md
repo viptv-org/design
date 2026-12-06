@@ -1,5 +1,17 @@
 # Design changes
 
+## 2026-12-06 — Cast to a TV
+
+Proposed: Google Cast from Android phone, tablet and the web app in Chrome to
+Chromecast, Google TV and Cast-enabled TVs through a VIPTV web receiver served
+by the backend, live TV first, then movies and episodes. The receiver reports
+its decoders, every cast plays a gateway HLS/MP4 URL (copy, remux, audio or
+video transcode as the receiver needs, text subtitles as WebVTT) and renews its
+own lease with a cast token. The phone gets the Cast button, a mini controller
+and an expanded controller with channel up/down for live. AirPlay from iPhone
+and iPad follows; VIPTV-to-VIPTV casting to TVs running the app comes later
+([PLAY-CAST-001](specs/behavior/cast-to-tv.md), components §15).
+
 ## 2026-12-05 — Autoplay at the credits and an early instant best match
 
 The next-episode countdown starts when the end panel opens, at the credits or
