@@ -1,5 +1,15 @@
 # Design changes
 
+## 2026-12-07 — Paired sessions act like a sign-in
+
+A device signed in by pairing or an auth code has its account's permissions,
+the same as a password sign-in: the account rows, add-ons, Xtream connections,
+devices, household PIN and pairing approval all follow the account's role. The
+"Manage this from a signed-in phone, computer or the web dashboard." lines are
+gone; TV rows the TV does not implement are absent. A gated settings page shows
+its error or its read-only note, never both
+([account settings](specs/behavior/account-and-profile-settings.md)).
+
 ## 2026-12-07 — Cast without a registered App ID
 
 Proposed: with no Cast App ID, Android and the web app cast to Google's Default

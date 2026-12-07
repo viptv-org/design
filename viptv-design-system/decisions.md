@@ -50,9 +50,7 @@ Settled here:
   first request still in flight is the loading form.
 - **Who can act follows the server.** An owner account session and local mode get
   **Set up live TV** and **Add-ons**; a member reads "Only the household owner
-  can set up live TV."; a paired TV reads "Manage live TV from a signed-in phone,
-  computer or the web dashboard." because a device session cannot write a source
-  at all. Backend `f30b2f5` (owner-only household writes,
+  can set up live TV."; a paired device follows its account's role. Backend `f30b2f5` (owner-only household writes,
   [backend#149](https://github.com/viptv-org/backend/pull/149)) is the rule
   behind the three forms; backend#168 relaxed it and
   [backend#205](https://github.com/viptv-org/backend/pull/205) restored it, also
