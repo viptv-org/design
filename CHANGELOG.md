@@ -1,5 +1,12 @@
 # Design changes
 
+## 2026-12-07 — Cast without a registered App ID
+
+Proposed: with no Cast App ID, Android and the web app cast to Google's Default
+Media Receiver. The phone supplies H.264/AAC facts, keeps the lease alive and
+writes progress itself, and the TV shows Google's player instead of the VIPTV
+receiver UI ([PLAY-CAST-001](specs/behavior/cast-to-tv.md#no-app-id-the-default-media-receiver)).
+
 ## 2026-12-06 — Cast to a TV
 
 Proposed: Google Cast from Android phone, tablet and the web app in Chrome to

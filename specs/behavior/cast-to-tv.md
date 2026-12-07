@@ -115,6 +115,34 @@ acknowledges the first frame, reports progress for a movie or episode, and
 releases the lease when it stops. It can do nothing else. The phone can sleep,
 lock or close the app and playback continues on the TV.
 
+### No App ID: the Default Media Receiver
+
+Until the VIPTV receiver's App ID is registered (bootstrap `cast.app_id` is
+null), Android and the web app cast to Google's **Default Media Receiver**
+(`CC1AD845`), which needs no registration. The Cast button, the picker, the mini
+and expanded controllers, channel up/down, **Play here** and the ending and
+failure states are the same. What differs:
+
+- The receiver can't report its decoders, so the phone admits with fixed facts:
+  H.264 up to 1080p, AAC, HLS fMP4 or MP4, WebVTT.
+- The `LOAD` is a plain media item: the gateway URL, title, the programme or
+  subtitle line, the signed cast artwork and the live stream type. No
+  `customData`, no cast token on the TV.
+- The phone keeps the lease: it renews it, acknowledges the first frame, writes
+  a movie's or episode's progress from the receiver's position every 15 s and
+  releases it when the session ends. Android keeps this running behind the
+  Cast media notification; the web app while its tab is open. If the phone
+  goes away the lease lapses and the TV stops.
+- The TV shows Google's own player UI: no **Ready to cast from [device]**, no
+  **Cast from [device]** toast and no channel line. **[Device] is playing for
+  [profile]** never appears; another sender taking the TV still shows
+  **[Device] is playing from another device**.
+- The gateway allows the receiver's origin, `https://www.gstatic.com`, on
+  `/media/`.
+
+Registering an App ID switches every sender back to the VIPTV receiver without
+an app update.
+
 ## Sender UI (Android phone and tablet, web)
 
 ### Cast button
@@ -328,6 +356,7 @@ For a TV that runs VIPTV but has no Cast receiver, such as the owner's Fire TV
 
 - Registering the Cast App ID and publishing the receiver need the owner's
   Google account and the $5 developer fee; which origin hosts the receiver.
+  Until then casting uses the Default Media Receiver (above).
 - Whether the iOS player can use `AVPlayer` for AirPlay external playback, or
   needs a separate AVPlayer path next to its current engine.
 - Whether a cast lease should count against the account's concurrent stream
