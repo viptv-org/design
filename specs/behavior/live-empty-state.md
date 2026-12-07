@@ -96,15 +96,13 @@ Actions, by who is looking:
 |---|---|
 | Owner account session | Primary **Set up live TV**, secondary **Add-ons** |
 | Member account session | No action; the who line **Only the household owner can set up live TV.** |
-| Paired TV (a device session) | No action; the who line **Manage live TV from a signed-in phone, computer or the web dashboard.** |
 | Local mode (no account) | Primary plus secondary; the device owns its own sources |
 
 The who line occupies the action block's place, so the copy never moves between
 the two forms. The facts come from the account identity the app already reads
-(`/api/auth/me`): `account.role` is `owner`, `member` or `device`, and
-`capabilities.manage_account` says whether this session may change household
-settings at all — false for a paired TV and for a member account session, true
-only for the owner's account session (backend `04bcbfc` reports it only for
+(`/api/auth/me`): `account.role` is `owner` or `member` (a paired device carries its account's
+role), and `capabilities.manage_account` says whether this session may change
+household settings at all — false for a member, true for any owner session (backend `04bcbfc` reports it only for
 `role == "owner"`; [app#300](https://github.com/viptv-org/app/issues/300) puts
 that capability on the app's state; this state reads the same two fields and
 depends on neither landing first). Local mode is the app's own local build. The
@@ -115,9 +113,7 @@ this.
 
 **Set up live TV** opens Settings › Source integrations (Xtream and M3U live
 there). **Add-ons** opens Settings › Add-ons. Both are the existing destinations;
-nothing new is routed. A paired TV never reaches either from here, because the
-server answers `403 account_session_required` to a source write, and the empty
-state says so before the tap instead of after it. A member's write answers
+nothing new is routed. A member's write answers
 `403 owner_required` ("Only the account owner can change household settings.");
 the who line says so before the tap instead of after it.
 
@@ -351,9 +347,8 @@ button in the no-source state.
     headline, body and **Only the household owner can set up live TV.** and no
     button; Tab (or Down on TV) finds nothing in the block, and the page has no
     focus stop beyond the navigation.
-6. **LIVE-EMPTY-06 (paired TV):** a TV paired to an owner account shows
-    **Manage live TV from a signed-in phone, computer or the web dashboard.**
-    and no button. The same account on the phone still shows both actions.
+6. **LIVE-EMPTY-06 (paired TV):** a TV paired to an owner account shows both
+    actions, exactly as the owner's phone does.
 7. **LIVE-EMPTY-07 (local mode):** a local build shows both actions and they
     reach Settings › Source integrations and Settings › Add-ons.
 8. **LIVE-EMPTY-08 (no channels, loading):** one connection configured, the

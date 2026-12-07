@@ -18,7 +18,7 @@ This rule takes precedence over global-owner-only integration-write rules in
 authenticated account identity. It authorizes account integration changes only
 within the authenticated account, subject to the active profile's parent/PIN
 restrictions. Account sessions with either the owner or member role can receive
-it. Paired-device sessions cannot receive this account-management permission.
+it. Paired-device sessions carry their account's role, so they receive it on the same terms.
 Unknown authority and failed permission reads do not grant it.
 
 `manage_account` remains separate. Integration management never grants server
@@ -51,8 +51,7 @@ silently remove a valid profile toggle.
 
 The existing settings pages, installation form, row menus, focus restoration,
 loading indicators and cancellation behavior are retained across phone, tablet,
-desktop and web. TV account-management refusals continue to direct the viewer
-to an account session; no new remote hold or navigation behavior is introduced.
+desktop and web. No new remote hold or navigation behavior is introduced.
 
 ## Acceptance
 
@@ -60,8 +59,8 @@ to an account session; no new remote hold or navigation behavior is introduced.
   while `manage_account` remains false and the global owner remains unchanged.
 - An integration from another account cannot be read as owned, changed, enabled
   for an unrelated profile or removed by substituting its identifier.
-- Paired devices cannot install, delete or change account connections; their
-  authorized inventory reads and profile activation behavior remain intact.
+- Paired devices install, delete and change account connections like a password
+  sign-in of the same account.
 - Locked kids profiles cannot use the capability to evade a parent/PIN gate.
 - Members with the explicit capability see write controls; an explicit denial
   shows the existing read-only state. Missing capabilities do not promote members.

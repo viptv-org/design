@@ -23,9 +23,9 @@ Backend routes are cited from `server/src/routes.rs`,
 `server/src/kids/` in viptv-org/backend. The owner-only household-write rule is
 backend `04bcbfc` (`server/src/auth/principal.rs`,
 `server/src/auth/handlers.rs`): household configuration writes answer
-`403 owner_required` to a member account session and
-`403 account_session_required` to a paired TV, while their reads stay open to
-any account session.
+`403 owner_required` to a member account session, while their reads stay open to
+any account session. A paired device session carries its account's role and has
+the same permissions as a password sign-in (viptv-org/backend#388).
 
 Reference boards exist for the parts, not for the split: `M3Settings`,
 `T3Settings`, `D3SetGeneral`, `W3Account`, `W3Recovery`, `M3Recovery`,
@@ -69,8 +69,8 @@ Every row below is one setting or one action, with its real owner. "Account" and
 | Xtream connections | Account owner; members read | `GET/POST/PATCH/DELETE /iptv/connections`, credentials, refresh and live-default routes |
 | VOD match overrides | Account owner; members read | `GET/PUT /iptv/matches` |
 | Playback gateways and access grants | Gateway owner; shared accounts read and check capacity | `GET/POST/PATCH/PUT/DELETE /gateways*`; `POST /gateways/:id/check` stays open to a member |
-| Devices and sessions | Account owner for sign-outs; members read | `GET /account/devices` for an account session only — a paired TV or other device session is refused `403 account_session_required`; `GET /auth/sessions` for any account session; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions` owner-only |
-| Add a device (pairing code approval) | Account | `POST /auth/device/lookup|approve|deny` for an account session only — a paired TV or other device session is refused `403 account_session_required` |
+| Devices and sessions | Account owner for sign-outs; members read | `GET /account/devices`, `GET /auth/sessions` for any session; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions` owner-only |
+| Add a device (pairing code approval) | Account | `POST /auth/device/lookup|approve|deny` for any session |
 | Delete account | Account | `DELETE /auth/account` (username, password, household PIN) |
 | Profile name and avatar | Profile | `PATCH /profiles/:id`, `DELETE /profiles/:id` |
 | Kids flag and age limit | Profile | `GET/PUT /profiles/:id/kids` |
@@ -86,13 +86,17 @@ Every row below is one setting or one action, with its real owner. "Account" and
 
 Every row marked "Account owner; members read" follows one rule: the write is
 owner-only. A member account session writing it answers `403 owner_required`
-("Only the account owner can change household settings."), and a paired TV
-answers `403 account_session_required`. The reads of those same inventories stay
+("Only the account owner can change household settings."). The reads of those same inventories stay
 open to any account session — a member still browses the household's PIN status,
 add-ons, connections, matches, gateways, devices and sessions, and checks a
 shared gateway's capacity — and the credential, profile and
 parental-policy routes stay self-service for any account session. `GET /auth/me`
 reports `capabilities.manage_account` only for the owner.
+
+A gated settings page (Xtream connections, Add-ons, Household PIN and the other
+"members read" rows) shows one message at a time: a failed request shows its
+error alone, otherwise a session that cannot write reads the page's read-only
+note. Never both, and never the same sentence twice.
 
 There is **no sign-in email** anywhere: an account is a `username`, a display
 `name` and a password, and nothing sends mail. The identity page shows the
@@ -281,12 +285,8 @@ Title **Account**. Rows, in order, each its own page or dialog:
    reads the household's PIN status.
 4. **Devices & sessions** — the page in [Devices and sessions](#devices-and-sessions).
    Only the account owner can sign a device out; a member reads the same list.
-   It is an account-session page: a device session gets no list, and the row
-   reads **Manage on the web** and opens the server dashboard instead.
 5. **Add a device** — the page where a TV signs in, opened from a device that
-   holds an account session. A paired TV or other device session has no such
-   row, and the server refuses its approval with `403 account_session_required`,
-   so a TV viewer pairs another TV from a phone, computer or the web dashboard.
+   is signed in, paired or by password.
    **Add a device**, with
    **"Open VIPTV on the other device, choose Sign in, then enter the code it
    shows."** — or **"…then scan the code it shows."** where the platform offers
@@ -339,14 +339,9 @@ Title **Account**. Rows, in order, each its own page or dialog:
 12. **Delete account** — danger, last, the page in
     [Delete account](#delete-account).
 
-A TV device session cannot manage the account, cannot read the devices list and
-cannot approve a pairing code: the server answers `account_session_required` to
-all three, and the app does not offer the rows. On TV, **Password**,
-**Household PIN** and **Delete account** are shown disabled with **"Manage this
-from a signed-in phone, computer or the web dashboard."**, and the **Devices &
-sessions** row reads **Manage on the web** and opens the server dashboard, not a
-list the server refuses (app#532). The rest of the group stays usable, because a
-TV must be able to sign out.
+A paired session has the same rows as a password sign-in. The TV does not
+implement **Password**, **Household PIN** or **Delete account**, so those rows
+are absent there; its **Devices & sessions** list is read-only.
 
 A member account session reads the household's inventory but cannot write it:
 **Household PIN**, **Add-ons**, **Source integrations**, **Xtream connections**,
@@ -404,8 +399,8 @@ now and Remove.
 
 Only the account owner can change connections. A member sees
 **"Only the account owner can change connections."** and has no write actions.
-A paired TV session reads **"Manage this from a signed-in phone, computer or the
-web dashboard."** and has no write actions. Server/provider errors use mapped
+A paired session follows its account's role. A failed request shows its error
+instead of the member line, never both. Server/provider errors use mapped
 copy, including **"The provider rejected this login. Check the username,
 password and subscription."**, **"This provider login is already in your
 account."**, **"This account has reached its limit of 64 connections."**,
@@ -677,10 +672,8 @@ web**, and the pages that need a browser session say where to use them.
    Left returns to the rail row that opened a page, and Back from a page lands on
    that row.
 10. **ACCT-SPLIT-10** On TV, Password, Household PIN and Delete account are
-    disabled with **"Manage this from a signed-in phone, computer or the web
-    dashboard."**; the Devices & sessions row reads **Manage on the web** and
-    opens the dashboard instead of a list a device session cannot read, while
-    Sign out keeps working.
+    absent; Devices & sessions opens the read-only list and Sign out keeps
+    working.
 11. **ACCT-SPLIT-11** Change password with a wrong current password shows
     **"That password is not correct."** and saves nothing; with a mismatch shows
     **"Passwords do not match."**; on success returns to Account with
@@ -722,12 +715,10 @@ web**, and the pages that need a browser session say where to use them.
     add-ons, source integrations, connections, matches, gateways, devices and
     sessions and checks a shared gateway's capacity, but every household write
     answers `403 owner_required` ("Only the account owner can change household
-    settings.") while the account owner's same write succeeds; a paired TV answers
-    `403 account_session_required` on the same writes.
-20. **ACCT-SPLIT-20** A paired TV or other device session gets no **Add a device**
-    row on any layout, and its approval answers `403 account_session_required`;
-    an account session's **Add a device** approves a code as before, and the TV
-    keeps **Sign out**.
+    settings.") while the account owner's same write succeeds, from a paired
+    device too.
+20. **ACCT-SPLIT-20** A paired session gets **Add a device** on phone, tablet,
+    desktop and web like a password sign-in, and approves a code.
 
 ## Superseded
 
@@ -748,10 +739,9 @@ web**, and the pages that need a browser session say where to use them.
   placeholder pages (**Notifications**, **General**) are not carried over.
 - The issue text's "sign-in email" is corrected here: there is no email. The
   household writes are gated by the server's owner role — a member answers
-  `403 owner_required`, a paired TV `403 account_session_required` — while the
-  other reads, credential, profile and parental-policy routes stay with
-  any account session; the devices list and pairing approval are
-  account-session only.
+  `403 owner_required` — while the other reads, credential, profile and
+  parental-policy routes, the devices list and pairing approval stay with any
+  session, paired or signed in.
 
 ## Unknowns
 
