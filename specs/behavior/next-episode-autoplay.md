@@ -23,7 +23,7 @@ This contract resolves an old conflict. The [Roku baseline](roku-ux-contract.md#
 [`decisions.md` #1](../../viptv-design-system/decisions.md#settled-with-the-product-owner)
 asked for an auto-advancing countdown. The TV, phone and desktop boards and
 research notes said "Nothing plays on its own." For the KMP app this contract
-replaces both: the end panel counts down 10 seconds and then plays the next
+replaces both: the end panel counts down 3 seconds and then plays the next
 episode, unless the viewer turned **Autoplay next episode** off or chose
 something else.
 
@@ -39,10 +39,15 @@ source I feel like it takes a long time to still checking sources and it
 doesn't actually auto play like our mobile autoplay is a lot better than what
 the TV autoplay is I don't think the TV actually even has autoplay"
 
+The 3-second length follows the owner, 2026-12-10
+([app#1363](https://github.com/viptv-org/app/issues/1363),
+[design#273](https://github.com/viptv-org/design/issues/273)): "we should go
+to next episode after 3s instead of 10".
+
 ## Intent
 
 When a series episode reaches its credits or ends, offer the next one over the
-picture. If the viewer does nothing, play it after 10 seconds. Moving focus
+picture. If the viewer does nothing, play it after 3 seconds. Moving focus
 around the panel is not a choice; choosing something else stops the countdown
 for that end. A viewer who
 never wants this turns it off once, on that device.
@@ -242,9 +247,10 @@ At the credits the countdown runs while the credits keep playing.
 
 Each opened panel gets one countdown:
 
-1. It lasts **10 s**, timed from the frame clock.
+1. It lasts **3 s**, timed from the frame clock. Phone, tablet, desktop, web
+   and TV read one shared duration.
 2. The primary action reads `Next episode in [N]`, where N counts down
-   10, 9 … 1 (whole seconds left, rounded up).
+   3, 2, 1 (whole seconds left, rounded up).
 3. A ring around the glyph empties continuously as the time runs out. The
    full track is drawn in the label colour at 28 % opacity, and the remaining
    arc starts at 12 o'clock with round caps. The glyph shrinks while the ring
@@ -346,7 +352,7 @@ Autoplay stops after a run of episodes nobody touched
 ## Setting: Autoplay next episode
 
 - Label `Autoplay next episode`, description
-  `Plays the next episode after a 10-second countdown. Applies to this device.`
+  `Plays the next episode after a 3-second countdown. Applies to this device.`
 - A switch, **on by default**. A change applies and saves at once, with no
   Save step.
 - **Per device:** it is a device-local record next to the TV Display record.
@@ -390,7 +396,7 @@ plays on its own"), is retired.
 | Phone/desktop primary, not counting | `Next episode` |
 | Phone/desktop secondary | `Watch credits` |
 | Setting | `Autoplay next episode` |
-| Setting description | `Plays the next episode after a 10-second countdown. Applies to this device.` |
+| Setting description | `Plays the next episode after a 3-second countdown. Applies to this device.` |
 | Phone settings group | `Next episode` |
 | Still-watching heading | `Are you still watching [Series]?` |
 | Still-watching episode line | `Up next · S[s] E[e] · [Episode title]` |
@@ -427,7 +433,7 @@ reduced motion the visible number is the only progress.
   action, not a separate `Starts in` card with Play now / Cancel. It cannot
   pause or buffer, because the media has ended.
 - **`decisions.md` #1 and the components Up Next card**: same as AND-037. The
-  countdown is 10 s, not the placeholder `[8]`.
+  countdown is 3 s, not the placeholder `[8]`.
 - **Roku baseline:** the [Roku contract](roku-ux-contract.md#next-episode-behavior)
   still records the frozen Roku `7d6b413` behaviour (auto-start in the last
   ten seconds). Roku, including the ROK-REMOTE-001 rebuild, adopts this
@@ -437,7 +443,7 @@ reduced motion the visible number is the only progress.
 
 1. **PLAY-NEXT-AUTOPLAY-01:** on phone, desktop and TV, a series episode
    reaches its end with a known next episode and the setting on. The panel
-   opens over the last frame, the primary action counts 10 down to 1, and at 0
+   opens over the last frame, the primary action counts 3 down to 1, and at 0
    the next episode plays exactly once. Neither panel has a footnote.
 2. **PLAY-NEXT-AUTOPLAY-02:** activating the primary action mid-countdown plays
    at once, exactly once.
