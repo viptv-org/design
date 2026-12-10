@@ -1,5 +1,13 @@
 # Design changes
 
+## 2026-12-10 — One IPTV providers page with connection methods
+
+Proposed ([IPTV-PROVIDERS-001](specs/behavior/iptv-providers.md)): Settings ›
+**IPTV providers** replaces Xtream connections and the Xtream and M3U cards of
+Source integrations. Adding one starts with a method picker (**Server and
+login**, **Playlist link**, room for more), each with its own form; rows are
+grouped by who can watch them.
+
 ## 2026-12-10 — Native TV live guide and surfing
 
 Accepted ([LIVE-TV-001](specs/behavior/live-native-tv.md)): channel numbers,
