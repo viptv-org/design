@@ -16,8 +16,11 @@ another device's **Account › Add a device**, not the phone remote.
 Source revisions: the KMP app's Settings at app `62e0c949`
 (`features/settings/`, `state/ControllerAccountDevices.kt`,
 `state/ControllerAccountDeletion.kt`, `state/ControllerAccountPassword.kt`,
-`state/SettingsPage.kt`, `state/SettingsRoute.kt`). The three account provider
-pages below describe **baseline** app behavior and cite their own revisions.
+`state/SettingsPage.kt`, `state/SettingsRoute.kt`). **Source integrations**
+below specifies the unified IPTV/Xtream, M3U and VIPTV Sources page (superseding
+the earlier standalone Xtream connections baseline); **VOD matches** and
+**Playback gateways** describe **baseline** app behavior and cite their own
+revisions.
 Backend routes are cited from `server/src/routes.rs`,
 `server/src/auth/middleware.rs`, `server/src/auth/actions.rs` and
 `server/src/kids/` in viptv-org/backend. The owner-only household-write rule is
@@ -65,8 +68,7 @@ Every row below is one setting or one action, with its real owner. "Account" and
 | Household PIN | Account owner; members read | `GET /parent/status`, `POST /parent/unlock` for any account session; `PUT /parent/pin` owner-only |
 | Add-ons (inventory) | Account owner; members read | `GET /addons` for any account session; `POST /addons`, `PATCH/DELETE /addons/:id` owner-only |
 | Add-on on/off for a profile | Profile | `GET/PUT /profiles/:id/addon-activation`, `GET/PUT /profiles/:id/integrations` |
-| Source integrations (VIPTV Sources and M3U) | Account owner; members read | `GET /profiles/:id/source-integrations` for any account session; `PUT /profiles/:id/source-integrations`, `DELETE /profiles/:id/source-integrations/:connection` owner-only |
-| Xtream connections | Account owner; members read | `GET/POST/PATCH/DELETE /iptv/connections`, credentials, refresh and live-default routes |
+| Source integrations (IPTV/Xtream accounts, M3U playlists and VIPTV Sources) | Account owner; members read | `GET/POST/PATCH/DELETE /iptv/connections` (credentials, status/check, refresh, adult/XXX filter, live-default and Live TV category/lineup routes) plus `GET /profiles/:id/source-integrations` for any account session and `PUT /profiles/:id/source-integrations`, `DELETE /profiles/:id/source-integrations/:connection` owner-only |
 | VOD match overrides | Account owner; members read | `GET/PUT /iptv/matches` |
 | Playback gateways and access grants | Gateway owner; shared accounts read and check capacity | `GET/POST/PATCH/PUT/DELETE /gateways*`; `POST /gateways/:id/check` stays open to a member |
 | Devices and sessions | Account owner for sign-outs; members read | `GET /account/devices`, `GET /auth/sessions` for any session; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions` owner-only |
@@ -78,7 +80,7 @@ Every row below is one setting or one action, with its real owner. "Account" and
 | Profile lock (local builds) | Device + profile | local store only |
 | Language: default audio and subtitles | Profile | `GET/PUT /profiles/:id/preferences` |
 | Source selection, quality, HDR, subtitle mode, size and colour | Profile | `GET/PUT /profiles/:id/preferences` |
-| Linked services (Simkl) | Profile | `GET/DELETE /profiles/:id/simkl`, `POST /profiles/:id/simkl/authorize` |
+| Linked services (Simkl — watch tracking/sync and "More like this" enrichment) | Profile | `GET/DELETE /profiles/:id/simkl`, `POST /profiles/:id/simkl/authorize` |
 | Import from Stremio | Profile | `POST /profiles/:id/imports/stremio/preview|…/review|…/apply` |
 | Autoplay next episode | Device | app-local; `PLAY-NEXT-AUTOPLAY-001` |
 | Display (accent, text size, reduce motion, screen saver, fit) | Device | TV local store |
@@ -93,7 +95,7 @@ shared gateway's capacity — and the credential, profile and
 parental-policy routes stay self-service for any account session. `GET /auth/me`
 reports `capabilities.manage_account` only for the owner.
 
-A gated settings page (Xtream connections, Add-ons, Household PIN and the other
+A gated settings page (Source integrations, Add-ons, Household PIN and the other
 "members read" rows) shows one message at a time: a failed request shows its
 error alone, otherwise a session that cannot write reads the page's read-only
 note. Never both, and never the same sentence twice.
@@ -102,9 +104,10 @@ There is **no sign-in email** anywhere: an account is a `username`, a display
 `name` and a password, and nothing sends mail. The identity page shows the
 display name and `@username`, never an email row.
 
-Simkl is profile-scoped because it tracks one person's viewing; it lives under
-Profile. No account-wide link exists, so the Account group has no **Linked
-services** row until one does.
+Simkl is profile-scoped and lives under **Profile › Linked services** for watch
+tracking/sync and Simkl enrichment ("More like this"). Simkl is not a metadata
+or catalog browsing provider. No account-wide link exists, so the Account group
+has no **Linked services** row until one does.
 
 ## The four groups
 
@@ -116,7 +119,7 @@ where the platform implements it.
 | **Profile** | Profile · Linked services · Parental controls · Import from Stremio |
 | **Playback** | Playback · Subtitles & audio |
 | **This device** | Display (TV) · Notifications (only where implemented) · Watch on TV (Android phone and tablet) · About · Help |
-| **Account** | Account · Password · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · Xtream connections · VOD matches · Playback gateways · Sign out · Delete account |
+| **Account** | Account · Password · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
 
 - **Profile** opens the page in [Profile](#profile): the current profile's name,
   avatar, kids flag, maturity limit, approved titles, lock, language, linked
@@ -319,15 +322,19 @@ Title **Account**. Rows, in order, each its own page or dialog:
    a QR code with its address, "This code expires in 5 minutes." and **New
    code** for a stale one; a request the server refuses shows "Couldn't get the
    configure link." with the server's own line, **Try again** and **Close**.
-7. **Source integrations** — VIPTV Sources and M3U. Only the account owner can
-   add, change or remove one; a member reads the list.
-8. **Xtream connections** — the account's Xtream providers; see
-   [Xtream connections](#xtream-connections-baseline).
-9. **VOD matches** — provider titles and their metadata overrides; see
+7. **Source integrations** — the single place to manage the account's
+   IPTV/Xtream accounts (multi-account, connection status/expiry/streams info,
+   optional adult/XXX content filtering, sync/check, Live TV categories & lineup
+   manager), M3U playlists and VIPTV Sources; see
+   [Source integrations](#source-integrations). Only the account owner can add,
+   change or remove a connection (unless
+   [own-account integration permission](integration-permissions.md) grants it);
+   a member reads the list.
+8. **VOD matches** — provider titles and their metadata overrides; see
    [VOD matches](#vod-matches-baseline).
-10. **Playback gateways** — shared stream gateways and their access grants; see
-    [Playback gateways](#playback-gateways-baseline).
-11. **Sign out** — danger, last but one, with the existing confirmation. Title
+9. **Playback gateways** — shared stream gateways and their access grants; see
+   [Playback gateways](#playback-gateways-baseline).
+10. **Sign out** — danger, last but one, with the existing confirmation. Title
     **Sign out of VIPTV on this phone?** on phone, **Sign out of VIPTV on this
     device?** on tablet, desktop and web, **Sign out of this TV?** on TV, with
     **"Your profiles and progress stay on your account."** · Cancel · Sign out
@@ -336,7 +343,7 @@ Title **Account**. Rows, in order, each its own page or dialog:
     device. You'll choose a server or local mode next."** (TV: **"Your local
     library and progress stay on this TV. You'll choose a server or local mode
     next."**) · Cancel · Change connection (danger).
-12. **Delete account** — danger, last, the page in
+11. **Delete account** — danger, last, the page in
     [Delete account](#delete-account).
 
 A paired session has the same rows as a password sign-in. The TV does not
@@ -344,74 +351,91 @@ implement **Password**, **Household PIN** or **Delete account**, so those rows
 are absent there; its **Devices & sessions** list is read-only.
 
 A member account session reads the household's inventory but cannot write it:
-**Household PIN**, **Add-ons**, **Source integrations**, **Xtream connections**,
-**VOD matches**, **Playback gateways** and the sign-out actions in **Devices &
-sessions** answer `403 owner_required` ("Only the account owner can change
-household settings."). The reads stay open — a member still lists add-ons,
+**Household PIN**, **Add-ons**, **Source integrations**, **VOD matches**,
+**Playback gateways** and the sign-out actions in **Devices & sessions** answer
+`403 owner_required` ("Only the account owner can change household settings.").
+The reads stay open — a member still lists add-ons, source integrations and
 connections, matches, gateways, devices and sessions, and checks a shared
 gateway's capacity — while password, delete-account, profile and parental-policy
 routes stay self-service for any account session.
 
-Account-level pages sit after **Source integrations** and before **Sign out**:
-**Xtream connections**, **VOD matches** and **Playback gateways**. Gateway
-access grants are managed from the Playback gateways page by the gateway owner.
+Account-level provider pages sit after **Add-ons** and before **Sign out**:
+**Source integrations**, **VOD matches** and **Playback gateways**. There is no
+separate **Xtream connections** row or page; Xtream accounts live inside
+**Source integrations**. Gateway access grants are managed from the Playback
+gateways page by the gateway owner.
 
-### Xtream connections (baseline)
+### Source integrations
 
-Source revision: [app `c053998c727b66ef601a81da25a136eccc0b211f`](https://github.com/viptv-org/app/commit/c053998c727b66ef601a81da25a136eccc0b211f).
+**Account › Source integrations** is the single place to manage all account
+source integrations: **IPTV/Xtream accounts**, **M3U playlists** and **VIPTV
+Sources** (unifying the previous standalone Xtream connections baseline at
+[app `c053998c727b66ef601a81da25a136eccc0b211f`](https://github.com/viptv-org/app/commit/c053998c727b66ef601a81da25a136eccc0b211f)).
 
-The **Xtream connections** page lists the account's connections. Each row shows
-its name, **Enabled** or **Disabled**, sync state (**Sync queued**, **Syncing**,
-**Up to date**, **Sync failed**, **Sync cancelled** or **Not synced yet**), and
-the enabled content scopes (**Live TV**, **Movies**, **Series**, or **No content
-enabled**). A failed refresh also shows the provider's mapped error. The page
-shows **Default live playlist** only when there is at least one enabled live
-connection; its choices are enabled live connections. The selected row is marked
-**Default live**.
-
-The page lead reads **"Xtream connections belong to this account. Live, movie
-and series catalogues come from each connection you enable."** The list offers
-**Add an Xtream connection**, **Refresh list**, and a connection count. With no
-connections it reads **"No Xtream connections yet. Add one to browse its
-catalogues."** A failed initial load reads **"Could not load connections."**
-with **Retry**; while no request has loaded the list it reads **"Connections are
-not loaded."**
-
-An owner can add a connection with **Connection name**, **Server URL**,
-**Username**, **Password**, and **Available content** choices (**Connection
-enabled**, **Live TV**, **Movies**, **Series**). The primary action is **Add
-connection** and is disabled until required values are valid. The server URL,
-username and password are never rendered again after save; saved credentials are
-never shown. Editing offers the name and content scopes only, with the note
-**"The server address and username stay as they are. Saved credentials are never
-shown."** **Replace password** asks only for **New password**. Each connection
-offers **Edit**, **Replace password**, **Sync now**, **Use as default live** when
-eligible, and **Remove**. Sync shows its returned state and any provider error;
-the page notice reads **"Sync requested. Refresh the list to check progress."**
-and a saved default notice reads **"Default live playlist saved."**
-
-Remove opens **Remove [connection name]?** with **"This removes the connection
-and its saved credentials. Its catalogues and live channels stop showing.
-Viewing history is kept."** and **Remove** / **Cancel**. A connection whose
-credentials have not been migrated shows **"Operator migration required before
-this connection can be changed."** and disables Edit, Replace password, Sync
-now and Remove.
-
-Only the account owner can change connections. A member sees
-**"Only the account owner can change connections."** and has no write actions.
-A paired session follows its account's role. A failed request shows its error
-instead of the member line, never both. Server/provider errors use mapped
-copy, including **"The provider rejected this login. Check the username,
-password and subscription."**, **"This provider login is already in your
-account."**, **"This account has reached its limit of 64 connections."**,
-**"This server cannot store credentials, so connections cannot be changed
-here."**, and **"The provider could not be reached. Try again."**
-
-On TV, the page replaces the list in place. Enter opens a connection's action
-page; Up/Down move through the list and actions, Left returns to the rail, and
-Back returns focus to the rail row that opened the page. Forms and remove
-confirmation keep Cancel available and return focus to their opener. Touch
-layouts use a sheet; pointer layouts use a dialog for the form.
+- **IPTV/Xtream accounts (multi-account):** lists every Xtream account
+  configured on this VIPTV account (up to the server limit of 64 connections).
+  Each connection shows its name, **Enabled** or **Disabled**, provider account
+  status/expiry and active/max streams info when available, sync state (**Sync
+  queued**, **Syncing**, **Up to date**, **Sync failed**, **Sync cancelled** or
+  **Not synced yet**), enabled content scopes (**Live TV**, **Movies**,
+  **Series**, or **No content enabled**), and its optional adult/XXX content
+  filtering state. A failed check or refresh also shows the provider's mapped
+  error. **Default live playlist** appears when at least one enabled live
+  connection exists, lists the enabled live connections, and marks the selected
+  row **Default live**.
+- **Adding, editing and checking IPTV/Xtream accounts:** an authorized session
+  adds an account with **Connection name**, **Server URL**, **Username**,
+  **Password**, **Available content** choices (**Connection enabled**, **Live
+  TV**, **Movies**, **Series**) and optional adult/XXX content filtering. The
+  primary action is **Add connection** and stays disabled until required values
+  are valid. Saved server URL, username and password are never rendered again
+  after save; saved credentials are never shown. Editing changes the name,
+  content scopes and adult/XXX content filter only, with the note **"The server
+  address and username stay as they are. Saved credentials are never shown."**
+  **Replace password** asks only for **New password**. Each connection offers
+  **Edit**, **Replace password**, **Sync now** / connection check, **Use as
+  default live** when eligible, **Live TV categories & lineup** management, and
+  **Remove**. Sync shows its returned state and any provider error; the page
+  notice reads **"Sync requested. Refresh the list to check progress."** and a
+  saved default notice reads **"Default live playlist saved."**
+- **Live TV categories & lineup manager:** inside **Source integrations**, each
+  enabled live connection lets the owner curate Live TV categories and channel
+  lineup visibility/order without leaving Settings or maintaining a second
+  configuration screen.
+- **M3U playlists:** managed on the same page alongside IPTV/Xtream accounts —
+  add, configure, refresh/check and remove M3U playlist connections, and manage
+  their Live TV categories and default live eligibility through the same source
+  list.
+- **VIPTV Sources:** configured, toggled and removed from the same unified page
+  rather than a separate screen.
+- **List states and removal:** the list offers adding a connection, **Refresh
+  list**, and a connection count. An empty IPTV list reads **"No Xtream
+  connections yet. Add one to browse its catalogues."** A failed initial load
+  reads **"Could not load connections."** with **Retry**; while no request has
+  loaded the list it reads **"Connections are not loaded."** Remove opens
+  **Remove [connection name]?** with **"This removes the connection and its
+  saved credentials. Its catalogues and live channels stop showing. Viewing
+  history is kept."** and **Remove** / **Cancel**. A connection whose
+  credentials have not been migrated shows **"Operator migration required before
+  this connection can be changed."** and disables Edit, Replace password, Sync
+  now and Remove.
+- **Permissions and errors:** only the account owner (or an account with
+  [own-account integration permission](integration-permissions.md)) can change
+  integrations. A session that cannot write reads **"Only the account owner can
+  change connections."** and has no write actions. A paired session follows its
+  account's role. A failed request shows its error instead of the read-only
+  line, never both. Server/provider errors use mapped copy, including **"The
+  provider rejected this login. Check the username, password and
+  subscription."**, **"This provider login is already in your account."**,
+  **"This account has reached its limit of 64 connections."**, **"This server
+  cannot store credentials, so connections cannot be changed here."**, and
+  **"The provider could not be reached. Try again."**
+- **Navigation and focus:** on TV, the page replaces the list in place. Enter
+  opens a connection's action page; Up/Down move through the list and actions,
+  Left returns to the rail, and Back returns focus to the **Source
+  integrations** rail row. Forms and remove confirmation keep Cancel available
+  and return focus to their opener. Touch layouts use a sheet; pointer layouts
+  use a dialog for forms.
 
 ### VOD matches (baseline)
 
@@ -646,9 +670,9 @@ web**, and the pages that need a browser session say where to use them.
    groups appear in the order Profile, Playback, This device, Account, and no row
    sits outside a group except the profile card.
 2. **ACCT-SPLIT-02** The Account group shows Account, Password, Household PIN,
-   Devices & sessions, Add a device, Add-ons, Source integrations, Xtream
-   connections, VOD matches, Playback gateways, Sign out and Delete account; no
-   row in it changes a single profile's playback.
+   Devices & sessions, Add a device, Add-ons, Source integrations, VOD matches,
+   Playback gateways, Sign out and Delete account (no standalone Xtream
+   connections row); no row in it changes a single profile's playback.
 3. **ACCT-SPLIT-03** The Playback group holds Playback and Subtitles & audio; on
    desktop and web the sidebar is no longer titled Account, and neither page is
    reachable from the Account group.
@@ -664,9 +688,10 @@ web**, and the pages that need a browser session say where to use them.
 7. **ACCT-SPLIT-07** Delete profile on the only profile is absent; on a second
    profile it asks **Delete [name]?** and, on confirmation, returns to the
    profile switcher with the profile gone. Cancel returns to the Profile page.
-8. **ACCT-SPLIT-08** Simkl appears under Profile › Linked services, not under
-   Account, and links and unlinks for the selected profile only. Switching
-   profiles shows that profile's link state.
+8. **ACCT-SPLIT-08** Simkl appears under Profile › Linked services for watch
+   tracking/sync and Simkl enrichment ("More like this") — never as a metadata
+   or browsing provider and never under Account — and links and unlinks for the
+   selected profile only. Switching profiles shows that profile's link state.
 9. **ACCT-SPLIT-09** On TV, the rail shows group labels, a **Profile** row and a
    **Switch profile** row; the remote walks the labels without stopping on them,
    Left returns to the rail row that opened a page, and Back from a page lands on
@@ -691,14 +716,17 @@ web**, and the pages that need a browser session say where to use them.
 15. **ACCT-SPLIT-15** On phone, Back from a sub-page returns to the list at the
     same scroll position with the same row visible; on tablet, desktop and web
     the rail stays visible and keeps the current row filled throughout.
-16. **ACCT-SPLIT-16** An account owner adds an Xtream connection, changes its
-    content scopes, replaces its password, syncs it, sets an eligible default
-    live playlist and removes it with confirmation. Saved server details and
-    credentials never appear in the list or edit form. A member and paired TV
-    session see the stated read-only guidance; a connection requiring operator
-    migration keeps its write actions disabled. Load, provider and sync failures
-    keep the page available with mapped error copy and a retry path. TV Back
-    returns focus to the row that opened the page.
+16. **ACCT-SPLIT-16** From **Account › Source integrations**, an account owner
+    manages IPTV/Xtream accounts (multi-account add, status/expiry/streams info,
+    content scopes, optional adult/XXX filtering, password replacement,
+    sync/check, Live TV categories & lineup manager, eligible default live
+    playlist and confirmed removal), M3U playlists and VIPTV Sources in one
+    place. Saved server details and credentials never appear in the list or edit
+    form. A session without write permission sees the stated read-only guidance;
+    a connection requiring operator migration keeps its write actions disabled.
+    Load, provider and sync failures keep the page available with mapped error
+    copy and a retry path. TV Back returns focus to the **Source integrations**
+    rail row.
 17. **ACCT-SPLIT-17** A member filters and searches VOD matches and opens a
     title; the account owner saves its metadata ID and sees that row update
     without losing list position or filters. Empty, filtered-empty and failed-
@@ -737,6 +765,9 @@ web**, and the pages that need a browser session say where to use them.
 - The app's current `AccountSettingsSidebar` (web), `SettingsSidebar` (desktop,
   phone) and `TvSettingsSidebar` row lists are replaced. `DESIGN_GAPS`-style
   placeholder pages (**Notifications**, **General**) are not carried over.
+- The earlier standalone **Account › Xtream connections** row and page are
+  superseded and unified into **Account › Source integrations**, alongside M3U
+  playlists and VIPTV Sources.
 - The issue text's "sign-in email" is corrected here: there is no email. The
   household writes are gated by the server's owner role — a member answers
   `403 owner_required` — while the other reads, credential, profile and
@@ -758,5 +789,6 @@ web**, and the pages that need a browser session say where to use them.
   gateway's capacity, but cannot write household configuration: the household
   PIN, add-ons, source integrations, connections, matches, gateways and
   device/session sign-outs are owner-only (backend `04bcbfc`).
-- No device evidence exists for the account page layouts. The three account
-  provider pages above have app source revisions, but no device parity evidence.
+- No device evidence exists for the account page layouts. The unified Source
+  integrations page and the baseline VOD matches and Playback gateways pages
+  above have no device parity evidence.
