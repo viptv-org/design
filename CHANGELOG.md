@@ -1,5 +1,14 @@
 # Design changes
 
+## 2026-12-10 — Next-episode countdown lasts 3 s
+
+[PLAY-NEXT-AUTOPLAY-001](specs/behavior/next-episode-autoplay.md#countdown):
+the end panel's countdown, at the credits or at the end, lasts 3 s on every
+platform from one shared duration: **Next episode in 3**, **2**, **1**, then
+the next episode plays. The setting reads **Plays the next episode after a
+3-second countdown. Applies to this device.** Cancelling is unchanged. Owner
+request; refs [app#1363](https://github.com/viptv-org/app/issues/1363).
+
 ## 2026-12-07 — Paired sessions act like a sign-in
 
 A device signed in by pairing or an auth code has its account's permissions,
