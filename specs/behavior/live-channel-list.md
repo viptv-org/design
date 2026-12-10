@@ -54,21 +54,23 @@ stored. Now and next come from one `get_short_epg` request per channel
 ## Today
 
 The phone row replaces the channel name with the programme title when a guide
-exists, so a guided row never says which channel it is; without a guide it
-shows the raw name (`TX | HOUSTON | FOX - KRIV`). The phone preview stretches
-the channel logo across a 196-tall hero. TV rows show the raw name and
-**Program information unavailable** on the 70 % of channels without a guide;
-with a guide on any visible row, TV switches to the time grid, where unguided
-rows are empty bars.
+exists, so a guided row never says which channel it is, and the guide's
+`ᴺᵉʷ` / `ᴸᶦᵛᵉ` superscripts show as text; without a guide it shows the raw
+name (`TX | HOUSTON | FOX - KRIV`). The phone preview stretches the channel
+logo across a 196-tall hero. TV without a guide shows raw names, truncated at
+300 wide, beside **Program information unavailable** on every row; with a
+guide on any visible row it switches to the time grid, whose channel column
+truncates the raw names (`AK | ANCHORAGE…`).
 
 ## Shared rules (every option)
 
 - **Clean name.** Drop the country/feed prefix, quality tags and `℠ ™`; for
-  `ST | CITY | NET - CALL` show the network as the name and
-  **`[call sign] · [City], [ST]`** as the detail line. Keep the raw name for
+  `ST | CITY | NET - CALL` the name is **`[network] · [call sign]`** and the
+  detail line **`[City], [ST]`**, so 184 ABC stations never read alike. Keep the raw name for
   search and accessibility.
-- **Detail line without a guide:** the affiliate line above, the event text
-  from the name for an event channel, otherwise the category in words
+- **Detail line without a guide:** the affiliate's place, the event text
+  from the name for an event channel (its id dropped and its timestamp as
+  **Wed 10:00 PM**), otherwise the category in words
   (**News**, **24/7 channel**, **UK · Entertainment**).
 - **Now / next only when known.** No progress bar, time, **Next** line or
   **Program information unavailable** placeholder on a channel without a
@@ -115,7 +117,7 @@ group per shelf hides most channels.
 
 - A channel with a guide shows its clean name and the programme on now; one
   without shows its clean name and detail line and no bar, time or **Next**.
-- `TX | HOUSTON | FOX - KRIV` reads **FOX** / **KRIV · Houston, TX**;
+- `TX | HOUSTON | FOX - KRIV` reads **FOX · KRIV** / **Houston, TX**;
   `UK | MTV [UHD]` reads **MTV**.
 - A title ending in `ᴸᶦᵛᵉ` shows the LIVE badge and no superscript.
 - An empty event slot sorts after the group's other channels.
