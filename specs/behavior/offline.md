@@ -49,7 +49,7 @@ on a server outage. Android TV does not run the download engine.
   end of the line. Network-only actions on rows stay disabled with **Needs a
   connection**.
 - **Page state (started offline only).** Until the server answers, every page
-  except Downloads draws the shared page state instead of its content: the
+  except Downloads and Settings (which keeps **Sign out** reachable) draws the shared page state instead of its content: the
   cause icon, the cause title, **This page needs your server. Your downloads
   still play.**, then **Retry** (primary) and **Downloads**. It replaces the
   banner on that page. No request is sent for the page and no request error is
@@ -80,9 +80,9 @@ on a server outage. Android TV does not run the download engine.
    Downloads with **Can't reach your server. Downloads still play.**; with no
    network it reads **You're offline. Downloads still play.**
 3. **OFFLINE-03:** started offline, Home, Discover, Search, Calendar, Live,
-   My List, Continue Watching, History and Settings each show the page state
+   My List, Continue Watching, History and Details each show the page state
    with the cause title, the explanation, **Retry** and **Downloads**, and no
-   request error.
+   request error. Settings stays reachable so the viewer can sign out.
 4. **OFFLINE-04:** **Retry** reads **Checking…** in the frame of the tap; when
    the server answers, the session restores without a sign-in.
 5. **OFFLINE-05:** when the server answers, a viewer still on the Downloads
