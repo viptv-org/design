@@ -1,5 +1,13 @@
 # Design changes
 
+## 2026-12-10 — Live channel list pitch
+
+Proposed: the Live list shows a clean channel name on every row and now/next
+only when the provider sends a guide, with no placeholders otherwise. On the
+owner's connection 40 % of 9,410 channels carry an EPG id and about 29 % get a
+guide. Three options with a recommended default, the clean list
+([LIVE-LIST-001](specs/behavior/live-channel-list.md)).
+
 ## 2026-12-07 — Paired sessions act like a sign-in
 
 A device signed in by pairing or an auth code has its account's permissions,
