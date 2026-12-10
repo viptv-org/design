@@ -269,7 +269,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Paging footer: a finished list reads **"You’ve reached the end."**; a later page that fails reads **"Couldn’t load more"** with a **Retry** button.
 - Still checking [2] addons
 - Partial add-on failure (ADDON-FAILURE-001): a Browse/Discover page that loaded shows this above the grid and a Details page near the metadata, only when some results loaded — **`[Add-on] didn't respond`** (two add-ons: **`[Add-on] and [Add-on] didn't respond`**; more: **`[Add-on] and [N] more didn't respond`**) with the action **Manage add-ons** opening Settings › Add-ons. It never replaces or hides the results that loaded.
-- Can't reach the backend. The backend is down or unreachable. Retrying in [n] seconds; this clears itself once the backend answers.
+- Offline ([OFFLINE-001](../specs/behavior/offline.md)): **You're offline. Downloads still play.** (no network) · **Can't reach your server. Downloads still play.** (network up, server down); on layouts without Downloads the banner reads **You're offline.** / **Can't reach your server.** · page state **You're offline** / **Can't reach your server** with "This page needs your server. Your downloads still play." · **Retry** (pending **Checking…**) · **Downloads**.
 - Pending labels (on the acted element, never a toast; §1 button state): **Saving…** · **Removing…** · **Installing…** · **Connecting…** · **Checking…** · **Signing in…** · the play-trigger **Starting playback** (accessible name). The failure line that follows a revert is the existing inline error with **Retry**, not a toast.
 
 ## Errors

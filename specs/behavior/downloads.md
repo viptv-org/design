@@ -90,9 +90,9 @@ and from a **Downloads** entry at the top of **My List**. Title **Downloads**.
 
 ## Offline
 
-- `ApplicationState.offline` is true when the backend is unreachable. A
-  banner at the top of every page reads `You're offline. Downloads still play.`
-  with **Downloads**; it hides on the Downloads page.
+- When and how the app is offline, its two messages, **Retry** and the page
+  state are [OFFLINE-001](offline.md). The banner carries **Downloads** and
+  hides on the Downloads page.
 - A start with no network at all opens straight to Downloads.
 - A downloaded title plays its local file whether online or not; nothing
   calls admission. Subtitles and audio come from the file.
