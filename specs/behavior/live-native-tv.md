@@ -112,6 +112,10 @@ Render: `a-grid-tv-banner-with-guide.png`.
   channel was started from, wrapping at the ends. The banner draws the new
   channel in the same frame; the stream starts once no key has arrived for
   400 ms, so holding Up walks the banner without opening a stream per channel.
+- **Unplayable channel.** A channel with no playable source keeps the player
+  and the stream already playing; its banner reads **Can't play this channel**
+  in place of the bar or the Live line. Channel Up/Down continue from it, Last
+  returns to the stream still playing, and OK on that banner opens its sources.
 - **Last channel.** The Last/Previous key, or D-pad Left while playing live
   with no overlay, returns to the previous channel.
 - **Number entry.** Digits (remote 0–9; keyboard on desktop and web) open a
