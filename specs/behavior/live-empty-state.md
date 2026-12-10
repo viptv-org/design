@@ -111,9 +111,13 @@ block draws without an action block or who line and reserves their height; the
 primary takes focus the frame it appears. No other loading state is drawn for
 this.
 
-**Set up live TV** opens Settings › Source integrations (Xtream and M3U live
-there). **Add-ons** opens Settings › Add-ons. Both are the existing destinations;
-nothing new is routed. A member's write answers
+**Set up live TV** opens **Settings › Account › Source integrations** — the
+unified account page where multi-account IPTV/Xtream connections, M3U playlists,
+VIPTV Sources and Live TV category/lineup management live (there is no separate
+Xtream connections page; see
+[ACCT-SPLIT-001](account-and-profile-settings.md#source-integrations)).
+**Add-ons** opens **Settings › Account › Add-ons**. Both are the existing
+destinations; nothing new is routed. A member's write answers
 `403 owner_required` ("Only the account owner can change household settings.");
 the who line says so before the tap instead of after it.
 
@@ -136,20 +140,20 @@ run. The page ground is `bg` and the page keeps its normal inset.
 - **Answered with no channels:** headline, the server's own human reason when it
   sent one (the app's `ServerMessages` filter still decides that), and
   **Try again** as the primary when the failure is retryable. **Source
-  integrations** is the secondary whenever the viewer may change sources, and
-  absent otherwise. No reason and no failure → the neutral body line in
-  `copy.md`.
+  integrations** (opening **Settings › Account › Source integrations**) is the
+  secondary whenever the viewer may change sources, and absent otherwise. No
+  reason and no failure → the neutral body line in `copy.md`.
 - **Failed before any page:** with no page and no request open nothing has
   proved a source is configured, so the block never claims one is set up. It
   keeps this section's block and metrics and reads **Could not load Live TV.**,
   then the message the request read (the app's own error text, its generic
-  message otherwise), **Try again**, and **Source integrations** whenever the
-  viewer may change sources. There is no Source chip, no skeleton and no
-  artwork.
+  message otherwise), **Try again**, and **Source integrations** (opening
+  **Settings › Account › Source integrations**) whenever the viewer may change
+  sources. There is no Source chip, no skeleton and no artwork.
 - **Empty after a filter** stays today's line, not this state.
 
 Retry re-requests the same query with the same filters and shows the loading
-form again. Back from Source integrations returns here.
+form again. Back from **Account › Source integrations** returns here.
 
 ## Artwork
 
@@ -288,9 +292,9 @@ today.
   action. The artwork, eyebrow, headline, body and who line are not focus stops.
   A held OK presses the focused action once; it does not repeat, and there is no
   hold action anywhere in this state.
-- **T return:** Back from Settings › Source integrations or Add-ons returns to
-  Live on the primary, re-requesting the page. If the request now has channels,
-  today's Live page shows instead.
+- **T return:** Back from **Settings › Account › Source integrations** or
+  **Settings › Account › Add-ons** returns to Live on the primary, re-requesting
+  the page. If the request now has channels, today's Live page shows instead.
 - **W:** no autofocus. Tab reaches the primary, then the secondary; Enter and
   Space activate. A pointer press keeps the existing 0.97 scale and hover steps.
 - **P and tablet:** taps. The primary is 54 tall, above the bottom bar; the
@@ -332,7 +336,8 @@ button in the no-source state.
    is no filter chip, no preview and no channel list anywhere on the page. The
    navigation's Live tab is focused; Down lands on **Set up live TV**.
 2. **LIVE-EMPTY-02:** from LIVE-EMPTY-01, OK on the primary opens Settings on
-    its **Source integrations** page; Back returns to Live with the primary
+    its unified **Account › Source integrations** page (where multi-account
+    Xtream and M3U connections live); Back returns to Live with the primary
     focused and a re-requested page.
 3. **LIVE-EMPTY-03:** the same profile on a phone at 390 × 844. The tall crop
     is a full-bleed band under the header, scrimmed into `bg` at its bottom
@@ -350,7 +355,8 @@ button in the no-source state.
 6. **LIVE-EMPTY-06 (paired TV):** a TV paired to an owner account shows both
     actions, exactly as the owner's phone does.
 7. **LIVE-EMPTY-07 (local mode):** a local build shows both actions and they
-    reach Settings › Source integrations and Settings › Add-ons.
+    reach **Settings › Account › Source integrations** and
+    **Settings › Account › Add-ons**.
 8. **LIVE-EMPTY-08 (no channels, loading):** one connection configured, the
     request open. The Source chip is present when a second connection exists and
     absent with one; no "No channels" copy is visible; six skeleton rows and the
