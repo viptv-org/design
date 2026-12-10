@@ -137,14 +137,18 @@ Phone, tablet, desktop and web keep the inventory row (logo, name, summary,
 **watch-activity strip** under the row, inside the same surface-1 card, split
 from it by a hairline:
 
-- Leading: a 20 activity icon in `text.secondary`.
+- Leading: a 20 activity icon in `text.secondary`, in the row's 44 logo column.
+- The **Receives your watch activity** tag, 8 above the title: a `fill.tag`
+  pill, radius 6, 12/600, 4 × 8 padding. On a kids profile it reads
+  **Receives watch activity · Not on kids profiles**.
 - Title: **Send watch activity** (15/600).
 - Note (13, `text.secondary`, wraps, never ellipsizes): the state note below.
-- Trailing: the switch, same component and colors as the row switch.
+- Trailing: the switch, same component and colors as the row switch, aligned
+  with the title.
 
-The row's summary line gets the **Receives your watch activity** tag after the
-provides summary: a `fill.tag` pill, radius 6, 12/600, 4 × 8 padding. On a kids
-profile the tag reads **Receives watch activity · Not on kids profiles**.
+The row's summary line never carries the tag. A tracking-only add-on's
+summary reads **Watch activity**; a mixed add-on keeps its provides summary.
+On TV the tag sits on the row's summary line, after the summary.
 
 An add-on whose only capability is tracking has no row switch: the strip's
 switch is its only per-profile control, and turning it on also turns the
