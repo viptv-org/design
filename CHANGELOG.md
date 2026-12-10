@@ -1,5 +1,13 @@
 # Design changes
 
+## 2026-12-10 — Native TV live guide and surfing
+
+Accepted ([LIVE-TV-001](specs/behavior/live-native-tv.md)): channel numbers,
+a TV time-grid guide and a phone grid guide where no gap is ever empty (a
+channel or gap without a programme is one **● Live · [detail]** block), a
+channel banner on every channel change, surfing, number entry and last
+channel. Guides for the visible rows come from one batched request.
+
 ## 2026-12-10 — Next-episode countdown lasts 3 s
 
 [PLAY-NEXT-AUTOPLAY-001](specs/behavior/next-episode-autoplay.md#countdown):
