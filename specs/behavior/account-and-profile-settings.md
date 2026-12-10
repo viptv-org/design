@@ -319,6 +319,9 @@ Title **Account**. Rows, in order, each its own page or dialog:
    a QR code with its address, "This code expires in 5 minutes." and **New
    code** for a stale one; a request the server refuses shows "Couldn't get the
    configure link." with the server's own line, **Try again** and **Close**.
+   An add-on that receives watch activity asks for consent at install and
+   carries a per-profile **Send watch activity** switch
+   ([ADDON-WATCH-ACTIVITY-001](addon-watch-activity.md)).
 7. **Source integrations** — VIPTV Sources and M3U. Only the account owner can
    add, change or remove one; a member reads the list.
 8. **Xtream connections** — the account's Xtream providers; see

@@ -104,6 +104,9 @@ add-ons into VIPTV? Uncheck any you do not want." Provide Select all, Clear all
 and Continue without add-ons. Unavailable add-ons stay disabled with a reason;
 existing add-ons are identified. New add-ons are only saved at final confirmation
 and are account-wide. Skipping add-ons never removes existing configuration.
+An add-on that receives watch activity shows its tag and "Off until you turn it
+on in Add-ons."; the import never consents for any profile
+([ADDON-WATCH-ACTIVITY-001](addon-watch-activity.md)).
 
 Supported title/history rows start selected. Search, status filters and individual
 checkboxes expose the actual names, type, episode, planned changes and resume
