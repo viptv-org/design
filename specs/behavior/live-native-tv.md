@@ -52,9 +52,12 @@ phone's cast controller steps channels (PLAY-CAST-001).
 
 ## Shared rules (every option)
 
-- **Channel number** is the channel's position in the provider's list
-  (`ordinal + 1`, 1–9,410), shown before the logo everywhere a channel is
-  listed. It is the number that number entry tunes.
+- **Channel number** is the provider's own number (Xtream `num`, M3U
+  `tvg-chno`) when it sends one, otherwise the channel's position in the
+  provider's list (`ordinal + 1`, 1–9,410)
+  ([backend#421](https://github.com/viptv-org/backend/issues/421)). It shows
+  before the logo everywhere a channel is listed and is the number that number
+  entry tunes.
 - **No guide is a Live block.** A channel with no programme in view draws one
   block across the whole time window (or the Now and Next columns): a red dot,
   **Live**, then its detail line (**Sports**, **Anchorage, AK**,
@@ -146,10 +149,8 @@ version is player-first.
 
 ## Unknown
 
-- Whether to show the provider's own `num` instead of the list position needs
-  the backend to store it; positions change when the provider reorders.
+- The renders number channels by list position; the provider's `num` was not
+  sampled.
 - Fire TV's basic remote has no channel or number keys, so surfing there is
-  D-pad only; which keys the owner's remote sends was not checked on a device.
-- The 400 ms debounce, 4 s banner and 8 s mini-guide timeouts are proposed
-  values, not measured against a reference box.
+  D-pad Up/Down and Left; to be checked on the TV emulator once built.
 - M3U and XMLTV guides were not measured (LIVE-LIST-001).
