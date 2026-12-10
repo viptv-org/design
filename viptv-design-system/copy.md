@@ -354,7 +354,7 @@ Controls and states on every platform (`components.md` §10). Phone, tablet and 
 | Remove from My List | Remove from My List? | "“{title}” leaves this list. Watched history is preserved." · Cancel · Remove (danger) · then the §9 toast with **Undo** |
 | Remove from Continue Watching | Remove from Continue Watching? | "“{title}” leaves this list. Watched history is preserved." · Cancel · Remove (danger) · then the §9 toast with **Undo** |
 | Remove addon | Remove [Addon]? | "Its catalogs leave this device." (local mode) · Cancel · Remove (danger) |
-| Manage addon (TV) | Manage [Addon] | Enable / Disable · Send watch activity: On / Off (only for an add-on that receives watch activity, ADDON-WATCH-ACTIVITY-001) · Reconfigure (only when the add-on is configurable) · Remove add-on (danger) · Cancel |
+| Manage addon (TV) | Manage [Addon] | Enable / Disable · Reconfigure (only when the add-on is configurable) · Remove add-on (danger) · Cancel |
 | Reconfigure add-on (TV, configurable add-ons only) | Reconfigure [Addon] | "Scan this code with a phone or computer camera to change [Addon]'s settings." · the configure address in text · "This code expires in 5 minutes." · New code · Close. A link the server refuses reads "Couldn't get the configure link." with the server's own line when it sent one, · Try again · Close |
 | Parent PIN | Enter parent PIN (TV sign-out: "Enter parent PIN to sign out") | "Enter the parent PIN to continue." (TV: "Use your remote or a connected keyboard.") · Done · Cancel |
 | Watch on TV (Android phone and tablet, proposed) | Watch on TV | "Connect to a Vizio SmartCast TV on the same network." |
@@ -460,20 +460,6 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 - Delete account: type the username to confirm ("Type [username] to confirm"), the account password, plus the household PIN when one is set. "The username or password is not correct." · "The parent PIN is not correct." · "Other accounts still need an owner. Have them delete their accounts first." · "Could not delete your account. Nothing was changed. Try again." Success signs out with "Your account was deleted."
 - The TV does not implement password, household PIN or account deletion, so those rows are absent there; **Devices & sessions** opens read-only without sign-out actions.
 - Settings › Xtream connections: a session that cannot change connections reads "Only the account owner can change connections."; a failed request shows its own error instead, never both.
-
-## Add-ons that receive watch activity — proposed ([ADDON-WATCH-ACTIVITY-001](../specs/behavior/addon-watch-activity.md))
-
-- Tag: **Receives your watch activity** · on a kids profile **Receives watch activity · Not on kids profiles**. **Provides** filter entry: **Watch activity**.
-- Install button while the manifest is read: **Checking…**, then **Installing…**.
-- Consent step: the add-on name · **From [host] · v[version]** · the tag · the body line · **Only [Profile] is affected. Other profiles can turn it on in Add-ons.** · checkbox **Allow [Addon] to receive [Profile]'s watch activity** · **Install** · **Cancel**.
-- Body line by what the manifest declares: `player` **Sends what [Profile] plays, pauses and stops, with the position, to [host].** · `library` **Sends what [Profile] adds to My List and marks watched to [host].** · both **Sends what [Profile] plays, pauses and stops, and what it adds to My List and marks watched, to [host].**
-- Kids variant (no checkbox): **Kids profiles never send watch activity. [Addon] installs for the account; other profiles can turn it on.**
-- Overlap variant (no checkbox): **[Profile] already sends its watching to Simkl.** · **VIPTV keeps sending to Simkl and leaves [Addon] off for this profile, so nothing is counted twice. You can turn it on in Add-ons.**
-- Strip title: **Send watch activity**. Notes: on — the body line · **Off for [Profile]. Nothing is sent.** · **[Addon] updated and now also asks for [what]. Turn on to allow it.** (`[what]`: **what you play**, **your My List and watched marks**, or both joined by **and**) · **Simkl is linked to [Profile], so your watching already reaches Simkl. Turning this on sends it to both.** · **Sending to both Simkl and [Addon].** · **Kids profiles never send watch activity.** · **Turn on [Addon] for this profile first.** · **Watch activity needs a server account.**
-- Failed switch save: **Couldn't change watch activity.** · **Retry**.
-- Switch accessible name: **Send watch activity to [Addon] for [Profile]**.
-- TV **Manage [Addon]** action: **Send watch activity: On** / **Send watch activity: Off**.
-- Stremio import add-on review: the tag with **Off until you turn it on in Add-ons.**
 
 ## Casting — proposed ([PLAY-CAST-001](../specs/behavior/cast-to-tv.md))
 
