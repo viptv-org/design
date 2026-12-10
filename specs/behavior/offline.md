@@ -10,10 +10,12 @@ Source: `state/ControllerConnectivity.kt`, `state/ControllerSession.kt`
 
 ## Scope
 
-Only layouts that have Downloads enter this state: Android phone and tablet.
-TV, desktop and the browser have no Downloads, never start offline and keep the
-backend banner ([components §9](../../viptv-design-system/components.md#9-feedback))
-on a server outage. Android TV does not run the download engine.
+Every layout shows the same server-down banner with the same copy and
+**Retry**; it has no Dismiss. Only layouts that have Downloads (Android phone
+and tablet) also start offline, show the page state and add
+"Downloads still play." to the message. TV, desktop and the browser have no
+Downloads: their banner reads the cause alone (**Can't reach your server.**)
+with **Retry**. Android TV does not run the download engine.
 
 ## When the app is offline
 
@@ -38,13 +40,21 @@ on a server outage. Android TV does not run the download engine.
 | Where | No network | Server unreachable |
 |---|---|---|
 | Banner above the page, and a played title without a download | **You're offline. Downloads still play.** | **Can't reach your server. Downloads still play.** |
+| Banner on a layout without Downloads (TV, desktop, browser) | **You're offline.** | **Can't reach your server.** |
 | Downloads page line | the same line | the same line |
 | Page state for a page that needs the server | **You're offline** | **Can't reach your server** |
 
 - **Banner:** under the header on every page except Downloads, Player and the
   entry/profile screens. A 36 round icon (wifi-off for no network, cloud-off for
-  the server), the message, and under it **Retry** and **Downloads** pills. Max
-  width 520, radius 20, surface colour.
+  the server), the message, and under it **Retry** and, where the layout has
+  Downloads, **Downloads** pills. Max width 520, radius 20, surface colour. It
+  stays until the server answers; there is no Dismiss.
+- **TV banner:** the same message and **Retry**, a single row centred at the
+  top (96 × scale from the top edge, max width 1100 × scale): a 72 × scale
+  round icon, the message bold 30 × scale / 40 × scale, then **Retry** as a
+  72 × scale `TvAction`. It never takes focus by itself; Up from the topmost
+  control of the page reaches **Retry** and Down returns to the page. When it
+  leaves while focused, focus goes back to the page.
 - **Downloads line:** the icon and message at body colour, with **Retry** at the
   end of the line. Network-only actions on rows stay disabled with **Needs a
   connection**.
@@ -87,5 +97,9 @@ on a server outage. Android TV does not run the download engine.
    the server answers, the session restores without a sign-in.
 5. **OFFLINE-05:** when the server answers, a viewer still on the Downloads
    landing goes Home; a viewer on another page stays there and it loads.
-6. **OFFLINE-06:** on Android TV a server outage shows the backend banner and
-   Play reports the server failure, never a Downloads message.
+6. **OFFLINE-06:** on TV, desktop and the browser a server outage shows the
+   banner **Can't reach your server.** with **Retry** and no Dismiss; Play
+   reports the server failure, never a Downloads message.
+7. **OFFLINE-07:** on TV the banner never takes focus; Up from the top of a
+   page reaches **Retry**, Down returns to the page, and when the server answers
+   the banner leaves and focus returns to the page.
