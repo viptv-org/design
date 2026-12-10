@@ -1,15 +1,5 @@
 # Design changes
 
-## 2026-12-10 — Consent for add-ons that receive watch activity
-
-Proposed: an add-on that declares Stremio's `player` or `library` resource
-installs only after the viewer ticks **Allow [Addon] to receive [Profile]'s
-watch activity**. Consent is per profile, shown and revoked with a **Send watch
-activity** switch on the add-on's card, and asked again when an upgrade adds a
-resource. Kids profiles never send. With Simkl linked natively, a Simkl tracker
-installs off and Simkl keeps the events until the viewer turns the add-on on
-([ADDON-WATCH-ACTIVITY-001](specs/behavior/addon-watch-activity.md)).
-
 ## 2026-12-07 — Paired sessions act like a sign-in
 
 A device signed in by pairing or an auth code has its account's permissions,
