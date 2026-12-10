@@ -49,12 +49,13 @@ with **Retry**. Android TV does not run the download engine.
   the server), the message, and under it **Retry** and, where the layout has
   Downloads, **Downloads** pills. Max width 520, radius 20, surface colour. It
   stays until the server answers; there is no Dismiss.
-- **TV banner:** the same message and **Retry**, a single row centred at the
-  top (96 × scale from the top edge, max width 1100 × scale): a 72 × scale
-  round icon, the message bold 30 × scale / 40 × scale, then **Retry** as a
-  72 × scale `TvAction`. It never takes focus by itself; Up from the topmost
-  control of the page reaches **Retry** and Down returns to the page. When it
-  leaves while focused, focus goes back to the page.
+- **TV banner:** the same message and **Retry** in the TV outage card centred
+  at the top (96 × scale from the top edge, 980 × scale wide, radius
+  28 × scale): a 72 × scale round cause icon, the message bold 44 × scale /
+  52 × scale, then **Retry** as a 72 × scale `TvAction` at its bottom left. It
+  never takes focus by itself; Up from the topmost control of the page reaches
+  **Retry** and Down returns to the page. When it leaves while focused, focus
+  goes back to the page.
 - **Downloads line:** the icon and message at body colour, with **Retry** at the
   end of the line. Network-only actions on rows stay disabled with **Needs a
   connection**.
