@@ -161,6 +161,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Desktop title bar (Tauri):** 40 tall + hairline. It holds the wordmark, Back / Forward, a centred 460 search, and window controls. It is hidden in the fullscreen player. It has a pairing variant for sign-in (no search).
 - **Rail (D):** 84 wide. Items are 64 × 58 with radius 14: Home, Discover, Live, My List (web adds Search). The bottom holds Settings and the avatar. The current item has a surface-2 fill.
 - **TV rail:** 144 wide, icons only. Focusing it expands a 520 labelled menu over a 0.55 scrim, with the profile on top, then Search, Home, Discover, Live TV, My List, and Settings at the bottom. The Settings menu carries the four group labels (18/700, +0.08em, uppercase, `text.tertiary`, 24 × scale above a group's first row and 8 × scale below its last) and holds **Profile**, **Switch profile**, Playback, Subtitles & audio, Display, About, Account, Add-ons, Source integrations, Parental controls ([ACCT-SPLIT-001](../specs/behavior/account-and-profile-settings.md)).
+- **TV Back and page entry:** Back on a scrolled page scrolls to its top and focuses its top control; Back there focuses the navigation. Entering a page from the navigation focuses its first control. [LIVE-TV-001](../specs/behavior/live-native-tv.md) applies it to the Live guide.
 
 ---
 

@@ -1,5 +1,14 @@
 # Design changes
 
+## 2026-12-13 — TV Live guide: Back climbs one level
+
+[LIVE-TV-001](specs/behavior/live-native-tv.md#tv-grid-guide): Back in the
+grid scrolls to the first row and focuses the selected chip, then the Live
+tab, then the navigation's own Back. Down from the Live tab lands on the
+chip, and the grid runs to the screen's bottom edge. The general TV rule is
+in `components.md` §7. Owner request; refs
+[design#283](https://github.com/viptv-org/design/issues/283).
+
 ## 2026-12-10 — Native TV live guide and surfing
 
 Accepted ([LIVE-TV-001](specs/behavior/live-native-tv.md)): channel numbers,
