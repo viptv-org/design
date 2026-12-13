@@ -124,7 +124,7 @@ where the platform implements it.
 - **Profile** opens the page in [Profile](#profile): the current profile's name,
   avatar, kids flag, maturity limit, approved titles, lock, language, linked
   services and delete. The shell's profile card above the groups carries the
-  switcher, so only TV needs a separate **Switch profile** entry (in its rail).
+  switcher, so only TV needs a separate **Switch profile** entry (in its Settings list).
 - **Parental controls** is the existing per-profile limits page (every profile's
   kids flag, age limit, approved and blocked titles). The household PIN that
   gates it is an account value and sits under Account. app#255 makes every one
