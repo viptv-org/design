@@ -78,7 +78,7 @@ Every row below is one setting or one action, with its real owner. "Account",
 | VOD match overrides | Account | `GET/PUT /iptv/matches` |
 | Playback gateways and their grants | The account that registered the gateway | `GET/POST /gateways`, `PATCH/PUT/DELETE /gateways/:id`, `GET/PUT /gateways/:id/grants`, `POST /gateways/:id/check` |
 | Share a gateway with all server accounts | Server owner, on a gateway it registered | `share_with_all_accounts` on `POST /gateways`, `PATCH/PUT /gateways/:id` |
-| Devices and sessions | Account | `GET /account/devices`, `GET /auth/sessions`; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions`, `POST /auth/device/revoke`, `DELETE /devices/:id` |
+| Devices and sessions | Account | `GET /account/devices`, `GET /auth/sessions`; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions`, `POST /auth/device/revoke`, `DELETE /devices/:id`; proposed: `PATCH /account/devices/:id` (rename) and signing out every session but the current one (backend#463) |
 | Server administration: account directory, any account's devices, audit log | Server owner | `GET /auth/accounts`, `GET /admin/devices`, `DELETE /admin/devices/:id`, `GET /auth/events` |
 | Add a device (pairing code approval) | Account | `POST /auth/device/lookup|approve|deny` for any session |
 | Delete account | Account | `DELETE /auth/account` (username, password, household PIN) |
@@ -128,7 +128,7 @@ Proposed ([design#287](https://github.com/viptv-org/design/issues/287)).
 | Capability | True when | Gates |
 |---|---|---|
 | `manage_account` | `role == "owner"` | Server administration and **Share with all server accounts** |
-| `manage_own_account` | an `owner` or `member` account session whose active profile passes the parent check | Household PIN, device and session sign-outs, **Register gateway** |
+| `manage_own_account` | an `owner` or `member` account session whose active profile passes the parent check | Household PIN, device rename and sign-outs, **Register gateway** |
 | `manage_integrations` | the same condition as `manage_own_account` | Add-ons, source integrations, VOD matches ([ACCOUNT-INTEGRATIONS-01](integration-permissions.md)) |
 
 A server that omits `manage_own_account` or `manage_integrations` is older
@@ -421,7 +421,8 @@ Title **Account**. Rows, in order, each its own page or dialog:
 
 A paired session has the same rows as a password sign-in. The TV does not
 implement **Password**, **Household PIN** or **Delete account**, so those rows
-are absent there; its **Devices & sessions** list is read-only.
+are absent there; its **Devices & sessions** page renames and signs out other
+devices but has no **Sign out of all devices**.
 
 A member account session has the same Account rows and the same write actions
 as the server owner's; [Roles](#roles) is the rule. The only owner-only control
@@ -676,7 +677,7 @@ password**. Primary **Change password**, secondary **Cancel**.
 
 - Success: return to the Account page and show **"Password changed. Other devices
   stay signed in."** — accurate, because no route revokes them; offering
-  **"Sign out other devices"** is the Devices page's job.
+  **Sign out all other devices** is the Devices page's job.
 - Wrong current password: inline **"That password is not correct."** on the
   Current password field; the field is cleared, the new password is kept.
 - Mismatch: inline **"Passwords do not match."** under Confirm.
@@ -686,33 +687,194 @@ password**. Primary **Change password**, secondary **Cancel**.
 
 ## Devices and sessions
 
-The existing page (`W3Account` board), unchanged in shape. It is an
-account-session page: a device session — a paired TV, or a phone whose session
-was recorded without the native origin — cannot read the devices list, so its
-Account page shows the **Manage on the web** row and opens the dashboard instead
-(app#532).
+Status: **proposed**. The baseline (app `ad1329a0`, `AccountDevicesScreen`,
+`AccountDeviceRow`, `TvAccountDevices`; backend `8a21ad8`,
+`engine_v3/account_devices.rs`) draws one flat list: a 40 icon tile with one of
+two icons, the stored name or **This browser** / **Browser** / **VIPTV app**,
+and **Now** or **Signed in [day]**. Every sign-in adds a row, so a device that
+signs in again appears twice under the same name. The backend half is
+viptv-org/backend#463 and the app half viptv-org/app#1449.
 
-- Lead: **"Everywhere [name]'s account is signed in. Signing a device out doesn't
-  delete anything from the account."**
-- One row per signed-in device: a 40 icon tile, the device name 15/600 — the
-  session's own name, else **This browser** for a browser session and **VIPTV
-  app** for an app session — and **Now** or **Signed in [when]**. The current
-  device reads **This device** in place of a sign-out action.
-- The list holds only this account's devices. The sign-out actions below appear
-  when `manage_own_account` is true, for an `owner` or `member` session alike;
-  otherwise the page reads its [read-only note](#roles).
-- **Sign out** on each other row opening **Sign out
-  [device name]?** · **"This device will need to sign in again. Your profiles,
-  lists and history stay on your account."** · Cancel · Sign out (danger).
-- **Sign out of all devices** below the list (240 × 40, danger fill). It signs out this device too, so it is offered on the device
-  you are using as well: **Sign out of all devices?** · **"Every device,
-  including this browser, will need to sign in again. Your profiles, lists and
-  history stay on your account."** · Cancel · Sign out of all devices (danger).
-  Confirming clears this device's session and returns to sign-in.
-- Empty: **"No other devices are signed in."** Loading: three 68-high skeleton
-  rows. Failure: the error line plus **Retry**, with the list left as it was; a
-  loaded list also offers **Refresh**.
-- Refresh after every successful sign-out; a row that disappears stays gone.
+The page answers three questions for each row: which physical device is it,
+is it still in use, and is it mine. It lists the account's own sessions only.
+Any account session opens it, a paired TV included; a server that refuses the
+list (`403`) leaves the Account row reading **Manage on the web**, which opens
+the dashboard. Who may rename and sign out is [Roles](#roles): every write
+below follows `manage_own_account`, and while it is false the page shows no
+**Rename** or sign-out action and reads its [read-only note](#roles).
+
+### One row per installation
+
+- Every installation keeps one random `client_device_id` (local preferences on
+  Android, iOS and desktop; `localStorage` on web) and sends it with every
+  sign-in, registration, recovery and pairing. It survives sign-out and is new
+  only after a reinstall or cleared browser data.
+- A sign-in with a `client_device_id` the account already has replaces that
+  installation's session: still one row, with its custom name kept and a new
+  **Signed in** time.
+- Two devices of the same model have different ids and stay two rows. Their
+  names match until one is renamed, and the **Active** and **Signed in** times
+  tell them apart.
+- A session from a client that sends no id stays one row per sign-in, as in the
+  baseline. It is never merged by name.
+
+### Layout
+
+The page title is **Devices & sessions** on every layout. Under it, the lead:
+**"Everywhere [name]'s account is signed in. Signing a device out doesn't
+delete anything from the account."**
+
+1. **This device** — a group label over one card holding the device in use.
+2. **Other devices** — a group label over one card holding every other
+   session, most recently active first; a session never active sorts by its
+   sign-in time. Empty: **"No other devices are signed in."** in place of the
+   card.
+3. The bulk actions: **Sign out all other devices** when at least one other row
+   exists, then **Sign out of all devices** (not on TV).
+
+Group labels use the Settings group-label role of each layout
+([Settings shell per platform](#settings-shell-per-platform)) and are headings,
+never focus stops.
+
+### The row
+
+| Part | Content |
+|---|---|
+| Icon | 40 tile at radius 10 on a 0.08 white fill, 20 Lucide icon in `text-primary`, picked by platform (table below) |
+| Name | The session's name, else the platform's default name; 15/600, one line, ellipsized |
+| Line 1 | **[Platform] · VIPTV [version]**, then **· [profile]** when the session has an active profile of this account. **VIPTV [version]** is dropped when the version is unknown |
+| Line 2 | **[Activity] · Signed in [date], [time]** |
+
+Activity is measured from the later of the session's last request and last
+progress write, in the device's locale and clock:
+
+| Age | Reads |
+|---|---|
+| This device, or under 5 minutes | **Active now** |
+| Under 1 hour | **Active [N] min ago** |
+| Under 24 hours | **Active [N]h ago** |
+| The calendar day before | **Active yesterday** |
+| Older | **Active [Mon D]**, with the year when it is not this year (**Active Dec 14, 2025**) |
+| No activity recorded | omitted; line 2 is **Signed in [date], [time]** alone |
+
+**Signed in [date], [time]** is the session's sign-in moment: **Signed in Dec
+14, 3:42 PM** (24-hour clock: **Signed in Dec 14, 15:42**), with the year when
+it is not this year. It never collapses to a day name.
+
+Platform comes from the session's `X-VIPTV-Client` value (`[platform]/[version]`),
+else from its kind:
+
+| Client platform | Icon | Platform label | Default name |
+|---|---|---|---|
+| `web` | `Globe` | Web | **[Browser] on [OS]** sent by the browser, else **Web browser** |
+| `android-phone` | `Smartphone` | Android | The device model (**Pixel 8**), else **Android phone** |
+| `android-tv` | `Tv` | Android TV | **Fire TV** on Amazon hardware, else the model, else **Android TV** |
+| `ios` | `Smartphone` | iOS | **iPhone** or **iPad** |
+| `desktop-windows` | `Laptop` | Windows | **Windows computer** |
+| `desktop-macos` | `Laptop` | macOS | **Mac** |
+| `desktop-linux` | `Laptop` | Linux | **Linux computer** |
+| `tv-web`, `webos`, `tizen`, `roku` | `Tv` | TV browser, webOS, Tizen, Roku | **[Platform label] TV** |
+| none, kind `browser` | `Globe` | Web | **Web browser** |
+| none, kind `device` | `MonitorSmartphone` | VIPTV app | **VIPTV app** |
+
+- The web client names itself **[Browser] on [OS]** from its user agent:
+  browser Chrome, Edge, Firefox, Safari, Opera or Samsung Internet, OS Windows,
+  macOS, Linux, ChromeOS, Android, iPhone or iPad (**Chrome on Linux**,
+  **Safari on iPhone**). An unknown browser reads **Browser on [OS]**; an
+  unknown OS drops **on [OS]**.
+- Each client sends its default name as `device_name` at sign-in. A blank or
+  unchanged default never overwrites a name the viewer chose.
+- No row shows an IP address, location, token or session id.
+
+### Actions
+
+
+| Action | Where | Result |
+|---|---|---|
+| **Rename** | Every row, This device included | The rename dialog |
+| **Sign out** | Every other row | **Sign out [device name]?** · "This device will need to sign in again. Your profiles, lists and history stay on your account." · Cancel · Sign out (danger) |
+| **Sign out all other devices** | Below the list, when another row exists | **Sign out all other devices?** · "Every device except this one will need to sign in again. Your profiles, lists and history stay on your account." · Cancel · Sign out other devices (danger) |
+| **Sign out of all devices** | Below that, not on TV | **Sign out of all devices?** · "Every device, including this one, will need to sign in again. Your profiles, lists and history stay on your account." · Cancel · Sign out of all devices (danger). Confirming clears this device's session and returns to sign-in |
+
+This device has no **Sign out** in the list; leaving it is **Account › Sign
+out**. A write answered `403 parent_required` closes its dialog and the page
+reads the restricted note from [Roles](#roles).
+
+**Rename device** (dialog on tablet, desktop, web and TV; bottom sheet on
+phone):
+
+- Title **Rename device**, field **Device name** holding the current name with
+  it selected, note "Only shown in your account's device list.", **Save** /
+  **Cancel**.
+- The name is trimmed and 1–80 characters; control characters are dropped as
+  typed and the field stops at 80. **Save** is disabled while the trimmed name
+  is empty or unchanged.
+- **Save** reads **Saving…** and the dialog stays until the server answers.
+  Success closes it and the row shows the new name; the list order does not
+  change. Failure keeps the typed name and shows one line: "Use 1 to 80
+  characters." (`400`), "This device is no longer signed in." (`404`, the
+  list refreshes and the dialog closes), or "Could not rename the device. Try
+  again."
+- Cancel, Back and Escape close it without saving.
+
+A sign-out in flight draws **Signing out…** on the confirming button; success
+removes the row (focus rules below) and refreshes the list. A row that
+disappears stays gone. A failed sign-out keeps the dialog with "Could not sign
+out [device name]. Try again."
+
+### Per layout
+
+- **Phone (390):** the pushed sub-page with the 48 header row titled **Devices
+  & sessions**, content 16 side padding, group label and cards as the Settings
+  list draws them (radius 14, 0.06 white fill, hairlines between rows). A row
+  is 12 / 16 padded, at least 72 high, with the icon, the name and both lines,
+  and a 44 **More** button (`Ellipsis`) that opens a bottom sheet holding
+  **Rename** and, on other rows, **Sign out** (danger). Line 2 never ellipsizes:
+  when it does not fit it breaks at its **·**, so **Signed in [date], [time]**
+  moves whole to the next line. **Sign out all other devices** is a
+  danger-text row in its own card; **Sign out of all devices** is the 240 × 40
+  danger button under it.
+- **Tablet (1194), desktop (1440) and web (1280, 1440):** the detail pane or
+  content column of the Settings shell; cards on a 0.05 white fill, rows
+  14 / 16 padded, line 1 in `text-secondary`, line 2 in `text-tertiary`, both
+  13/500 and one line each. The row ends in inline actions 32 high at radius 10
+  with the 0.14 inset ring and 13/700 text: **Rename**, then **Sign out** in
+  danger text on other rows. The bulk actions follow the list: **Sign out all
+  other devices** as an inline danger action, then the 240 × 40 **Sign out of
+  all devices** button. A web window under 640 wide takes the phone layout.
+- **TV (1920 × 1080):** the content column at x 640, 1184 wide. Rows are
+  1184 × 120 at radius 14 with 28 side padding: the 40 icon tile, the name
+  26/600 and both lines 20/500 in `text-secondary`, one line each. Group labels
+  are 18/700 uppercase `text-tertiary`. OK on a row opens the **[device name]**
+  panel: both lines, then **Rename**, **Sign out** (danger, other rows only) and
+  **Cancel**, with focus on **Rename**. Rename uses the device IME
+  (`AND-KEYBOARD-001`). **Sign out all other devices** is an 80-high danger row
+  after the list; TV has no **Sign out of all devices**, because the TV's own
+  **Sign out** row covers leaving. Every sign-out confirmation opens with
+  **Cancel** focused.
+
+### Focus and return
+
+- Phone, tablet, desktop and web return the viewer to the row whose action
+  opened a dialog or sheet. After a sign-out the next row takes its place;
+  with none left, the **Other devices** empty line shows and keyboard focus
+  goes to the This device row.
+- TV: the remote enters on the This device row. Up/Down walk the rows and the
+  bulk row; Left returns to the **Devices & sessions** rail row; Back from the
+  page lands there too. Closing the panel or a dialog returns focus to its row;
+  after a sign-out focus moves to the next row, else the previous, else the
+  This device row.
+
+### States
+
+- **Loading:** a This device card with one skeleton row and an Other devices
+  card with three, each at the row height of its layout, under the real title
+  and lead.
+- **Failure:** the error line plus **Retry**, with the rows already loaded left
+  as they were; a loaded page also offers **Refresh**.
+- **Empty:** the This device card stays; **"No other devices are signed in."**
+  replaces the Other devices card and **Sign out all other devices** is absent.
+- **A row reappearing after its own sign-out** (a stale reply) is dropped.
 
 ## Delete account
 
@@ -801,12 +963,12 @@ empty and the PIN is well formed), secondary **Cancel**.
 | Delete profile | Dialog over the Profile page | Dialog over the Profile page | Full-page dialog, Cancel focused |
 | Sign out | Danger row → confirmation | Danger row → confirmation | Danger row → confirmation (`Tv3SignOut`) |
 | Household PIN | Own page with 4–8 digit fields | Own page | Last row of Parental controls |
-| Devices | Own page | Own page | **Manage on the web** row: a device session cannot read the list |
+| Devices | Own page; row actions in a **More** sheet | Own page; inline **Rename** and **Sign out** | Own page; OK opens the row's panel; no **Sign out of all devices** |
 | Add a device | Own page, code entry | Own page, code entry | Not on TV; a TV shows the code and is signed in from a phone, computer or the web dashboard that holds an account session |
 
 Every action keeps a stated equivalent. TV shows the account rows it cannot use
-as disabled with the reason, the Devices & sessions row becomes **Manage on the
-web**, and the pages that need a browser session say where to use them.
+as disabled with the reason, the Devices & sessions row reads **Manage on the
+web** only when the server refuses the list, and the pages that need a browser session say where to use them.
 
 ## Acceptance
 
@@ -844,8 +1006,8 @@ web**, and the pages that need a browser session say where to use them.
    Left returns to the rail row that opened a page, and Back from a page lands on
    that row.
 10. **ACCT-SPLIT-10** On TV, Password, Household PIN and Delete account are
-    absent; Devices & sessions opens the read-only list and Sign out keeps
-    working.
+    absent; Devices & sessions renames a device and signs out another one, has
+    no **Sign out of all devices**, and Sign out keeps working.
 11. **ACCT-SPLIT-11** Change password with a wrong current password shows
     **"That password is not correct."** and saves nothing; with a mismatch shows
     **"Passwords do not match."**; on success returns to Account with
@@ -920,6 +1082,30 @@ web**, and the pages that need a browser session say where to use them.
 25. **ACCT-SPLIT-25** Against a server that omits `manage_own_account` and
     `manage_integrations`, a member sees the legacy read-only notes and no write
     actions, and the owner keeps every write.
+26. **ACCT-SPLIT-26** On phone, tablet, desktop, web and TV, Devices & sessions
+    shows **This device** in its own card above **Other devices**, ordered by
+    last activity. Each row shows its platform icon, name, **[Platform] ·
+    VIPTV [version]** and **Active [when] · Signed in [date], [time]**; a web
+    sign-in from Chrome on Linux reads **Chrome on Linux**, never **Browser**.
+27. **ACCT-SPLIT-27** Signing out and back in on the same installation leaves
+    one row for it, with its custom name and a new sign-in time; two phones of
+    the same model signed in to one account are two rows told apart by their
+    times.
+28. **ACCT-SPLIT-28** **Rename** on This device and on another row saves a 1–80
+    character name that survives a reload on every layout. Blank or unchanged
+    names cannot be saved, a failure keeps the typed name with its error line,
+    and Cancel or Back changes nothing and returns focus to the row.
+29. **ACCT-SPLIT-29** A member account renames its own devices and never sees
+    another account's sessions; renaming another account's device ID answers
+    `404`. On a kids profile the household PIN has not unlocked, **Rename** and
+    every sign-out action are absent and the restricted note shows.
+30. **ACCT-SPLIT-30** **Sign out all other devices** leaves only This device and
+    its empty line; **Sign out of all devices** returns this device to sign-in.
+    TV offers the first and not the second, and every TV sign-out confirmation
+    opens on **Cancel**.
+31. **ACCT-SPLIT-31** Loading shows one This device skeleton row and three Other
+    devices skeleton rows; a failed load keeps the loaded rows with one error
+    line and **Retry**; on TV, after a sign-out focus lands on the next row.
 
 ## Superseded
 
@@ -973,6 +1159,13 @@ web**, and the pages that need a browser session say where to use them.
 - A gateway stays shared only while its registering account's role is
   `owner`. No route changes a role today, so this matters only once role
   changes exist.
+- No route signs out every session but the current one, which **Sign out all
+  other devices** needs (backend#463). Signing the rows out one by one is not
+  atomic and is not the contract.
+- Fire TV is told apart from other Android TV hardware only by the default name
+  the app sends; `X-VIPTV-Client` reports both as `android-tv`. An iPad's
+  `ios` client draws the phone icon.
+- No board draws the proposed Devices & sessions page on any layout.
 - No device evidence exists for the account page layouts. The unified Source
   integrations page and the baseline VOD matches and Playback gateways pages
   above have no device parity evidence.
