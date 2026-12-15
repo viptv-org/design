@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Calendar month bar
+
+[FILTER-CHIP-001](viptv-design-system/components.md) and [copy.md § Calendar](viptv-design-system/copy.md#calendar): the Calendar moves by month with **‹ [Month Year] ›** and **Today**. The arrows are named **Previous month** and **Next month** for assistive technology and are disabled in place at the ±12-month ends. On phone the month bar is pinned, and the filters and day strip collapse as the list scrolls. With the desktop/web month grid, the arrows sit in the grid header. Refs [design#302](https://github.com/viptv-org/design/issues/302), [app#1457](https://github.com/viptv-org/app/issues/1457).
+
 ## 2026-12-15 — Web boot page notices
 
 [Web boot page](viptv-design-system/copy.md#web-boot-page): a browser that can't run the app reads **VIPTV needs a newer browser. On iPhone or iPad, update to iOS 18.2 or later. On other devices, use the latest Chrome, Edge, Firefox or Safari.** in place of the bundle, and a WebAssembly crash or lost WebGL context after the first frame shows **VIPTV stopped responding.** with **Reload**. Refs [app#1471](https://github.com/viptv-org/app/pull/1471), [app#1412](https://github.com/viptv-org/app/pull/1412).
