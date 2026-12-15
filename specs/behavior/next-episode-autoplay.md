@@ -509,7 +509,7 @@ reduced motion the visible number is the only progress.
     at the next end; on TV Continue watching has focus.
 16. **PLAY-NEXT-AUTOPLAY-16:** on TV and phone, a series episode with a credits
     segment reaches the credits with the setting on. The panel opens over the
-    playing credits, the primary action counts 10 down to 1 and at 0 the next
+    playing credits, the primary action counts 3 down to 1 and at 0 the next
     episode starts. On TV the panel shows no footnote.
 17. **PLAY-NEXT-AUTOPLAY-17:** one provider never answers during the last
     three minutes. After 30 s the rows that arrived are ranked; an instant
