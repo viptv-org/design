@@ -1,5 +1,20 @@
 # Design changes
 
+## 2026-12-15 — Downloads: details sheet, source choice and download mode
+
+[DOWNLOADS-001](specs/behavior/downloads.md) and [copy.md § Downloads](viptv-design-system/copy.md#downloads)
+record the shipped UI at app `d217c817` ([app#1196](https://github.com/viptv-org/app/pull/1196)): the
+**Download details** sheet (source text verbatim, facts, audio/subtitle tracks and a
+pinned **Play** / **Change source** / **Keep** / **Delete** footer), **Choose source…**
+and **Change source** with the series **Download more from this release?** follow-up,
+the download-mode source list headed **Choose a source to download** with disabled rows
+and blocked reasons, the pinned **DOWNLOADED** group with its **Downloaded** badge and
+`On this device · [size]` line, the completed-row source line
+`[provider] · [quality] · [size]`, and the **Download subtitles** setting
+(on by default). The source drawer carries the download-mode and downloaded-row rules
+([SRC-DRAWER-001](specs/behavior/source-drawer.md#download-mode-and-downloaded-sources)).
+Refs [design#243](https://github.com/viptv-org/design/issues/243).
+
 ## 2026-12-15 — Best-match grace, cap and Details preview start
 
 [SRC-BEST-MATCH-001](specs/behavior/source-best-match.md#start): Best match now
