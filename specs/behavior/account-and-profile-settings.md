@@ -84,6 +84,7 @@ Every row below is one setting or one action, with its real owner. "Account",
 | VOD match overrides | Account | `GET/PUT /iptv/matches` |
 | Playback gateways and their grants | The account that registered the gateway | `GET/POST /gateways`, `PATCH/PUT/DELETE /gateways/:id`, `GET/PUT /gateways/:id/grants`, `POST /gateways/:id/check` |
 | Share a gateway with all server accounts | Server owner, on a gateway it registered | `share_with_all_accounts` on `POST /gateways`, `PATCH/PUT /gateways/:id` |
+| Allow new accounts | Server owner | proposed `GET /auth/admin/settings`; `PATCH /auth/admin/settings {registration_enabled}` (backend#501) |
 | Devices and sessions | Account | `GET /account/devices`, `GET /auth/sessions`; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions`, `POST /auth/device/revoke`, `DELETE /devices/:id`; proposed: `PATCH /account/devices/:id` (rename) and signing out every session but the current one (backend#463) |
 | Server administration: account directory, any account's devices, audit log | Server owner | `GET /auth/accounts`, `GET /admin/devices`, `DELETE /admin/devices/:id`, `GET /auth/events` |
 | Add a device (pairing code approval) | Account | `POST /auth/device/lookup|approve|deny` for any session |
@@ -113,8 +114,9 @@ Proposed ([design#287](https://github.com/viptv-org/design/issues/287)).
   **Server owner** rows: the account directory, listing and revoking any
   account's devices, the audit log, the last-owner guard on
   `DELETE /auth/account` (`409 last_owner`, "Other accounts still need an
-  owner. Have them delete their accounts first."), and sharing its own gateway
-  with all server accounts. A member calling one answers `403 owner_required`.
+  owner. Have them delete their accounts first."), sharing its own gateway
+  with all server accounts, and turning **Allow new accounts** on or off. A
+  member calling one answers `403 owner_required`.
   The app has no page for the directory, cross-account devices or the audit
   log.
 - **Only kids profiles are restricted.** Every non-kids profile watches,
@@ -133,7 +135,7 @@ Proposed ([design#287](https://github.com/viptv-org/design/issues/287)).
 
 | Capability | True when | Gates |
 |---|---|---|
-| `manage_account` | `role == "owner"` | Server administration and **Share with all server accounts** |
+| `manage_account` | `role == "owner"` | Server administration, **Allow new accounts** and **Share with all server accounts** |
 | `manage_own_account` | an `owner` or `member` account session whose active profile passes the parent check | Household PIN, device rename and sign-outs, **Register gateway** |
 | `manage_integrations` | the same condition as `manage_own_account` | Add-ons, source integrations, VOD matches ([ACCOUNT-INTEGRATIONS-01](integration-permissions.md)) |
 
@@ -437,8 +439,10 @@ there; its **Account & security** page is read-only
 devices but has no **Sign out of all devices**.
 
 A member account session has the same Account rows and the same write actions
-as the server owner's; [Roles](#roles) is the rule. The only owner-only control
-on these pages is **Share with all server accounts** on Playback gateways.
+as the server owner's, except the server owner's **Allow new accounts** switch
+on **Account & security**; [Roles](#roles) is the rule. The other owner-only
+control on these pages is **Share with all server accounts** on Playback
+gateways.
 
 Account-level provider pages sit after **Add-ons** and before **Sign out**:
 **Source integrations**, **VOD matches** and **Playback gateways**. There is no
@@ -749,8 +753,9 @@ The same minute-aware line is used on the change-password form.
 
 Title **Account & security**. Lead line, `text-secondary`: **"Your name,
 username and the ways you sign in. Nothing here changes your profiles."**
-Four groups, in order, each a settings group card with a group label (the
-eyebrow role used for Settings group labels on that layout):
+Four groups on every account, in order, each a settings group card with a
+group label (the eyebrow role used for Settings group labels on that layout).
+The server owner also gets a fifth group, **Server**, after Recovery:
 
 | Group | Row | Value | Note | Opens |
 |---|---|---|---|---|
@@ -762,6 +767,7 @@ eyebrow role used for Settings group labels on that layout):
 | | Passkey-only sign-in | switch | See [Passkey-only sign-in](#passkey-only-sign-in) | The switch |
 | **Two-factor authentication** | Authenticator app | **On** / **Off** | Off: **"Ask for a code from an app after your password."** On: **"Codes from your authenticator app."** | Off: [2FA setup](#two-factor-setup). On: [Turn off 2FA](#turn-off-two-factor-authentication) |
 | **Recovery** | Recovery code | **Saved** / **Not set** | **"Made [date]. Resets your password if you can't sign in."**; without a date **"Resets your password if you can't sign in."** | [New recovery code](#recovery-code) |
+| **Server** (server owner only) | Allow new accounts | switch | On: **"Anyone who can reach this server can create an account."** Off: **"Nobody can create a new account on this server."** | The switch |
 
 - **Role** has no chevron and no pressed state; on TV it is not a focus stop.
 - The **Passkeys** row and the **Passkey-only sign-in** row are absent on a
@@ -769,6 +775,9 @@ eyebrow role used for Settings group labels on that layout):
   **Authenticator app** group is absent on a server without `/auth/totp`
   (404). A server that predates `PATCH /auth/account` draws Display name and
   Username without chevrons. Absent, never disabled.
+- The **Server** group and its **Allow new accounts** row appear only when
+  `role == "owner"`; a member never sees them. The switch state and write are
+  the [Allow new accounts](#allow-new-accounts) rules.
 - Every write on this page is an own-account write under [Roles](#roles),
   gated by `manage_own_account`. A refused `parent_required` opens the
   household PIN step (Settings › Household PIN step) titled for the write
@@ -961,7 +970,9 @@ screen lock instead of a password. You can add one on each device you use."**
   **"You have 20 passkeys, the most an account can have. Remove one to add
   another."**
 - Loading: two 68-high skeleton rows. Failure: **"Could not load your
-  passkeys."** with **Retry**.
+  passkeys."** with **Retry**; when `GET /auth/passkeys` answers `404`, the
+  failure reads **"This server doesn't support passkeys yet."** with no
+  **Retry**.
 
 **Add a passkey.** Step-up, then `POST /auth/passkeys/register/start`, then
 `navigator.credentials.create` with `residentKey: required`,
@@ -1028,6 +1039,30 @@ passkeys and your recovery code can sign in."**
 - Platforms without WebAuthn cannot step up a passkey-only account: the switch
   is disabled there with **"Confirm with a passkey on the web to change
   this."**; the same holds for turning it on.
+
+### Allow new accounts
+
+The server owner's switch for `registration_enabled`. The server reads it with
+`GET /auth/admin/settings` (default on) and writes it with
+`PATCH /auth/admin/settings {registration_enabled}`. It is owner only: a
+member does not see the **Server** group or the row, and a member's request
+answers `403 owner_required`.
+
+- Label **Allow new accounts**. The note reads **"Anyone who can reach this
+  server can create an account."** while on and **"Nobody can create a new
+  account on this server."** while off.
+- Phone, tablet, desktop and web: the switch is editable in **Account &
+  security › Server**. TV shows it as a read-only row in **Account &
+  security**.
+- Flipping the switch moves it in the same frame and sends the write at once;
+  no confirmation or step-up stands in between. On success the note follows
+  the new state.
+- On failure the switch reverts to the previous state and the page shows
+  **"Could not change who can create accounts. Try again."**, or **"Only the
+  server owner can do this."** for `owner_required`. Focus stays on the switch.
+- The state drives every sign-in surface's **Create account** entry as in
+  [SETUP-001](account-setup.md#where-account-creation-happens): while off,
+  **Create account** is hidden.
 
 ### Code field
 
@@ -1098,7 +1133,8 @@ the browser build), shown only when `window.PublicKeyCredential` exists.
 - Cancelled or timed out: nothing shown. Unknown passkey (credential not on
   this server): **"This passkey isn't registered on this server."** Disabled
   account or other rejection: **"Could not sign in with that passkey. Try
-  again."**
+  again."** Unsupported server (a passkey route answers `404`): **"This server
+  doesn't support passkeys yet."**
 - Native apps have no passkey button in this release; **Continue in browser**
   and **Use another device** reach the browser, where the passkey works.
 
@@ -1163,9 +1199,10 @@ disabled.
   TV row geometry: **Display name**, **Username**, **Role**, **Password** (On /
   Off), **Two-factor authentication** (On / Off), **Passkeys** (`[N]` /
   None), **Recovery code** (Saved / Not set), then the note **"Change these from
-  VIPTV on your phone or computer, or in a browser."** Rows are focus stops so
-  the remote can read them; OK does nothing; Left returns to the rail and Back
-  to the **Account & security** rail row.
+  VIPTV on your phone or computer, or in a browser."** For the server owner
+  the list also includes **Allow new accounts** (On / Off) with its on or off
+  note. Rows are focus stops so the remote can read them; OK does nothing;
+  Left returns to the rail and Back to the **Account & security** rail row.
 
 ### Focus and input
 
@@ -1178,9 +1215,11 @@ disabled.
   neutral and default.
 - No long-press, hold or repeat action exists on any row.
 - In-flight writes show the pending label on the pressed control and ignore a
-  second press (`components.md` §9, instant feedback). The Passkey-only switch
-  does not flip optimistically: it moves only after the server answers,
-  because the dialog and step-up stand in between.
+  second press (`components.md` §9, instant feedback). The **Allow new
+  accounts** switch is the exception that flips optimistically in the same
+  frame and reverts on failure; the Passkey-only switch does not flip
+  optimistically: it moves only after the server answers, because the dialog
+  and step-up stand in between.
 
 ### Accessibility
 
@@ -1501,6 +1540,7 @@ empty and the PIN is well formed), secondary **Cancel**.
 | Passkeys: add, step-up, sign in | Not in this release; browser via **Continue in browser** | Web: yes. Desktop app: not in this release | Not on TV; sign in with the phone |
 | Passkeys: rename, remove | Own page (remove by password step-up) | Own page | Read-only count |
 | Passkey-only switch | Disabled with the web note | Web: yes. Desktop app: disabled with the web note | Read-only status |
+| Allow new accounts | Server owner only; switch in the **Server** group | Server owner only; switch in the **Server** group | Server owner only; read-only status with its note |
 | New recovery code | Own page | Detail pane | Not on TV |
 | Add a device | Own page, code entry | Own page, code entry | Not on TV; a TV shows the code and is signed in from a phone, computer or the web dashboard that holds an account session |
 
@@ -1649,9 +1689,10 @@ web** only when the server refuses the list, and the pages that need a browser s
 
 1. **ACCT-SEC-01** On phone, tablet, desktop and web, **Account & security**
    opens one page with the groups Identity, Sign-in, Two-factor authentication
-   and Recovery in that order; there is no separate Password row and no
-   read-only identity page. On TV the same values show read-only with the
-   phone-or-computer note, and Back returns to the rail row.
+   and Recovery in that order, plus the server owner's Server group after
+   Recovery; there is no separate Password row and no read-only identity page.
+   On TV the same values show read-only with the phone-or-computer note, and
+   Back returns to the rail row.
 2. **ACCT-SEC-02** Changing the display name to `"  Ana  "` saves `Ana` without
    a step-up and shows it on the page, the Devices lead and the Delete account
    body; an empty value and 81 bytes keep **Save** disabled with their errors.
@@ -1712,6 +1753,19 @@ web** only when the server refuses the list, and the pages that need a browser s
     account and a paired session complete each one for their own account, a
     kids profile the household PIN has not unlocked gets the PIN step first,
     and another account's passkey ID answers 404 to rename and remove.
+16. **ACCT-SEC-16** On phone, tablet, desktop and web the server owner sees
+    **Allow new accounts** in the **Server** group of **Account & security**;
+    on reads **"Anyone who can reach this server can create an account."**,
+    off reads **"Nobody can create a new account on this server."**, and every
+    client hides **Create account** while off. The switch flips in the same
+    frame, reverts on a failed write with **"Could not change who can create
+    accounts. Try again."**, and keeps focus. A member never sees the row or
+    group; a member's `GET` or `PATCH` answers `403 owner_required`. On TV the
+    owner sees the same value and note read-only.
+17. **ACCT-SEC-17** Against a server without the passkey routes, a passkey
+    request answering `404` shows **"This server doesn't support passkeys
+    yet."**; the Passkeys and Passkey-only rows stay absent from **Account &
+    security**.
 
 ## Superseded
 
