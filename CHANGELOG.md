@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Next episode in picture-in-picture
+
+[PLAY-NEXT-AUTOPLAY-001 § Picture-in-picture](specs/behavior/next-episode-autoplay.md#picture-in-picture): the Android picture-in-picture window follows the full-screen autoplay rules without drawing the panel. With **Autoplay next episode** on, the next episode starts after the same 3-second countdown and keeps playing in the window; with it off nothing plays; at the still-watching cap nothing plays and the prompt shows on expanding. Pausing, including from the window, cancels the countdown. The window adds a **Next episode** action when the device allows another action ([copy.md](viptv-design-system/copy.md)). Refs [app#1491](https://github.com/viptv-org/app/issues/1491).
+
 ## 2026-12-15 — Household PIN step on Account & security
 
 [ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#page) and [copy.md](viptv-design-system/copy.md): a `parent_required` refusal on **Account & security** opens the household PIN step titled **Change your display name**, **Change your username** or **Make a new recovery code**, over "Enter the household PIN to change this account.", and retries the write. Refs [app#1450](https://github.com/viptv-org/app/issues/1450).
