@@ -406,6 +406,15 @@ The browser's sign-up and recovery forms state each field's rule as a hint under
 - **Confirm password**: "Passwords do not match." while the two differ, with no hint of its own.
 - While a rule is broken the submit action stays disabled and the field that broke it carries the danger border and its error line, the same shape as the change-password form's "At least 12 characters.".
 
+### Account setup ([SETUP-001](../specs/behavior/account-setup.md), proposed)
+
+- **Create account** on phone, tablet, desktop and web opens the Create account form above in the app. On TV it offers **Use your phone** ("Scan this code with your phone to create your account. This TV signs in when you're done.", the address in text) and **Use the remote**.
+- **Save your recovery code**: "You need this code to get back into your account if you forget your password. It's shown only once." · the code · **Copy** · **I saved my recovery code** · **Continue**.
+- **Name your profile**: "This is the name on your profile in Who's watching?" · **Name** · **Next**. Name errors "Enter a name." and "Use at most 80 characters.".
+- **Choose an avatar** (setup and Add a profile): the picker with **Done** and **Skip**. **Skip** keeps the default avatar.
+- A taken username reads "That username is unavailable. Choose another." on the Username field.
+- A member who can't add profiles sees "Ask the account owner to add profiles." under **Who's watching?** instead of an **Add a profile** tile.
+
 ### Two-factor code and passkeys ([ACCT-SEC-001](../specs/behavior/account-and-profile-settings.md#sign-in-with-two-factor-authentication), proposed)
 
 - Code step on every password panel: **Enter your code** · "Open your authenticator app and enter the 6-digit code for VIPTV." · **Authentication code** · **Verify** (**Verifying…**) · **Use recovery code** · **Back to sign in** · "That code is not correct. Try again." · "Too many incorrect codes. Sign in again." · "This sign-in timed out. Enter your password again." · "Too many attempts. Wait a minute and try again." · "Could not check your code. Try again." · TV, in place of **Use recovery code**: "Lost your authenticator? Recover your account on your phone or computer."
@@ -453,9 +462,9 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 
 ### Profile picker
 
-- **Who's watching?** · **Manage profiles** · **Done** while managing · **Add a profile** (the dialog is titled **Add a profile** with the **Name** field and **Add** / **Cancel**) · the per-profile action **Edit profile**.
+- **Who's watching?** · **Manage profiles** · **Done** while managing · **Add a profile** (runs the profile steps of [SETUP-001](../specs/behavior/account-setup.md): **Name your profile**, then **Choose an avatar**) · the per-profile action **Edit profile**.
 - Offline (the server can't be reached and downloads still play), the picker reads **Who's watching?** with "Switching profiles needs a connection." under it. It lists the open profile, or the last one opened on a cold start, at full strength; every other profile is dimmed, and **Manage profiles** and **Add a profile** are hidden. Choosing the open profile opens Downloads; choosing a dimmed one brightens the connection line for a moment and stays on the picker; Back returns to the previous screen, or Downloads.
-- A PIN-protected profile draws the lock glyph; its accessible name is **Locked**. "A space for their favorites, shows, and discoveries." · **Find your favorite** · "[468] avatars. Pick a world, then pick your character."
+- A PIN-protected profile draws the lock glyph; its accessible name is **Locked**. "A space for their favorites, shows, and discoveries." · **Choose an avatar** · "[N] avatars. Pick a world, then pick your character.", N counted from the catalog
 
 
 ## Downloads
