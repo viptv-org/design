@@ -1,5 +1,19 @@
 # Design changes
 
+## 2026-12-15 — Best-match grace, cap and Details preview start
+
+[SRC-BEST-MATCH-001](specs/behavior/source-best-match.md#start): Best match now
+waits a **1.5 s grace** after the first full match and starts the best full
+match so far at its end, or otherwise starts the best eligible row at the
+**5 s start cap** after the first eligible row, or when discovery ends. The
+early instant start uses the same 1.5 s mark from the first eligible row, and
+Play from Details seeds from the [Details
+preview](specs/behavior/source-best-match.md#details-preview-seed), reusing its
+rows and clocks so a settled preview starts at once without a second discovery.
+Implemented in app `e8483653`
+([app#1350](https://github.com/viptv-org/app/pull/1350)); refs
+[design#269](https://github.com/viptv-org/design/issues/269).
+
 ## 2026-12-15 — Calendar month bar
 
 [FILTER-CHIP-001](viptv-design-system/components.md) and [copy.md § Calendar](viptv-design-system/copy.md#calendar): the Calendar moves by month with **‹ [Month Year] ›** and **Today**. The arrows are named **Previous month** and **Next month** for assistive technology and are disabled in place at the ±12-month ends. On phone the month bar is pinned, and the filters and day strip collapse as the list scrolls. With the desktop/web month grid, the arrows sit in the grid header. Refs [design#302](https://github.com/viptv-org/design/issues/302), [app#1457](https://github.com/viptv-org/app/issues/1457).
