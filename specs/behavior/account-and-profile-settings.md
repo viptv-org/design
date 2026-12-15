@@ -128,7 +128,7 @@ Proposed ([design#287](https://github.com/viptv-org/design/issues/287)).
 | Capability | True when | Gates |
 |---|---|---|
 | `manage_account` | `role == "owner"` | Server administration and **Share with all server accounts** |
-| `manage_own_account` | an `owner` or `member` account session whose active profile passes the parent check | Household PIN, device and session sign-outs, **Register gateway** |
+| `manage_own_account` | an `owner` or `member` account session whose active profile passes the parent check | Household PIN, device rename and sign-outs, **Register gateway** |
 | `manage_integrations` | the same condition as `manage_own_account` | Add-ons, source integrations, VOD matches ([ACCOUNT-INTEGRATIONS-01](integration-permissions.md)) |
 
 A server that omits `manage_own_account` or `manage_integrations` is older
