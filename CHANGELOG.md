@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Picture-in-picture Next replaces Forward on 3-action devices
+
+[PLAY-NEXT-AUTOPLAY-001 § Picture-in-picture](specs/behavior/next-episode-autoplay.md#picture-in-picture): on a device that allows 3 picture-in-picture actions, **Next episode** takes Forward 10 seconds' place while up next is open; Forward returns when up next is dismissed, the viewer seeks back before the credits, or the next episode starts. Devices that allow 4 keep all four actions. Scenario PLAY-NEXT-AUTOPLAY-19. Refs [app#1506](https://github.com/viptv-org/app/issues/1506).
+
 ## 2026-12-15 — Minute-aware account lockout copy
 
 [ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#account-lockout-copy) and [copy.md § Sign-in and entry](viptv-design-system/copy.md#sign-in-and-entry): every `429` from the shared account lockout bucket reads **"Too many attempts. Wait 1 minute and try again."** for `Retry-After` up to 60 s, or **"Too many attempts. Wait [n] minutes and try again."** with `n = ceil(Retry-After / 60)` (minimum 1), on password sign-in, device sign-in, password step-up, the sign-in TOTP code step and the step-up TOTP factor; change password uses the same minute-aware line. Refs [backend#506](https://github.com/viptv-org/backend/issues/506).
