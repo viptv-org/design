@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Allow new accounts and unsupported passkey copy
+
+[ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#allow-new-accounts) and [copy.md § Settings](viptv-design-system/copy.md#settings): the server owner's **Allow new accounts** switch in **Account & security › Server** reads "Anyone who can reach this server can create an account." when on and "Nobody can create a new account on this server." when off; it flips in the same frame and reverts on failure, and TV shows it read-only. A passkey route answering `404` reads "This server doesn't support passkeys yet." Refs [app#1515](https://github.com/viptv-org/app/issues/1515), [app#1501](https://github.com/viptv-org/app/issues/1501).
+
 ## 2026-12-15 — Picture-in-picture Next replaces Forward on 3-action devices
 
 [PLAY-NEXT-AUTOPLAY-001 § Picture-in-picture](specs/behavior/next-episode-autoplay.md#picture-in-picture): on a device that allows 3 picture-in-picture actions, **Next episode** takes Forward 10 seconds' place while up next is open; Forward returns when up next is dismissed, the viewer seeks back before the credits, or the next episode starts. Devices that allow 4 keep all four actions. Scenario PLAY-NEXT-AUTOPLAY-19. Refs [app#1506](https://github.com/viptv-org/app/issues/1506).
