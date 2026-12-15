@@ -829,8 +829,9 @@ out [device name]. Try again."
   list draws them (radius 14, 0.06 white fill, hairlines between rows). A row
   is 12 / 16 padded, at least 72 high, with the icon, the name and both lines,
   and a 44 **More** button (`Ellipsis`) that opens a bottom sheet holding
-  **Rename** and, on other rows, **Sign out** (danger). Line 2 wraps to a
-  second line rather than ellipsizing. **Sign out all other devices** is a
+  **Rename** and, on other rows, **Sign out** (danger). Line 2 never ellipsizes:
+  when it does not fit it breaks at its **·**, so **Signed in [date], [time]**
+  moves whole to the next line. **Sign out all other devices** is a
   danger-text row in its own card; **Sign out of all devices** is the 240 × 40
   danger button under it.
 - **Tablet (1194), desktop (1440) and web (1280, 1440):** the detail pane or
