@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — TV add-on actions: Move up and Move down
+
+[copy.md § Dialogs](viptv-design-system/copy.md#dialogs): the tv-web add-on actions drawer reads **Enable for this profile** / **Disable for this profile**, **Move up** (not on the first add-on), **Move down** (not on the last) and **Remove add-on**. Move and Remove appear only to a session that can manage add-ons. A failed move restores the previous order and shows **Couldn’t save the add-on order.**, or the server's refusal line. Proposed in [tv-web#216](https://github.com/viptv-org/tv-web/pull/216) on `PUT /api/addons/order` ([backend#479](https://github.com/viptv-org/backend/pull/479)). Refs [design#313](https://github.com/viptv-org/design/issues/313).
+
 ## 2026-12-15 — Downloads: details sheet, source choice and download mode
 
 [DOWNLOADS-001](specs/behavior/downloads.md) and [copy.md § Downloads](viptv-design-system/copy.md#downloads)
