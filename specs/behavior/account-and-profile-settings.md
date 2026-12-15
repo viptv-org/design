@@ -330,7 +330,7 @@ profile switcher at the top of the shell changes which one.
 | Row | Value | Note | Opens |
 |---|---|---|---|
 | Name | `[name]` | — | Text entry (dialog on TV and desktop, sheet on phone) |
-| Avatar | — (thumbnail at left) | — | The avatar picker: worlds as chips, a grid page at a time (15 on phone, 18 on tablet, desktop and TV), Previous / Next, **"[468] avatars. Pick a world, then pick your character."** |
+| Avatar | — (thumbnail at left) | — | The avatar picker: worlds as chips, a grid page at a time (15 on phone, 18 on tablet, desktop and TV), Previous / Next, **"[N] avatars. Pick a world, then pick your character."**, N counted from the catalog. Input, fit and default: [SETUP-001](account-setup.md#avatar-picker) |
 | Kids profile | On / Off | **"Limits titles, search and Live for this profile."** | A toggle. Turning it on asks for the household PIN when none is set for the session |
 | Maturity limit | **All ratings** or the chosen rating | **"Titles above this rating are hidden for this profile"** | Choice list: `G` `PG` `PG-13` `R` `NC-17` for movies and `TV-Y` `TV-Y7` `TV-G` `TV-PG` `TV-14` `TV-MA` for series, as `Tv3SetParental` draws them |
 | Approved titles | `[N]` | **"Only these titles show in the kids library"** | The approved-titles page (`/parent/search` plus the profile's approvals). Shown only while Kids profile is on |

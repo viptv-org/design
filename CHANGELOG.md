@@ -1,5 +1,17 @@
 # Design changes
 
+## 2026-12-15 — Proposed: Account and profile setup on every device
+
+[SETUP-001](specs/behavior/account-setup.md) gives every device one guided flow:
+**Create account** → **Save your recovery code** → **Name your profile** →
+**Choose an avatar** → Home. The two profile steps also run for **Add a
+profile**, for local first run, and whenever `/auth/me` says
+`profile_setup_required`. TV creates accounts with the phone (QR) or the remote.
+The avatar picker gains one title, a counted header, D-pad, arrow-key and Tab
+rules, a fit rule for short screens, one deterministic default avatar and no
+third-party images. Copy in [copy.md](viptv-design-system/copy.md) §Account
+setup. Refs [app#1490](https://github.com/viptv-org/app/issues/1490).
+
 ## 2026-12-15 — Next episode in picture-in-picture
 
 [PLAY-NEXT-AUTOPLAY-001 § Picture-in-picture](specs/behavior/next-episode-autoplay.md#picture-in-picture): the Android picture-in-picture window follows the full-screen autoplay rules without drawing the panel. With **Autoplay next episode** on, the next episode starts after the same 3-second countdown and keeps playing in the window; with it off nothing plays; at the still-watching cap nothing plays and the prompt shows on expanding. Pausing, including from the window, cancels the countdown. The window adds a **Next episode** action when the device allows another action ([copy.md](viptv-design-system/copy.md)). Refs [app#1491](https://github.com/viptv-org/app/issues/1491).
