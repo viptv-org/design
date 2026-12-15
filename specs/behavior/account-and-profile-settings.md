@@ -11,8 +11,12 @@ device and About and Help in their own last group. The app at `62e0c949`
 still draws Profile, Playback, This device (with About and Help), Account;
 app#1456 and tv-web#206 implement the new order.
 
-Not built: the **Notifications** row has no page (app#243); recovery codes and
-editing the account's display name or username have no route; the phone
+Proposed, not built: [Account & security](#account--security-acct-sec-001)
+(`ACCT-SEC-001`) replaces the read-only identity page and the separate
+**Password** row. Its backend routes are viptv-org/backend#464, #465 and #466,
+its app work viptv-org/app#1450, #1451 and #1452.
+
+Not built: the **Notifications** row has no page (app#243); the phone
 **Watch on TV** page has no **Open the remote** action and no **Remote button**,
 **Vibrate on press**, **Keep screen on**, **Change TV** or **Forget this TV**
 rows yet, and the error and permission lifecycle plus the browser dialog are
@@ -68,9 +72,11 @@ Every row below is one setting or one action, with its real owner. "Account",
 
 | Setting or action | Owner | Routes |
 |---|---|---|
-| Display name, `@username`, role | Account | `GET /auth/me`; no edit route |
+| Display name, `@username`, role | Account | `GET /auth/me`; proposed `PATCH /auth/account` (backend#464) |
 | Password | Account | `POST /auth/password` (current and new password) |
-| Recovery codes | Account | issued once at register/recover; no list or regenerate route |
+| Recovery code | Account | one code, issued at register and recover; `POST /auth/recovery-codes` replaces it; no UI yet |
+| Two-factor authentication (authenticator app) | Account | proposed `/auth/totp*`, `/auth/login/totp` (backend#465) |
+| Passkeys and passkey-only sign-in | Account | proposed `/auth/passkeys*`, `/auth/password-login` (backend#466) |
 | Household PIN | Account | `GET /parent/status`, `POST /parent/unlock`, `PUT /parent/pin` |
 | Add-ons (inventory) | Account | `GET /addons`; `POST /addons`, `PATCH/DELETE /addons/:id` |
 | Add-on on/off for a profile | Profile | `GET/PUT /profiles/:id/addon-activation`, `GET/PUT /profiles/:id/integrations` |
@@ -148,8 +154,9 @@ note on an older server is the page's own owner line in
 [copy.md](../../viptv-design-system/copy.md#settings).
 
 There is **no sign-in email** anywhere: an account is a `username`, a display
-`name` and a password, and nothing sends mail. The identity page shows the
-display name and `@username`, never an email row.
+`name`, a password or passkeys, and nothing sends mail. Account & security
+shows the display name and `@username`, never an email row, and offers no
+email or SMS code.
 
 Simkl is profile-scoped and lives under **Profile › Linked services** for watch
 tracking/sync and Simkl enrichment ("More like this"). Simkl is not a metadata
@@ -166,7 +173,7 @@ it, and a group with no rows on a platform is left out together with its label.
 |---|---|---|
 | 1 | **Profile** | Profile · Switch profile (TV only) · Linked services · Parental controls · Import from Stremio |
 | 2 | **Playback** | Playback · Subtitles & audio |
-| 3 | **Account** | Account · Password · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
+| 3 | **Account** | Account & security · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
 | 4 | **This device** | Display (TV) · Downloads (where the platform has downloads) · Watch on TV (Android phone and tablet) · Notifications (only where implemented) |
 | 5 | **About & Help** | About · Help |
 
@@ -348,20 +355,20 @@ profile switcher at the top of the shell changes which one.
 
 Title **Account**. Rows, in order, each its own page or dialog:
 
-1. **Account** — the identity page: **Name** `[display name]`, **Username**
-   `@[username]`, **Role** `Owner` or `Member`. Read-only, because no route edits
-   them. The name is set when the account is created.
-2. **Password** — the page in [Change password](#change-password). The row is
-   absent only on a server that predates the route (it answers 404).
-3. **Household PIN** — set, change or remove the household PIN: **"Use a 4–8
+1. **Account & security** — the page in
+   [Account & security](#account--security-acct-sec-001): display name,
+   username, role, password, passkeys, passkey-only sign-in, two-factor
+   authentication and the recovery code. Its note is the signed-in identity,
+   **"[display name] · @[username]"**. There is no separate **Password** row.
+2. **Household PIN** — set, change or remove the household PIN: **"Use a 4–8
    digit PIN to protect leaving kids profiles. Turn off kids mode on all profiles
    before removing the PIN."** Removing it is disabled while any profile has kids
    mode on, with **"Turn off kids restrictions on all profiles before removing
    the PIN."** Any account session with `manage_own_account` sets, changes or
    removes its own account's PIN.
-4. **Devices & sessions** — the page in [Devices and sessions](#devices-and-sessions).
+3. **Devices & sessions** — the page in [Devices and sessions](#devices-and-sessions).
    Any account session with `manage_own_account` signs out its own devices.
-5. **Add a device** — the page where a TV signs in, opened from a device that
+4. **Add a device** — the page where a TV signs in, opened from a device that
    is signed in, paired or by password.
    **Add a device**, with
    **"Open VIPTV on the other device, choose Sign in, then enter the code it
@@ -374,7 +381,7 @@ Title **Account**. Rows, in order, each its own page or dialog:
    page reads **"TV sign-in uses a server account. Sign in to the same server on
    both devices to share profiles and progress."** with **Change connection**.
    This page, not a Settings row of its own, is how pairing is reached.
-6. **Add-ons** — the existing inventory page. Add-ons belong to the account;
+5. **Add-ons** — the existing inventory page. Add-ons belong to the account;
    any account session with `manage_integrations` installs, enables, disables
    or removes one. The switch
    on a row enables one for the current profile and the page says so. A source's
@@ -396,18 +403,18 @@ Title **Account**. Rows, in order, each its own page or dialog:
    a QR code with its address, "This code expires in 5 minutes." and **New
    code** for a stale one; a request the server refuses shows "Couldn't get the
    configure link." with the server's own line, **Try again** and **Close**.
-7. **Source integrations** — the single place to manage the account's
+6. **Source integrations** — the single place to manage the account's
    IPTV/Xtream accounts (multi-account, connection status/expiry/streams info,
    optional adult/XXX content filtering, sync/check, Live TV categories & lineup
    manager), M3U playlists and VIPTV Sources; see
    [Source integrations](#source-integrations). Any account session with
    `manage_integrations` adds, changes or removes its own connections.
-8. **VOD matches** — provider titles and their metadata overrides; see
+7. **VOD matches** — provider titles and their metadata overrides; see
    [VOD matches](#vod-matches-baseline).
-9. **Playback gateways** — the account's own gateways, gateways shared with it,
+8. **Playback gateways** — the account's own gateways, gateways shared with it,
    and their access grants; see
    [Playback gateways](#playback-gateways-baseline).
-10. **Sign out** — danger, last but one, with the existing confirmation. Title
+9. **Sign out** — danger, last but one, with the existing confirmation. Title
     **Sign out of VIPTV on this phone?** on phone, **Sign out of VIPTV on this
     device?** on tablet, desktop and web, **Sign out of this TV?** on TV, with
     **"Your profiles and progress stay on your account."** · Cancel · Sign out
@@ -416,12 +423,13 @@ Title **Account**. Rows, in order, each its own page or dialog:
     device. You'll choose a server or local mode next."** (TV: **"Your local
     library and progress stay on this TV. You'll choose a server or local mode
     next."**) · Cancel · Change connection (danger).
-11. **Delete account** — danger, last, the page in
+10. **Delete account** — danger, last, the page in
     [Delete account](#delete-account).
 
 A paired session has the same rows as a password sign-in. The TV does not
-implement **Password**, **Household PIN** or **Delete account**, so those rows
-are absent there; its **Devices & sessions** page renames and signs out other
+implement **Household PIN** or **Delete account**, so those rows are absent
+there; its **Account & security** page is read-only
+([TV](#tv-account--security)); its **Devices & sessions** page renames and signs out other
 devices but has no **Sign out of all devices**.
 
 A member account session has the same Account rows and the same write actions
@@ -669,13 +677,499 @@ key must allow this namespace and all required playback operations."**, **"The
 gateway is not ready or could not be reached securely. Try again."**, and
 **"Gateway checks are busy. Try again shortly."**
 
+## Account & security (ACCT-SEC-001)
+
+Status: **proposed**. Replaces the read-only identity page and the separate
+**Password** row. Backend: viptv-org/backend#464 (name and username),
+#465 (two-factor authentication), #466 (passkeys and passkey-only sign-in);
+`POST /auth/recovery-codes` and `POST /auth/password` exist today. App:
+viptv-org/app#1450, #1451, #1452.
+
+### Intent
+
+One page answers "who am I on this server, and how do I get back in?". Every
+way to sign in, every second factor and the one way back in after losing them
+sit together, so a viewer can see at a glance whether they could be locked out.
+No row on it is a dead end: each one either edits something or says where it
+can be edited.
+
+### Terms
+
+- **Sign-in method:** the password, or a passkey. An account always keeps at
+  least one usable method and its recovery code.
+- **Two-factor authentication (2FA):** a 6-digit RFC 6238 code from an
+  authenticator app, asked after a correct password. VIPTV has no email or SMS,
+  so no other second factor exists.
+- **Passkey:** a WebAuthn discoverable credential bound to the server's
+  relying-party ID. A passkey sign-in with user verification counts as both
+  factors.
+- **Passkey-only sign-in:** password sign-in is off for the account; only a
+  passkey or the recovery code gets in.
+- **Recovery code:** the single code the account holds. It resets the password
+  without signing in. Generating a new one ends the old one at once.
+- **Confirm it's you (step-up):** a fresh proof of a sign-in method, required
+  before the sensitive actions listed in [Step-up](#step-up-confirm-its-you).
+
+### Security summary
+
+The page reads one summary from the server: `GET /auth/me` gains
+`security`, or a sibling `GET /auth/security` returns it. Fields:
+
+| Field | Meaning |
+|---|---|
+| `password_login` | `true` while password sign-in is on |
+| `totp_enabled` | `true` while 2FA is on |
+| `passkeys` | number of registered passkeys |
+| `recovery_code_set` | `true` when the account has a recovery code |
+| `recovery_generated_at` | when the current code was made; absent for codes made before the field existed |
+| `step_up_until` | end of this session's step-up window, or absent |
+
+The page draws from this summary; it never infers state from a failed request.
+
+### Page
+
+Title **Account & security**. Lead line, `text-secondary`: **"Your name,
+username and the ways you sign in. Nothing here changes your profiles."**
+Four groups, in order, each a settings group card with a group label (the
+eyebrow role used for Settings group labels on that layout):
+
+| Group | Row | Value | Note | Opens |
+|---|---|---|---|---|
+| **Identity** | Display name | `[display name]` | — | Display name editor |
+| | Username | `@[username]` | **"You sign in with this."** | Username editor |
+| | Role | **Owner** / **Member** | — | Nothing; read-only, no chevron |
+| **Sign-in** | Password | **On** / **Off** | On: none. Off: **"Passkey-only sign-in is on."** | On: [Change password](#change-password). Off: nothing; no chevron |
+| | Passkeys | `[N]` or **None** | **"Sign in with your face, fingerprint or screen lock."** | [Passkeys](#passkeys) |
+| | Passkey-only sign-in | switch | See [Passkey-only sign-in](#passkey-only-sign-in) | The switch |
+| **Two-factor authentication** | Authenticator app | **On** / **Off** | Off: **"Ask for a code from an app after your password."** On: **"Codes from your authenticator app."** | Off: [2FA setup](#two-factor-setup). On: [Turn off 2FA](#turn-off-two-factor-authentication) |
+| **Recovery** | Recovery code | **Saved** / **Not set** | **"Made [date]. Resets your password if you can't sign in."**; without a date **"Resets your password if you can't sign in."** | [New recovery code](#recovery-code) |
+
+- **Role** has no chevron and no pressed state; on TV it is not a focus stop.
+- The **Passkeys** row and the **Passkey-only sign-in** row are absent on a
+  server without the passkey routes (404 on `GET /auth/passkeys`); the
+  **Authenticator app** group is absent on a server without `/auth/totp`
+  (404). A server that predates `PATCH /auth/account` draws Display name and
+  Username without chevrons. Absent, never disabled.
+- Every write on this page is an own-account write under [Roles](#roles),
+  gated by `manage_own_account`. A refused `parent_required` opens the
+  household PIN step (Settings › Household PIN step) and retries.
+- A successful change returns to this page, scrolled to the changed row, and
+  shows the confirmation as the §9 notice toast.
+
+### Step-up (Confirm it's you)
+
+These actions need a step-up: **change username**, **set up 2FA**, **turn off
+2FA**, **add a passkey**, **remove a passkey**, **turn passkey-only sign-in on
+or off**, and **generate a new recovery code**. Changing the display name,
+renaming a passkey and changing the password (which already asks for the
+current password) do not.
+
+- The server answers a write without a valid step-up with
+  `403 step_up_required`. The client opens **Confirm it's you**, and on success
+  re-sends the same write once. A client may open the dialog first when
+  `step_up_until` is absent or past.
+- A successful step-up is bound to the session that made it and lasts
+  **5 minutes** (`step_up_until`). Signing out, recovery and the session's
+  refresh-token rotation do not extend it.
+- Dialog **Confirm it's you**, body **"Enter your password to continue."**
+  Fields: **Password**; and **Authentication code** when 2FA is on. Actions:
+  **Continue** (**Checking…** while it runs), **Cancel**, and **Use a passkey
+  instead** where the platform can make a WebAuthn assertion (web with
+  `PublicKeyCredential`) and the account has a passkey.
+- Passkey-only accounts: body **"Use one of your passkeys to continue."**, the
+  only action besides **Cancel** is **Use a passkey**. On a platform without
+  WebAuthn the dialog is not opened; the action's row note reads **"Confirm
+  with a passkey on the web to change this."** and the action is disabled.
+- A passkey step-up requires user verification; an assertion without the UV
+  flag fails as a wrong method.
+- Errors: wrong password **"That password is not correct."** (field cleared);
+  wrong code **"That code is not correct. Try again."** (code cleared,
+  password kept); rate limited **"Too many attempts. Wait a minute and try
+  again."**; passkey cancelled: no message, dialog stays; passkey failure
+  **"That passkey didn't work. Try again or use another."**; other failure
+  **"Could not confirm it's you. Try again."**
+- The step-up shares the login brute-force limits for the account: 5 wrong
+  passwords or codes in 15 minutes lock step-up for 15 minutes for that
+  account.
+- Cancel, Back and Escape close the dialog and change nothing; the action that
+  opened it is not sent.
+
+### Display name
+
+Editor **Display name** (phone sheet; tablet, desktop, web 460 dialog): one
+field prefilled with the current name, hint **"Up to 80 characters."**,
+**Save** / **Cancel**.
+
+- Rule: trimmed; 1–80 UTF-8 bytes. Errors **"Enter a display name."** (empty
+  after trim) and **"Use at most 80 characters."** **Save** is disabled while a
+  rule is broken or the trimmed value equals the current name.
+- `PATCH /auth/account {name}`. Success: notice **"Display name saved."**; the
+  new name shows at once on this page, the Account & security row note, the
+  Devices lead and the Delete account body.
+- Failure keeps the dialog and the typed value with **"Could not save your
+  display name. Try again."**
+
+### Username
+
+Editor **Username**: one field prefilled with the current username, hint
+**"Letters, numbers, or . _ - @. Up to 80 characters."**, **Save** /
+**Cancel**.
+
+- Rule: trimmed and lowercased as typed (the field shows the lowercased
+  value); ASCII `[a-z0-9._-@]`; 1–80 bytes. Errors **"Enter a username."**,
+  **"Use letters, numbers, or . _ - @ only."**, **"Use at most 80
+  characters."** **Save** is disabled while a rule is broken or the value
+  equals the current username.
+- **Save** opens **Change your username?** · **"You'll sign in as
+  @[new username] from now on. Devices already signed in stay signed in."** ·
+  **Cancel** · **Change username**. Then step-up, then
+  `PATCH /auth/account {username}`.
+- Taken (`409 username_taken`, compared after normalisation): **"That username
+  is taken."** on the field; the dialog stays.
+- Limit: at most 3 username changes per account per 24 hours;
+  `429 username_change_limited` reads **"You've changed your username recently.
+  Try again tomorrow."**
+- Success: notice **"Username changed to @[username]."** Sessions stay valid;
+  the old username is free for anyone to register at once.
+- Other failure: **"Could not change your username. Try again."**
+
+### Password
+
+The existing page in [Change password](#change-password), opened from the
+**Password** row. Absent while passkey-only sign-in is on; the row then reads
+**Off** with no chevron. Password sign-in returns only by turning passkey-only
+sign-in off, which sets a new password.
+
+### Recovery code
+
+The **Recovery code** row opens **Make a new recovery code?** · **"Your
+current recovery code stops working as soon as the new one is made. The new
+code is shown only once."** · **Cancel** · **Make new code**. Then step-up, then
+`POST /auth/recovery-codes`.
+
+- The response opens **Save your recovery code** (phone pushed page; tablet,
+  desktop, web the detail pane; never a dismissable toast). Body **"This is the
+  only time it's shown. With it you can reset your password if you can't sign
+  in. Keep it somewhere safe, not only on this device."** The code is drawn
+  in monospace, `text-primary`, selectable, in one block that wraps; below it
+  **Copy code** (**Copied** for 2 s after a copy) and, where the platform can
+  save a file, **Save as file** (`viptv-recovery-code.txt`, the code and the
+  server address, nothing else).
+- A checkbox **I saved this code** is required; **Done** stays disabled until
+  it is ticked. Back, Escape and the back arrow before it is ticked show
+  **"Tick “I saved this code” first. It won't be shown again."** and stay on
+  the page. After it is ticked they act as **Done**.
+- **Done** returns to the page with notice **"New recovery code saved. Your old
+  code no longer works."**
+- The code never appears in logs, crash reports, analytics, notifications or
+  the clipboard history the app controls; the page is excluded from screenshots
+  and the recents preview where the platform allows (`FLAG_SECURE` on Android).
+- Failure before the code is shown: **"Could not make a new recovery code. Your
+  current code still works."** A response that failed to arrive leaves the
+  server's state unknown: the same line is shown, and the next attempt replaces
+  whichever code is current.
+
+### Two-factor setup
+
+**Authenticator app** while off. Step-up first, then `POST /auth/totp/setup`,
+which returns `secret_base32` and `otpauth_uri`.
+
+- Page **Set up an authenticator app** (phone pushed page; tablet, desktop,
+  web detail pane). Step **1 Add VIPTV to your app**: **"Scan this code with an
+  authenticator app such as Google Authenticator, Microsoft Authenticator,
+  1Password or Aegis."** over the QR code of `otpauth_uri` (200 on phone, 180
+  on desktop and web, quiet zone 4 modules, black on white). Under it
+  **Can't scan it? Enter this key** reveals the key in monospace in groups of
+  four (`ABCD EFGH …`) with **Copy key**. On phone and tablet
+  **Open in authenticator app** opens `otpauth_uri` and is shown first, above
+  the QR code.
+- The URI is `otpauth://totp/VIPTV:[username]?secret=[base32]&issuer=VIPTV&algorithm=SHA1&digits=6&period=30`.
+- Step **2 Enter the code it shows**: the [code field](#code-field) and
+  **Turn on** (**Checking…**). `POST /auth/totp/verify {code}`.
+- Wrong code: **"That code is not correct. Check the time on your device and
+  try again."**; the field clears, the QR code stays.
+- The pending secret lives 10 minutes. After that, or after 5 wrong codes,
+  verify answers `410 totp_setup_expired`: **"This setup expired. Start
+  again."** with **Start again**, which requests a new secret (a step-up
+  window still open is reused).
+- Success: back to the page with notice **"Two-factor authentication is on."**
+  The row reads **On**. No session is signed out.
+- **Cancel** and Back leave without turning anything on; the pending secret
+  is discarded by the server at expiry.
+- The secret and URI are never stored by the client and never logged; the page
+  is screenshot-protected as the recovery code page is.
+
+### Turn off two-factor authentication
+
+**Authenticator app** while on opens **Turn off two-factor authentication?** ·
+**"Signing in with your password will no longer ask for a code."** ·
+**Cancel** · **Turn off** (danger). Then step-up (password plus code, or a
+passkey), then `DELETE /auth/totp`. Notice **"Two-factor authentication is
+off."** Failure: **"Could not turn off two-factor authentication. Try
+again."**
+
+### Passkeys
+
+Page **Passkeys**. Lead **"A passkey signs you in with your face, fingerprint or
+screen lock instead of a password. You can add one on each device you use."**
+
+- One row per passkey: a 40 key icon tile, the name 15/600, and the note
+  **"Added [date] · Last used [date]"** or **"Added [date] · Never used"**,
+  with **· Synced** appended when the server reports `backed_up`. Actions on
+  the row: **Rename** and **Remove** (danger text). Rows sort by created date,
+  newest first. **Added [date]** uses the Devices page's sign-in date
+  (**Dec 14**, with the year when it is not this year); **Last used [date]**
+  uses its activity ages (**now**, **[N] min ago**, **[N]h ago**,
+  **yesterday**, else the date).
+- **Add a passkey** (primary) sits below the list where the platform can make
+  WebAuthn credentials (web with `PublicKeyCredential`; native platforms in a
+  later release). Elsewhere the page reads **"Add passkeys from VIPTV in a
+  browser."** in place of the button. Rows keep **Rename** and **Remove**;
+  there, **Remove** uses a password step-up, and on a passkey-only account it
+  is disabled with **"Confirm with a passkey on the web to change this."**
+- Empty: **"No passkeys yet."** over the add action.
+- Limit: 20 passkeys per account. At 20 the add action is disabled with
+  **"You have 20 passkeys, the most an account can have. Remove one to add
+  another."**
+- Loading: two 68-high skeleton rows. Failure: **"Could not load your
+  passkeys."** with **Retry**.
+
+**Add a passkey.** Step-up, then `POST /auth/passkeys/register/start`, then
+`navigator.credentials.create` with `residentKey: required`,
+`userVerification: required`, the account's credentials in
+`excludeCredentials`, then `register/finish`.
+
+- On success the name dialog **Name this passkey** opens with **Name**
+  prefilled with `[Browser] on [OS]` (e.g. **Chrome on macOS**; unknown parts
+  fall back to **Passkey**) and **Save** / **Skip**; **Skip** keeps the
+  prefilled name. Notice **"Passkey added."**
+- The browser prompt cancelled or timed out (`NotAllowedError`, `AbortError`):
+  nothing is shown and nothing is saved.
+- Already registered (`InvalidStateError`): **"This device already has a passkey
+  for your account."**
+- Server rejection or other error: **"Could not add the passkey. Try again."**
+
+**Rename.** Dialog **Rename passkey**, field **Name** (trimmed, 1–64
+characters; **"Enter a name."**, **"Use at most 64 characters."**), **Save** /
+**Cancel**. No step-up. `PATCH /auth/passkeys/:id`. Failure **"Could not
+rename the passkey. Try again."**
+
+**Remove.** Dialog **Remove [name]?** · **"You won't be able to sign in with
+this passkey any more. Remove it from your password manager or device too."** ·
+**Cancel** · **Remove** (danger). Step-up, then `DELETE /auth/passkeys/:id`.
+Notice **"Passkey removed."**
+
+- While passkey-only sign-in is on and this is the last passkey, **Remove** is
+  disabled and the row note gains **"Turn off passkey-only sign-in to remove
+  your last passkey."** The server enforces the same rule with
+  `409 last_passkey_required`, shown as that sentence.
+- Removing the passkey used for this session's step-up or sign-in is allowed
+  and keeps the session.
+
+### Passkey-only sign-in
+
+A switch row. Note while off: **"Turn off password sign-in. You'll sign in with
+a passkey, or your recovery code if you lose them."** While on: **"Only
+passkeys and your recovery code can sign in."**
+
+- **Enabling requires both**: at least one passkey, and `recovery_code_set`.
+  Without a passkey the switch is disabled with the note **"Add a passkey
+  first."**; without a recovery code, **"Make a recovery code first."** The
+  server enforces both with `409 passkey_required` and
+  `409 recovery_code_required`.
+- Turning it on opens **Turn on passkey-only sign-in?** · **"Your password will
+  be deleted and password sign-in will stop on every device. If you lose all of
+  your passkeys, only your recovery code can get you back in."** · the
+  checkbox **I have my recovery code saved** (required for **Turn on**) · the
+  link **Make a new recovery code** (opens the recovery flow, then returns
+  here) · **Cancel** · **Turn on**. Then a passkey step-up (a password step-up
+  is not accepted for this action), then
+  `PUT /auth/password-login {enabled:false}`.
+- On: the server deletes the password hash, sets `password_login_disabled`,
+  and the switch reads on; notice **"Passkey-only sign-in is on."** Sessions
+  stay signed in. The **Password** row reads **Off**.
+- 2FA keeps its state while passkey-only is on and applies again if password
+  sign-in returns; its row stays editable.
+- Turning it off opens **Turn password sign-in back on** with **"Choose a new
+  password. You'll be able to sign in with it or with a passkey."**, **New
+  password** (12–256 characters, hint **"At least 12 characters."**),
+  **Confirm new password**, **Cancel** · **Turn on password sign-in**. Then a
+  passkey step-up, then `PUT /auth/password-login {enabled:true, password}`.
+  The old password is never restored. Notice **"Password sign-in is on."**
+- Platforms without WebAuthn cannot step up a passkey-only account: the switch
+  is disabled there with **"Confirm with a passkey on the web to change
+  this."**; the same holds for turning it on.
+
+### Code field
+
+The 6-digit code input used by 2FA setup, step-up and the sign-in challenge.
+
+- One text field (not six boxes), label **Authentication code**, numeric
+  keyboard, `inputmode="numeric"`, `autocomplete="one-time-code"` on web, max 6
+  digits. Spaces and dashes in pasted text are dropped; any other character is
+  refused.
+- Six digits submit automatically once, unless a request is already in
+  flight; **Verify** (or **Turn on**, **Continue**) stays for manual submit.
+  A failed code clears the field and keeps focus in it.
+- Monospace digits with 0.2 em tracking; text field geometry from
+  `components.md` §4 (P 54, D 48, T 80).
+
+### Sign-in with two-factor authentication
+
+`POST /auth/login` and `POST /auth/device/login` answer a correct password on
+a 2FA account with `401 totp_required` and a single-use `challenge_token` (5
+minutes). No session, cookie or token is issued before the code is accepted.
+
+- Step **Enter your code** · **"Open your authenticator app and enter the
+  6-digit code for VIPTV."** · the code field · **Verify** (**Verifying…**) ·
+  **Use recovery code** · **Back to sign in**. It replaces the password panel
+  in place on every sign-in surface: browser `ConnectScreen`, phone and tablet
+  `MobileSignIn`, desktop and web `DesktopSignIn`, the `/device` approval page
+  and the TV password panel. The username stays filled on return.
+- `POST /auth/login/totp {challenge_token, code}` completes the original
+  request's kind (browser cookie or device token, with its `device_name` and
+  `client_device_id`).
+- Wrong code: **"That code is not correct. Try again."** After 5 wrong codes
+  the challenge ends: back to the password panel with **"Too many incorrect
+  codes. Sign in again."** and the password field cleared.
+- Expired challenge (`410 challenge_expired`): back to the password panel with
+  **"This sign-in timed out. Enter your password again."**
+- Rate limited: **"Too many attempts. Wait a minute and try again."**
+- A code is accepted for its 30-second step ±1 step and only once: a code
+  whose step is not after the account's last accepted step is refused as
+  wrong.
+- **Use recovery code** opens **Recover your account** with the username
+  filled. Recovery turns 2FA off (see [Recovery](#recovery-after-lost-methods)).
+- **Back to sign in**, Back and Escape discard the challenge.
+- TV: the code is typed with the device IME (`AND-KEYBOARD-001`) or the PIN
+  keypad; Done submits. **Use recovery code** is absent on TV, which has no
+  recovery form; the note reads **"Lost your authenticator? Recover your
+  account on your phone or computer."**
+
+### Sign in with a passkey
+
+Web only (`ConnectScreen`, the `/device` approval page and `DesktopSignIn` in
+the browser build), shown only when `window.PublicKeyCredential` exists.
+
+- **Sign in with a passkey** (secondary, full width) under **Sign in**,
+  separated by a hairline with **or** centred on it. It calls
+  `POST /auth/passkeys/login/start` without a username, then
+  `navigator.credentials.get` with `userVerification: required`, then
+  `login/finish`. While it runs the button reads **Waiting for passkey…**.
+- Conditional UI: where `PublicKeyCredential.isConditionalMediationAvailable()`
+  is true, the page starts a `mediation: "conditional"` request on load and the
+  **Username** field has `autocomplete="username webauthn"`, so saved passkeys
+  appear in the browser's username autofill. Picking one signs in directly.
+  Pressing the button aborts the conditional request first.
+- A passkey sign-in never asks for a 2FA code.
+- Cancelled or timed out: nothing shown. Unknown passkey (credential not on
+  this server): **"This passkey isn't registered on this server."** Disabled
+  account or other rejection: **"Could not sign in with that passkey. Try
+  again."**
+- Native apps have no passkey button in this release; **Continue in browser**
+  and **Use another device** reach the browser, where the passkey works.
+
+### Passkey-only accounts at sign-in
+
+While passkey-only is on, password sign-in answers `403 passkey_only` for any
+password, without checking it (the hash is gone). The panel shows:
+
+- Web: **"This account signs in with a passkey."** with **Sign in with a
+  passkey** focused.
+- Phone, tablet and desktop apps: **"This account signs in with a passkey. Use
+  Continue in browser or Use another device."** with **All sign-in options**.
+- TV: **"This account signs in with a passkey. Sign in with your phone
+  instead."** with **Use your phone**.
+
+This tells anyone who knows a username that the account is passkey-only. That
+is accepted: usernames are already discoverable through registration's
+`username_taken`.
+
+### Recovery after lost methods
+
+`POST /auth/recover` (username, recovery code, new password) is the way back
+from a lost password, a lost authenticator or every lost passkey. On success
+the server, in one transaction:
+
+1. sets the new password and turns password sign-in on
+   (`password_login_disabled = 0`);
+2. turns 2FA off and discards its secret;
+3. removes every passkey;
+4. signs out every other session, as today;
+5. issues a new recovery code, shown with [Save your recovery code](#recovery-code).
+
+Removing the passkeys is deliberate: a recovery means someone else may hold a
+method, so the account restarts from the password and the new code. The
+recover form's body gains **"This also turns off two-factor authentication and
+removes your passkeys."**
+
+### Delete account under passkey-only
+
+The [Delete account](#delete-account) page asks for the password. On a
+passkey-only account the password field is replaced by **Confirm with a
+passkey** (web) and the passkey assertion takes its place in
+`DELETE /auth/account`; on platforms without WebAuthn the page reads
+**"Delete this account from VIPTV in a browser."** and **Delete account** is
+disabled.
+
+### Layout per platform
+
+- **Phone (390):** pushed page with the 48 header row and centred 17/700 title,
+  the four group cards of the `M3Settings` geometry with labels; editors are
+  bottom sheets; setup, passkeys and recovery-code pages are pushed pages.
+- **Tablet (1194) and desktop (1440):** the detail pane with the page title
+  (26/700 tablet, 24/700 desktop), lead line and group cards; editors are 460
+  dialogs; setup, passkeys and recovery-code pages replace the detail pane and
+  keep the rail row **Account & security** filled. Back from them returns to
+  the page.
+- **Web (1280, 1440):** the `W3Account` content column (760 max) with the
+  same groups; the passkey rows use the `W3Account` device-row shape (40 icon
+  tile, 15/600 name, 13/500 note, 32-high inline actions). Under 640 wide, the
+  phone layout.
+- <a id="tv-account--security"></a>**TV (1920):** a read-only page with the
+  TV row geometry: **Display name**, **Username**, **Role**, **Password** (On /
+  Off), **Two-factor authentication** (On / Off), **Passkeys** (`[N]` /
+  None), **Recovery code** (Saved / Not set), then the note **"Change these from
+  VIPTV on your phone or computer, or in a browser."** Rows are focus stops so
+  the remote can read them; OK does nothing; Left returns to the rail and Back
+  to the **Account & security** rail row.
+
+### Focus and input
+
+- Phone and tablet: tapping a row opens it. Desktop: pointer only, no focus
+  ring (`DESK-PLAYBACK-2026-10-03`). Web: Tab order follows reading order;
+  Enter or Space opens a row; dialogs trap focus and return it to the row that
+  opened them.
+- Dialogs open with focus in their first field, or on **Cancel** for the
+  danger confirmations (**Turn off**, **Remove**). On desktop and TV Cancel is
+  neutral and default.
+- No long-press, hold or repeat action exists on any row.
+- In-flight writes show the pending label on the pressed control and ignore a
+  second press (`components.md` §9, instant feedback). The Passkey-only switch
+  does not flip optimistically: it moves only after the server answers,
+  because the dialog and step-up stand in between.
+
+### Accessibility
+
+- Group labels are headings. Each row is one node with label, value and note;
+  the switch exposes on/off and, when disabled, its reason note.
+- The QR code has the accessible name **"QR code for your authenticator
+  app"**; the setup key is always reachable as text.
+- The recovery code and setup key are read character by character by screen
+  readers (grouped spans with `aria-label` spelling the characters).
+- The code field announces its errors through the field's error relation.
+
 ## Change password
 
 Page title **Change password**, three fields: **Current password**, **New
 password** (at least 12 characters, matching the register rule), **Confirm new
-password**. Primary **Change password**, secondary **Cancel**.
+password**. Primary **Change password**, secondary **Cancel**. Opened from
+**Account & security › Password**; absent while passkey-only sign-in is on.
+New password is 12–256 characters (**"Use at most 256 characters."**). With
+2FA on, the current password alone is enough: the change keeps 2FA and its
+secret.
 
-- Success: return to the Account page and show **"Password changed. Other devices
+- Success: return to Account & security and show **"Password changed. Other devices
   stay signed in."** — accurate, because no route revokes them; offering
   **Sign out all other devices** is the Devices page's job.
 - Wrong current password: inline **"That password is not correct."** on the
@@ -965,6 +1459,15 @@ empty and the PIN is well formed), secondary **Cancel**.
 | Household PIN | Own page with 4–8 digit fields | Own page | Last row of Parental controls |
 | Devices | Own page; row actions in a **More** sheet | Own page; inline **Rename** and **Sign out** | Own page; OK opens the row's panel; no **Sign out of all devices** |
 | Add a device | Own page, code entry | Own page, code entry | Not on TV; a TV shows the code and is signed in from a phone, computer or the web dashboard that holds an account session |
+| Edit display name and username | Sheet | 460 dialog | Read-only rows; edit on phone, computer or browser |
+| Change password | Own page | Own page | Not on TV |
+| Two-factor setup and turn off | Own page; **Open in authenticator app** first | Detail pane; QR code first | Read-only status |
+| Two-factor sign-in code | Code step in the password panel | Code step in the password panel | Code step with the IME or PIN keypad |
+| Passkeys: add, step-up, sign in | Not in this release; browser via **Continue in browser** | Web: yes. Desktop app: not in this release | Not on TV; sign in with the phone |
+| Passkeys: rename, remove | Own page (remove by password step-up) | Own page | Read-only count |
+| Passkey-only switch | Disabled with the web note | Web: yes. Desktop app: disabled with the web note | Read-only status |
+| New recovery code | Own page | Detail pane | Not on TV |
+| Add a device | Own page, code entry | Own page, code entry | Not on TV; a TV shows the code and is signed in from a phone, computer or the web dashboard that holds an account session |
 
 Every action keeps a stated equivalent. TV shows the account rows it cannot use
 as disabled with the reason, the Devices & sessions row reads **Manage on the
@@ -977,7 +1480,7 @@ web** only when the server refuses the list, and the pages that need a browser s
    This device, About & Help; no row sits outside a group except the profile
    card; **About** and **Help** are the last rows; on web, desktop and iOS no
    **This device** label is drawn and About & Help follows Account directly.
-2. **ACCT-SPLIT-02** The Account group shows Account, Password, Household PIN,
+2. **ACCT-SPLIT-02** The Account group shows Account & security, Household PIN,
    Devices & sessions, Add a device, Add-ons, Source integrations, VOD matches,
    Playback gateways, Sign out and Delete account (no standalone Xtream
    connections row), with Sign out and Delete account its last two rows; no row
@@ -1005,12 +1508,12 @@ web** only when the server refuses the list, and the pages that need a browser s
    **Switch profile** row; the remote walks the labels without stopping on them,
    Left returns to the rail row that opened a page, and Back from a page lands on
    that row.
-10. **ACCT-SPLIT-10** On TV, Password, Household PIN and Delete account are
-    absent; Devices & sessions renames a device and signs out another one, has
+10. **ACCT-SPLIT-10** On TV, Household PIN and Delete account are absent;
+    Account & security opens read-only; Devices & sessions renames a device and signs out another one, has
     no **Sign out of all devices**, and Sign out keeps working.
 11. **ACCT-SPLIT-11** Change password with a wrong current password shows
     **"That password is not correct."** and saves nothing; with a mismatch shows
-    **"Passwords do not match."**; on success returns to Account with
+    **"Passwords do not match."**; on success returns to Account & security with
     **"Password changed. Other devices stay signed in."**
 12. **ACCT-SPLIT-12** Delete account is disabled until the typed username matches
     and the password is not empty; a wrong password or PIN fails without deleting
@@ -1107,6 +1610,74 @@ web** only when the server refuses the list, and the pages that need a browser s
     devices skeleton rows; a failed load keeps the loaded rows with one error
     line and **Retry**; on TV, after a sign-out focus lands on the next row.
 
+### Account & security (ACCT-SEC)
+
+1. **ACCT-SEC-01** On phone, tablet, desktop and web, **Account & security**
+   opens one page with the groups Identity, Sign-in, Two-factor authentication
+   and Recovery in that order; there is no separate Password row and no
+   read-only identity page. On TV the same values show read-only with the
+   phone-or-computer note, and Back returns to the rail row.
+2. **ACCT-SEC-02** Changing the display name to `"  Ana  "` saves `Ana` without
+   a step-up and shows it on the page, the Devices lead and the Delete account
+   body; an empty value and 81 bytes keep **Save** disabled with their errors.
+3. **ACCT-SEC-03** Changing the username to `Ana.B` shows `ana.b`, asks
+   **Change your username?**, then step-up, then saves; existing sessions stay
+   signed in and the next password sign-in works only with `ana.b`. A taken
+   name shows **"That username is taken."**; a fourth change within 24 hours
+   shows **"You've changed your username recently. Try again tomorrow."**
+4. **ACCT-SEC-04** A sensitive write without step-up answers
+   `403 step_up_required`; the dialog opens, a correct password (and code, with
+   2FA on) re-sends the write once, and a second sensitive action within 5
+   minutes opens no dialog. After 5 minutes the dialog opens again. Five wrong
+   passwords in 15 minutes lock step-up for 15 minutes.
+5. **ACCT-SEC-05** **Make new code** after step-up shows the code once;
+   **Done** stays disabled until **I saved this code** is ticked; the old code
+   fails at **Recover your account** and the new one succeeds. Reopening the
+   page never shows the code again.
+6. **ACCT-SEC-06** 2FA setup shows the QR code and the grouped key; a wrong
+   code clears the field and keeps the step; the correct current code turns 2FA
+   on. A setup left 10 minutes or given 5 wrong codes shows **"This setup
+   expired. Start again."**
+7. **ACCT-SEC-07** With 2FA on, password sign-in on web, phone, desktop,
+   `/device` and TV issues no session until **Enter your code** accepts a
+   valid code. Reusing the same code inside its window fails; 5 wrong codes
+   return to the password panel with **"Too many incorrect codes. Sign in
+   again."**; a challenge older than 5 minutes returns with **"This sign-in
+   timed out. Enter your password again."**
+8. **ACCT-SEC-08** Turning 2FA off requires the confirmation and a step-up with
+   password plus code (or a passkey); the next password sign-in asks no code.
+9. **ACCT-SEC-09** On web, **Add a passkey** registers a credential with user
+   verification, names it **[Browser] on [OS]** unless renamed, and lists it
+   with **Added [date] · Never used**; cancelling the browser prompt shows
+   nothing and saves nothing; a second registration from the same
+   authenticator shows **"This device already has a passkey for your
+   account."**
+10. **ACCT-SEC-10** **Sign in with a passkey** on web `ConnectScreen` and
+    `/device` signs in without a username or 2FA code and updates the passkey's
+    **Last used**; conditional autofill offers the same passkey from the
+    Username field. A browser without `PublicKeyCredential` shows no passkey
+    button and no errors.
+11. **ACCT-SEC-11** **Passkey-only sign-in** is disabled with **"Add a passkey
+    first."** until a passkey exists. Turning it on needs the ticked checkbox
+    and a passkey step-up (a password step-up is refused); afterwards every
+    password sign-in answers `403 passkey_only` and shows the platform's
+    passkey message, and the Password row reads **Off**.
+12. **ACCT-SEC-12** With passkey-only on and one passkey, **Remove** is
+    disabled with **"Turn off passkey-only sign-in to remove your last
+    passkey."** and a direct `DELETE` answers `409 last_passkey_required`. With
+    two, one can be removed.
+13. **ACCT-SEC-13** Turning passkey-only off requires a new 12–256 character
+    password and a passkey step-up; the old password does not work, the new one
+    does.
+14. **ACCT-SEC-14** Recovery with the recovery code on an account with 2FA,
+    passkeys and passkey-only on sets the new password, turns 2FA and
+    passkey-only off, removes every passkey, signs out other sessions and shows
+    a new recovery code once.
+15. **ACCT-SEC-15** Every write on the page follows [Roles](#roles): a member
+    account and a paired session complete each one for their own account, a
+    kids profile the household PIN has not unlocked gets the PIN step first,
+    and another account's passkey ID answers 404 to rename and remove.
+
 ## Superseded
 
 - `M3Settings`, `T3Settings` and `D3SetGeneral` draw one flat list and put
@@ -1135,6 +1706,9 @@ web** only when the server refuses the list, and the pages that need a browser s
 - The earlier standalone **Account › Xtream connections** row and page are
   superseded and unified into **Account › Source integrations**, alongside M3U
   playlists and VIPTV Sources.
+- The read-only identity page (**Name**, **Username**, **Role**) and the
+  separate **Password** row in the Account group are replaced by
+  [Account & security](#account--security-acct-sec-001).
 - The issue text's "sign-in email" is corrected here: there is no email.
 - The owner-only household writes of backend `04bcbfc` (Household PIN, device
   sign-outs, add-ons, source integrations, matches, gateways): [Roles](#roles)
@@ -1146,10 +1720,17 @@ web** only when the server refuses the list, and the pages that need a browser s
 - No board shows group labels on phone, tablet, desktop or TV, or the Profile
   page. Their geometry is derived from the type roles and the surrounding board
   spacing and is marked above; a canvas board should follow.
-- **No route lists or regenerates recovery codes.** `W3Recovery`, `M3Recovery`
-  and `D3Recovery` cannot be built as drawn; the Account page has no Recovery
-  codes row until a route exists.
-- **No route edits the account's display name or username.**
+- `W3Recovery`, `M3Recovery` and `D3Recovery` draw ten codes with email copy;
+  the server holds one code and has no email. They stand for geometry and type
+  only; [Recovery code](#recovery-code) defines the page.
+- No board draws Account & security, the 2FA setup, the passkey list, the
+  step-up dialog or the sign-in code step. Their geometry comes from the
+  settings group, dialog, text field and device-row rules cited above; a
+  canvas board should follow.
+- `recovery_generated_at` does not exist for codes made before it is added;
+  those rows read the note without a date.
+- Native passkeys (Android Credential Manager, iOS, desktop OS providers) are a
+  later release; until then native apps send passkey work to the browser.
 - **No per-profile menu language exists** and the app has one string language, so
   the Language row covers audio and subtitles only.
 - [Roles](#roles) and [Sharing with all server accounts](#sharing-with-all-server-accounts)
