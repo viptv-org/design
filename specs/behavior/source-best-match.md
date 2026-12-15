@@ -175,27 +175,13 @@ ranking order never reads it, and the proposed [series
 memory](#order-each-key-breaks-ties-of-the-previous-one) stays a separate
 [core#32](https://github.com/viptv-org/core/issues/32) item.
 
-**Stored:** the add-on's `provider_id` and the source's audio languages and optional structured supplier name, never
+**Stored:** the add-on's `provider_id` and the source's audio languages, never
 the source id or URL, because both expire and are resolved again from a fresh
 discovery. One entry per profile and title, in the device's own store, at most
-200 titles and 8 languages per title; it survives restarts and is stored only
-on that device, without account synchronization. The server-authoritative TV
-wrapper sends bounded supplier/language observations with a ranking request;
-the service uses them for that request and does not persist the device history.
-An episode is stored as its series, so every later episode inherits it;
-a movie is stored as itself.
-
-The TV wrapper observes the server-selected delivery audio language when it is
-known. Otherwise it retains the source's reported languages. A bilingual source
-played in English therefore remembers English, rather than treating a later
-Hindi-only source as the same language. Normalization and matching remain Rust
-policy; the client does not infer a language from release labels.
-
-An add-on that multiplexes suppliers may report a structured `provider_name`
-(such as CineStream). Reuse prefers that supplier within the remembered add-on
-first, then the add-on, then the ranked same-language alternatives. The client
-does not parse release labels or choose rows itself; the server returns eligible
-reuse IDs, preserving hard filters.
+200 titles and 8 languages per title; it survives restarts and never leaves the
+device. An episode is stored as its series, so every later episode inherits it;
+a movie is stored as itself. tv-web stores and matches more than this; see
+[tv-web remembered source](#tv-web-remembered-source-proposed).
 
 **Written** only by a source the viewer picked by hand that reached a presented
 frame. A failed start, an undecodable start and an abandoned pick clear the
@@ -249,12 +235,38 @@ The shared ranking applies it; clients render the order it returns and never
 recompute the tie-break. A row whose provider is unknown neither wins nor loses
 a tie.
 
-## Cross-title reuse (owner clarification 2026-11-08)
+## tv-web remembered source (proposed)
 
-Proposed, opt-in; off by default. Settings › Playback adds **Use source choice
-across shows**, described as **Try this profile’s manually chosen source for
-other titles on this device.** It is scoped to the device and profile. The
-existing remembered-source reuse switch controls all reuse.
+The shared TV client ([tv-web](../../docs/platforms/TV_IMPLEMENTATION.md))
+keeps the [remembered source](#remembered-source) rules above with these
+additions. The KMP app, Android TV included, does not follow them.
+
+The entry also stores an optional structured supplier name. It is stored only
+on that device, without account synchronization. The server-authoritative TV
+wrapper sends bounded supplier/language observations with a ranking request;
+the service uses them for that request and does not persist the device history.
+
+The TV wrapper observes the server-selected delivery audio language when it is
+known. Otherwise it retains the source's reported languages. A bilingual source
+played in English therefore remembers English, rather than treating a later
+Hindi-only source as the same language. Normalization and matching remain Rust
+policy; the client does not infer a language from release labels.
+
+An add-on that multiplexes suppliers may report a structured `provider_name`
+(such as CineStream). Reuse prefers that supplier within the remembered add-on
+first, then the add-on, then the ranked same-language alternatives. The client
+does not parse release labels or choose rows itself; the server returns eligible
+reuse IDs, preserving hard filters. Discovery for that start follows
+[PROVIDER-FIRST-001](provider-first-discovery.md).
+
+### Cross-title reuse (tv-web, owner clarification 2026-11-08)
+
+Proposed, opt-in; off by default; tv-web only. tv-web's Settings › Playback
+adds **Use source choice across shows**, described as **Try this profile’s
+manually chosen source for other titles on this device.** The KMP app's
+Settings › Playback has no such row ([ACCT-SPLIT-001](account-and-profile-settings.md)
+draws a row only where the platform implements it). It is scoped to the device
+and profile. tv-web's remembered-source reuse switch controls all reuse.
 
 A title-specific memory takes precedence. Otherwise the enabled cross-title
 choice is matched by the same server-owned supplier/add-on/language rules. A
@@ -434,15 +446,15 @@ marker does not move.
    a selected row (the source currently playing or last chosen), initial focus
    goes to that row instead, as today, and stays on it while better rows
    arrive.
-4. **After the viewer navigates (TV, desktop/web keyboard):** retain the shown
-   row order for that discovery and append new identities below existing rows.
-   Update facts in place. An explicit quality filter may replace its result set;
-   subsequent arrivals append again. An open filter menu retains its option
-   identities/order until closed, including while providers finish discovery.
-   Focus stays on
+4. **After the viewer navigates (TV, desktop/web keyboard):** focus stays on
    the same source, identified by its stable row identity, never by index,
-   using the currently filtered visible list, rather than the unfiltered index.
-   The list scrolls so the focused row keeps its on-screen position where the
+   while rows are inserted or moved around it and even when it changes group.
+   tv-web instead retains the shown row order for that discovery and appends
+   new identities below existing rows, updating facts in place. An explicit
+   quality filter may replace its result set; later arrivals append again. An
+   open filter menu retains its option identities and order until closed,
+   including while providers finish discovery. tv-web resolves the focused
+   identity in the currently filtered visible list. The list scrolls so the focused row keeps its on-screen position where the
    list length allows; otherwise the minimal scroll keeps it fully visible.
 5. **After the viewer scrolls (phone, tablet, pointer):** the scroll anchor is
    kept: the first fully visible row (the anchor) keeps its on-screen position
