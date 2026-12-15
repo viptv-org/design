@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Web boot page notices
+
+[Web boot page](viptv-design-system/copy.md#web-boot-page): a browser that can't run the app reads **VIPTV needs a newer browser. On iPhone or iPad, update to iOS 18.2 or later. On other devices, use the latest Chrome, Edge, Firefox or Safari.** in place of the bundle, and a WebAssembly crash or lost WebGL context after the first frame shows **VIPTV stopped responding.** with **Reload**. Refs [app#1471](https://github.com/viptv-org/app/pull/1471), [app#1412](https://github.com/viptv-org/app/pull/1412).
+
 ## 2026-12-15 — Account & security
 
 Proposed ([ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#account--security-acct-sec-001)):

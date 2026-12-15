@@ -410,6 +410,15 @@ The browser's sign-up and recovery forms state each field's rule as a hint under
 - Web passkey sign-in: **or** · **Sign in with a passkey** (**Waiting for passkey…**) · "This passkey isn't registered on this server." · "Could not sign in with that passkey. Try again."
 - Passkey-only account, password refused: web "This account signs in with a passkey." · phone, tablet and desktop apps "This account signs in with a passkey. Use Continue in browser or Use another device." · TV "This account signs in with a passkey. Sign in with your phone instead."
 
+### Web boot page
+
+The web app's boot page draws these before Compose does, on `color.bg` with `color.text.body` text, centred:
+
+- **Getting VIPTV ready…** while the app loads; accessible name **Starting VIPTV**.
+- **VIPTV could not start.** with **Try again** (reloads) when the app fails before its first frame.
+- **VIPTV needs a newer browser. On iPhone or iPad, update to iOS 18.2 or later. On other devices, use the latest Chrome, Edge, Firefox or Safari.** with no action, when the browser lacks WebAssembly GC or exception handling. The app never loads.
+- **VIPTV stopped responding.** with **Reload** when, after the first frame, the app hits a WebAssembly crash or loses its WebGL context. Other errors after the first frame show nothing.
+
 ### TV pairing
 
 The TV pairs by QR code or by a browser, both halves on one screen:
