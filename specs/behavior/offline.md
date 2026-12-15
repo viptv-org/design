@@ -23,7 +23,9 @@ with **Retry**. Android TV does not run the download engine.
   - **No network:** the device reports no network.
   - **Server unreachable:** the device has a network but a request to the
     viewer's server failed (a transport error, a gateway status or a failed
-    health check).
+    health check). A request that connected but timed out waiting for its
+    answer is a slow server, not an unreachable one: it shows its own
+    "took too long" message with a retry and leaves this state alone.
 - **Cold start with downloads.** With no network the app opens Downloads at
   once. With a network it restores the saved session; if the restore has not
   answered within the start limit (4 s), the app asks the server's health
