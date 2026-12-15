@@ -500,7 +500,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 - Manage profiles: **Edit profile** · **Change avatar** · **Name** · **Audio & subtitles** · **Maturity rating** · **Delete profile** (**Delete [name]?** with the Profile page's body) · local builds "A local PIN keeps profiles separate in the app. The device owner can access local files." · a preference this connection cannot change reads "This connection does not provide this profile preference yet."
 - Parental controls: "The household PIN is required to leave a restricted profile or manage settings from it. Each profile has its own age limit." · a locked household reads "Enter the parent PIN to manage this household." with **Unlock parental controls** · **Profile restrictions** with one row per profile — **Kids profile · movies [rating] · series [rating]**, **Kids profile · movies [rating] · other titles up to age [age]** (and the series form), **Kids profile · up to age [age]**, **Kids profile · limits unavailable**, **Kids restrictions off**; **Leave PIN set** / **No leave PIN** / "Leave PIN status unavailable" — then **Edit restrictions**, **Change leave PIN** / **Set leave PIN**, **Approved and blocked titles**, **Household PIN in Account** · **Restrictions for [name]**: **Kids restrictions**, **Maximum age** ("Used for any kind without its own rating limit."), **Movies up to** / **Series up to**, **Allow titles with no rating**, **Save restrictions** / **Cancel** · "Set a parent PIN before enabling kids restrictions." · **Change parent PIN** / **Set parent PIN** / **Remove parent PIN?** — "The household PIN will be removed. Kids restrictions must be off for every profile.", **Current PIN**, **New PIN**, **Confirm new PIN**, "Use 4 to 8 digits. Keep your parent PIN private.", "PINs do not match.", "Use 4 to 8 digits.", "Turn off kids restrictions on all profiles before removing the PIN." · leave PIN: "Ask for this PIN before leaving [name]'s profile.", **Change [name]'s leave PIN** / **Set [name]'s leave PIN**, **Remove PIN**, "The current PIN for this profile was not accepted. Check it and try again."
 - Approved and blocked titles: **Approved titles** · **Blocked titles** ("Blocked titles stay hidden for [name], even when they are approved.") · the search field and "No matching titles.", "These results are unavailable. Try searching again.", "No searchable integrations are available for this profile." · **Load more approvals** / **Load more blocked titles** · **Approve this title?** ("Allow [title] for [name]? The server checks the title before saving.") · **Remove this approval?** ("Remove [title] from [name]'s approved titles? The profile's age restrictions will apply again.") · **Unblock this title?** ("Show [title] to [name] again? This profile's age restrictions still apply.") · **Block this title?** ("Hide [title] from [name]? A block outranks an approval.") · empty "No titles have been approved for [name]." / "No titles are blocked for [name]." · "Title approved for [name].", "Approval removed. The profile's age restrictions apply again.", "[title] is blocked for [name].", "Adult titles cannot be approved."
-- Add-ons: a configurable add-on's row carries **Reconfigure** next to **Remove** and **Reconfigure** opens its configure page in the browser; a server that will not hand out the link leaves "Couldn't get the configure link." on the page with **Try again**. The TV row's hold-OK panel is **Manage [Addon]**. Order: **Reorder** turns each row's actions into **Move up** · **Move down** (disabled at the ends) and **Done** turns them back; a move shows at once and the order is saved in the background. With a filter active a move swaps with the next shown add-on. A failed save restores the last saved order with "Couldn’t save the add-on order. Try again." and **Retry**. Reorder appears only to a session that can manage add-ons, on a server that reports add-on priority.
+- Add-ons: a configurable add-on's row carries **Reconfigure** next to **Remove** and **Reconfigure** opens its configure page in the browser; a server that will not hand out the link leaves "Couldn't get the configure link." on the page with **Try again**. The TV row's hold-OK panel is **Manage [Addon]**. An add-on declaring `player`/`library` also shows its watch-activity status badge in the row and details/Manage panel ([TRACK-CONSENT-001](../specs/behavior/tracking-addon-consent.md); § Watch-activity tracking add-ons below). Order: **Reorder** turns each row's actions into **Move up** · **Move down** (disabled at the ends) and **Done** turns them back; a move shows at once and the order is saved in the background. With a filter active a move swaps with the next shown add-on. A failed save restores the last saved order with "Couldn’t save the add-on order. Try again." and **Retry**. Reorder appears only to a session that can manage add-ons, on a server that reports add-on priority.
 - Settings notes and refusals: **Watching as** · the profile card's account row reads "Connected to a server" or "Using this device locally" · TV sign-out "Your profiles and progress stay on your account." · "The primary profile cannot be deleted." · "Profile limit reached." A page that fails to load keeps the rows it has, one error line and a retry.
 - Account & security ([ACCT-SEC-001](../specs/behavior/account-and-profile-settings.md#account--security-acct-sec-001), proposed): row note "[display name] · @[username]". Page title **Account & security** · "Your name, username and the ways you sign in. Nothing here changes your profiles." · groups **Identity**, **Sign-in**, **Two-factor authentication**, **Recovery**, and for the server owner only **Server**. There is no email row.
   - Identity: **Display name** · **Username** `@[username]` ("You sign in with this.") · **Role** **Owner** / **Member**.
@@ -528,6 +528,60 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 - Settings › Account › Source integrations: unifies IPTV/Xtream accounts (multi-account status/expiry/streams, adult/XXX filtering, sync/check, Live TV categories & lineup), M3U playlists and VIPTV Sources on one page (no standalone **Xtream connections** row). The legacy read-only line is "Only the account owner can change connections."; a failed request shows its own error instead, never both.
 - VOD matches: a profile restriction reads "VOD matches aren’t available for this profile. Unlock parental controls or switch to an adult profile."; the legacy rejected save reads "Only the account owner can change matches."
 - Playback gateways: access lines **Yours** · **Yours · Shared with all server accounts** · **Shared with all server accounts** · **Shared with your account**. Server owner only (proposed): the switch **Share with all server accounts** ("Every account on this server can play through this gateway. They can't see its key or change it.") · **Stop sharing [gateway name]?** ("Accounts without their own access lose this gateway at their next playback.") · **Stop sharing** / **Cancel** · "Could not change sharing. Try again." · "Only the server owner can share a gateway with all accounts." · Access, while shared: "Every account on this server can already use this gateway. Accounts granted here keep access if you stop sharing."
+
+## Watch-activity tracking add-ons (TRACK-CONSENT-001)
+
+Proposed strings for add-ons that declare the `player` and/or `library` resource
+([TRACK-CONSENT-001](../specs/behavior/tracking-addon-consent.md)). These add-ons
+receive a third party's copy of playback and My List activity, so every
+permission is explicit, unchecked by default, per profile, and off on kids
+profiles. `[Addon]` is the add-on's name; `[Provider]` is the linked native
+provider, **Simkl** today. Placeholders are replaced verbatim; no extra
+punctuation is added.
+
+### Install and upgrade consent
+
+- Install section heading: **Watch activity**
+- Required checkbox: **Allow this add-on to receive what this profile watches**
+- Explanation under the checkbox: **VIPTV sends this profile's playback and My List activity to [Addon]. It is a third-party service.**
+- Hint while Install is disabled solely for the unchecked box: **Allow watch activity first to install this add-on.**
+- Install / Allow pending: **Saving…**; install pending: **Installing…**.
+- Kids profile install note, replacing the checkbox and keeping Install disabled: **Watch activity isn't shared from kids profiles.**
+- Upgrade that newly adds `player`/`library`: **This add-on now asks to receive your watch activity.** · checkbox **Allow this add-on to receive what this profile watches** · action **Allow watch activity** (disabled until checked) · **Cancel** / close leaves the add-on installed with tracking paused.
+- Upgrade that expands the tracking scope: **This add-on now asks to receive more of your watch activity.** · checkbox **Allow this add-on to receive what this profile watches** · action **Allow again** (disabled until checked) · **Cancel** / close leaves the add-on installed with tracking paused.
+
+### Status labels (list row and add-on details)
+
+The label is the visible status and is also included in the add-on row's accessible name. It never truncates.
+
+| State | Exact label |
+|---|---|
+| Active, consent covers the current scope | **Receives your watch activity** |
+| Never granted or revoked | **Not sharing watch activity** |
+| Upgrade needs re-consent | **Watch activity paused** |
+| Disabled for this profile by the profile switch | **Off for this profile** |
+| Kids profile | **Off for kids profiles** |
+| Native provider linked and overlap opt-in off | **Off — Simkl is linked** (pattern: **Off — [Provider] is linked**) |
+
+### Add-on details — Watch activity section
+
+- Section heading: **Watch activity**
+- Normal switch label: **Allow this add-on to receive what this profile watches**
+- Normal switch note: **Sends this profile's playback and My List activity to [Addon].**
+- Active note: **Sends this profile's playback and My List activity to [Addon].**
+- Kids profile note, with no switch or re-consent action: **Watch activity isn't shared from kids profiles.**
+- Failure line, with the action in place: **Couldn't change watch activity sharing. Try again.** · **Try again**.
+- TV **Manage [Addon]** tracking action: **Allow watch activity** (off), **Allow again** (paused), **Turn off watch activity** (active).
+
+### Native provider overlap (Simkl)
+
+- Warning title line: **Simkl is already linked for this profile.** (pattern: **[Provider] is already linked for this profile.**)
+- Warning body, shown at install and whenever the overlap gate is closed: **This add-on and your linked Simkl account would both receive your watch activity and could record it twice. Watch activity for this add-on stays off unless you turn it on.** (pattern with **[Provider]** for another provider.)
+- Install opt-in checkbox, unchecked by default in addition to the required checkbox: **Send watch activity to this add-on as well**
+- Details switch label when the overlap gate is closed or open: **Send watch activity to this add-on as well**
+- Details reminder while the overlap gate is open and dispatch is active: **Simkl is also linked for this profile. The same activity is sent to both.** (pattern with **[Provider]**.)
+- TV **Manage [Addon]** tracking action when the overlap gate is closed: **Allow watch activity anyway**
+- Status label while the gate is closed: **Off — Simkl is linked** (pattern: **Off — [Provider] is linked**)
 
 ## Casting — proposed ([PLAY-CAST-001](../specs/behavior/cast-to-tv.md))
 
