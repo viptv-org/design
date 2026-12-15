@@ -752,7 +752,10 @@ eyebrow role used for Settings group labels on that layout):
   Username without chevrons. Absent, never disabled.
 - Every write on this page is an own-account write under [Roles](#roles),
   gated by `manage_own_account`. A refused `parent_required` opens the
-  household PIN step (Settings › Household PIN step) and retries.
+  household PIN step (Settings › Household PIN step) titled for the write
+  (**Change your display name**, **Change your username**, **Make a new
+  recovery code**) over **"Enter the household PIN to change this account."**,
+  and retries.
 - A successful change returns to this page, scrolled to the changed row, and
   shows the confirmation as the §9 notice toast.
 
