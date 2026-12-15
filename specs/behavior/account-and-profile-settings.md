@@ -726,6 +726,21 @@ The page reads one summary from the server: `GET /auth/me` gains
 
 The page draws from this summary; it never infers state from a failed request.
 
+### Account lockout copy
+
+The shared account lockout covers password sign-in, device sign-in, password
+step-up, the sign-in TOTP code step and the step-up TOTP second factor (see
+[Step-up](#step-up-confirm-its-you) and [Sign-in with two-factor
+authentication](#sign-in-with-two-factor-authentication)). Every `429` from the
+shared bucket carries `Retry-After`, and the error line reads the remaining wait
+from it with `n = max(1, ceil(Retry-After / 60))`:
+
+- `n = 1` (`Retry-After` up to 60 s): **"Too many attempts. Wait 1 minute and
+  try again."**
+- `n >= 2`: **"Too many attempts. Wait [n] minutes and try again."**
+
+The same minute-aware line is used on the change-password form.
+
 ### Page
 
 Title **Account & security**. Lead line, `text-secondary`: **"Your name,
@@ -787,13 +802,16 @@ current password) do not.
   flag fails as a wrong method.
 - Errors: wrong password **"That password is not correct."** (field cleared);
   wrong code **"That code is not correct. Try again."** (code cleared,
-  password kept); rate limited **"Too many attempts. Wait a minute and try
-  again."**; passkey cancelled: no message, dialog stays; passkey failure
-  **"That passkey didn't work. Try again or use another."**; other failure
-  **"Could not confirm it's you. Try again."**
+  password kept); rate limited the [shared account lockout
+  line](#account-lockout-copy) **"Too many attempts. Wait 1 minute and try
+  again."** or **"Too many attempts. Wait [n] minutes and try again."**;
+  passkey cancelled: no message, dialog stays; passkey failure **"That
+  passkey didn't work. Try again or use another."**; other failure **"Could
+  not confirm it's you. Try again."**
 - The step-up shares the login brute-force limits for the account: 5 wrong
   passwords or codes in 15 minutes lock step-up for 15 minutes for that
-  account.
+  account, with the wait read from `Retry-After` (`ceil(Retry-After / 60)`
+  minutes, minimum 1).
 - Cancel, Back and Escape close the dialog and change nothing; the action that
   opened it is not sent.
 
@@ -1041,7 +1059,9 @@ minutes). No session, cookie or token is issued before the code is accepted.
   codes. Sign in again."** and the password field cleared.
 - Expired challenge (`410 challenge_expired`): back to the password panel with
   **"This sign-in timed out. Enter your password again."**
-- Rate limited: **"Too many attempts. Wait a minute and try again."**
+- Rate limited (shared account lockout): **"Too many attempts. Wait 1 minute
+  and try again."** or **"Too many attempts. Wait [n] minutes and try
+  again."**, with `n = ceil(Retry-After / 60)` (minimum 1).
 - Any other failure (network, server error): **"Could not check your code. Try
   again."**; the step and the code stay.
 - A code is accepted for its 30-second step ±1 step and only once: a code
@@ -1184,7 +1204,9 @@ secret.
 - Wrong current password: inline **"That password is not correct."** on the
   Current password field; the field is cleared, the new password is kept.
 - Mismatch: inline **"Passwords do not match."** under Confirm.
-- Rate limited: **"Too many attempts. Wait a minute and try again."**
+- Rate limited: **"Too many attempts. Wait 1 minute and try again."** or **"Too
+  many attempts. Wait [n] minutes and try again."**, with
+  `n = ceil(Retry-After / 60)` (minimum 1).
 - Server or network failure: **"Could not change your password. Try again."**
 - Back, Cancel and Escape leave without saving and change nothing.
 
