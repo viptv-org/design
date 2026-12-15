@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Two-factor copy for the remaining failures
+
+[ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#two-factor-setup) and [copy.md § Two-factor code and passkeys](viptv-design-system/copy.md#two-factor-code-and-passkeys-acct-sec-001-proposed): setup answering `409 totp_already_enabled` returns to the page with **"Two-factor authentication is already on."**; any other setup or verify failure reads **"Could not set up two-factor authentication. Try again."**; a sign-in code step that fails for another reason reads **"Could not check your code. Try again."** and keeps the step. Refs [app#1451](https://github.com/viptv-org/app/issues/1451).
+
 ## 2026-12-15 — Light countdown ring
 
 [PLAY-NEXT-AUTOPLAY-001 § Countdown](specs/behavior/next-episode-autoplay.md#countdown): the countdown ring takes the label colour of the primary action. It stays dark ink while that action has focus, and draws in `color.text.primary` from the new `assets/player/countdown/ring-light-*` frames and atlas while focus sits on **Keep watching credits**. Refs [tv-web#217](https://github.com/viptv-org/tv-web/issues/217).

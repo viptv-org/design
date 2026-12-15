@@ -892,6 +892,10 @@ which returns `secret_base32` and `otpauth_uri`.
   verify answers `410 totp_setup_expired`: **"This setup expired. Start
   again."** with **Start again**, which requests a new secret (a step-up
   window still open is reused).
+- `409 totp_already_enabled` (turned on from another device): back to the page
+  with notice **"Two-factor authentication is already on."**; the row reads **On**.
+- Any other failure of setup or verify: **"Could not set up two-factor
+  authentication. Try again."**; the QR code stays while the setup has not expired.
 - Success: back to the page with notice **"Two-factor authentication is on."**
   The row reads **On**. No session is signed out.
 - **Cancel** and Back leave without turning anything on; the pending secret
@@ -1035,6 +1039,8 @@ minutes). No session, cookie or token is issued before the code is accepted.
 - Expired challenge (`410 challenge_expired`): back to the password panel with
   **"This sign-in timed out. Enter your password again."**
 - Rate limited: **"Too many attempts. Wait a minute and try again."**
+- Any other failure (network, server error): **"Could not check your code. Try
+  again."**; the step and the code stay.
 - A code is accepted for its 30-second step ±1 step and only once: a code
   whose step is not after the account's last accepted step is refused as
   wrong.
