@@ -93,8 +93,8 @@ PhPlayerSubs and TvPlayerSubs canvas boards. Where the phone rules below
 differ from those boards, these rules win.
 
 - AND-042-HOME: Home carries the phone header — the VIPTV mark, the remote
-  button once a TV is paired, and the profile menu (**Switch profile**,
-  **Settings**) — then the Home tab row (All, Movies, Series, Anime, and the
+  button once a TV is paired, and the profile menu (**Downloads**,
+  **Switch profile**, **Settings**) — then the Home tab row (All, Movies, Series, Anime, and the
   Genres chip on Home). Below them the page opens on the Main hero card: 16dp
   gutters, a 16dp radius on every corner, 470dp tall, 12dp under the tab row.
   Settings is one tap away in that profile menu, not a nav entry. The earlier
