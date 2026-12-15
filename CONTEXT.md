@@ -7,6 +7,9 @@ Shared vocabulary for the same viewing experience across viptv apps.
 **Account**: A signed-in household identity owning profiles, paired devices and addon configuration.
 _Avoid_: Profile, viewer
 
+**Server owner**: The account with the `owner` role, which administers the server (account directory, any account's devices, audit log) and can share its own playback gateways with every account. It has no extra power over another account's settings.
+_Avoid_: Account owner, household owner
+
 **Profile**: A person’s viewing identity within an account, with its own history, preferences, favorites and restrictions.
 _Avoid_: Account, login
 

@@ -1,16 +1,21 @@
 # Own-account integration management
 
 Identifier: ACCOUNT-INTEGRATIONS-01.
-Status: proposed; owner-requested behavior, implementation qualification pending.
+Status: accepted ([design#287](https://github.com/viptv-org/design/issues/287)).
+Backend `edge` reports `capabilities.manage_integrations`
+(`server/src/auth/handlers.rs`, tests in
+`server/src/auth_integration_tests/own_integrations.rs`); client parity is
+app#1440. Not device-verified.
 
 An account session can manage that account's add-ons and source connections
-without having the server's global owner role. A separately registered account
+without having the server's owner role. A separately registered account
 does not inherit another account's installations, credentials, profiles or
 playback-gateway grants.
 
-This rule takes precedence over global-owner-only integration-write rules in
-[account settings](account-and-profile-settings.md) and
-[Live empty states](live-empty-state.md). Other administration rules are unchanged.
+This is one part of the own-account rule in
+[ACCT-SPLIT-001 Roles](account-and-profile-settings.md#roles), which also
+covers the Household PIN, devices and sessions, and playback gateways.
+[Live empty states](live-empty-state.md) read the same capability.
 
 ## Authority
 
@@ -21,9 +26,9 @@ restrictions. Account sessions with either the owner or member role can receive
 it. Paired-device sessions carry their account's role, so they receive it on the same terms.
 Unknown authority and failed permission reads do not grant it.
 
-`manage_account` remains separate. Integration management never grants server
-administration, role changes, other-account access, device-session administration,
-or ownership of a playback gateway.
+`manage_account` remains separate: it marks the server owner. Integration
+management never grants server administration, role changes, other-account
+access, or ownership of another account's playback gateway.
 
 For older servers that omit `manage_integrations`, clients retain the existing
 owner-plus-`manage_account` behavior only. They must not infer member permission.
