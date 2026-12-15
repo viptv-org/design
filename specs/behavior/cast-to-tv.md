@@ -223,7 +223,10 @@ order in two columns) over a blurred, 0.4-dimmed copy of the art:
    volume keys while the app is foregrounded), and mute.
 6. Tools row: **Audio & subtitles** (the receiver's tracks), **Channels**
    (live: opens the current Live list as a sheet; a pick casts it), **Streams**
-   (choose another source on the TV), **Play here**.
+   (choose another source on the TV: the source picker opens over the
+   controller, which stays expanded, and a pick always casts; see
+   [SRC-DRAWER-001](source-drawer.md#cast-controller-play-cast-001)),
+   **Play here**.
 
 Live channel switching:
 
@@ -248,7 +251,7 @@ Live channel switching:
 | Another sender takes the receiver | Same as disconnect; the toast **[Device] is playing from another device** | Plays the other sender's media |
 | Profile mismatch on reconnect (the receiver plays another profile's lease) | Controller shows the other profile's title read-only under **[Device] is playing for [profile]** with **Take over** (casts this profile's last media) and **Leave** | Unchanged until Take over |
 | Lease refused (playback limit, parental lock) | The existing playback error, on the controller instead of the player | Receiver stays on **Ready to cast** |
-| Media the receiver cannot play even after transcoding | **This source can't play on [device].** with **Choose another source** · **Play here** | Ready to cast |
+| Media the receiver cannot play even after transcoding | **This source can't play on [device].** with **Choose another source** (the picker over the controller; a pick casts) · **Play here** | Ready to cast |
 
 Progress: during VOD casting the receiver reports progress with the cast
 token at the same cadence as the phone player; Continue Watching resumes from
