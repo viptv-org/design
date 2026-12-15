@@ -1,5 +1,18 @@
 # Design changes
 
+## 2026-12-15 — Source picker opens over the player
+
+[SRC-DRAWER-001](specs/behavior/source-drawer.md#in-the-player): **Streams**
+and **Choose another source** in the player open the source picker over the
+player on phone, tablet, desktop, web and TV, for VOD and Live. Playback
+keeps going behind the scrim; Escape, Back, × and the scrim return to it
+untouched; the playing row reads **Playing** and closes the picker; another
+row replaces the stream in place under the DESK-PLAYBACK-2026-10-03
+retirement rule, and a failed replacement keeps the player open on its
+failure page. The Cast controller's **Streams** opens the same picker over
+the controller and always casts the pick (PLAY-CAST-001). Refs
+[design#288](https://github.com/viptv-org/design/issues/288).
+
 ## 2026-12-15 — TV Live takes the web/desktop layout
 
 [LIVE-TV-001](specs/behavior/live-native-tv.md#tv-grid-guide): the TV Live
