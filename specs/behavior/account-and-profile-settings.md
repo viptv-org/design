@@ -1,9 +1,15 @@
 # ACCT-SPLIT-001 — Account, profile and device settings
 
-Status: **implemented**, not device-verified. The four-group shell, the Profile
+Status: **implemented**, not device-verified. The grouped shell, the Profile
 page and every This device and Account row below exist on phone, tablet,
 desktop, web and TV at the source revision cited next. Implemented is not
 verified: no device evidence exists for these layouts (see [Unknowns](#unknowns)).
+
+**Proposed** ([design#291](https://github.com/viptv-org/design/issues/291)): the
+group order in [The five groups](#the-five-groups), with Account above This
+device and About and Help in their own last group. The app at `62e0c949`
+still draws Profile, Playback, This device (with About and Help), Account;
+app#1456 and tv-web#206 implement the new order.
 
 Not built: the **Notifications** row has no page (app#243); recovery codes and
 editing the account's display name or username have no route; the phone
@@ -40,15 +46,15 @@ win for geometry and type.
 
 ## Intent
 
-Settings is one door with four rooms. A viewer changes the thing they are
-looking at: the person watching (Profile), how it plays (Playback), the machine
-in their hand (This device), or the household they signed in to (Account). An
-account-level action is never mixed into a profile page, and a profile action is
-never shown as if it changed the whole household.
+Settings is one door with four rooms and a way out. A viewer changes the thing
+they are looking at: the person watching (Profile), how it plays (Playback), the
+household they signed in to (Account), or the machine in their hand (This
+device). **About & Help** closes the list: it changes nothing, so it never sits
+between the rows that do.
 
 The groups keep four kinds of row apart. A flat list makes "Account" read as
 "my profile", and a sidebar headed **Account** makes a per-profile preference
-look account-wide. The four labels answer "whose setting is this?" before a row
+look account-wide. The labels answer "whose setting is this?" before a row
 is opened.
 
 ## Who owns what
@@ -109,17 +115,32 @@ tracking/sync and Simkl enrichment ("More like this"). Simkl is not a metadata
 or catalog browsing provider. No account-wide link exists, so the Account group
 has no **Linked services** row until one does.
 
-## The four groups
+## The five groups
 
-The same four groups, in this order, on every platform. A row appears only
-where the platform implements it.
+The same five groups, in this order, on every platform: phone, tablet, desktop,
+web, Android TV and tv-web. A row appears only where the platform implements
+it, and a group with no rows on a platform is left out together with its label.
 
-| Group | Rows |
-|---|---|
-| **Profile** | Profile · Linked services · Parental controls · Import from Stremio |
-| **Playback** | Playback · Subtitles & audio |
-| **This device** | Display (TV) · Notifications (only where implemented) · Watch on TV (Android phone and tablet) · About · Help |
-| **Account** | Account · Password · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
+| # | Group | Rows |
+|---|---|---|
+| 1 | **Profile** | Profile · Switch profile (TV only) · Linked services · Parental controls · Import from Stremio |
+| 2 | **Playback** | Playback · Subtitles & audio |
+| 3 | **Account** | Account · Password · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
+| 4 | **This device** | Display (TV) · Downloads (where the platform has downloads) · Watch on TV (Android phone and tablet) · Notifications (only where implemented) |
+| 5 | **About & Help** | About · Help |
+
+- **About & Help** is always the last group, and **About** and **Help** are the
+  last rows of Settings on every platform. Nothing is drawn below **Help**: no
+  pinned row, no footer action.
+- **Sign out** and **Delete account** are the last two rows of the Account group,
+  in that order, on every platform where they exist, so they sit above This
+  device and About & Help. They are never pinned to the bottom of a rail or
+  list, and never moved below About & Help. On TV, where Delete account is
+  absent, Sign out is the Account group's last row.
+- Web, desktop and iOS have no This device rows today (Downloads, Watch on TV
+  and Display are absent there), so their Settings shows four groups:
+  Profile, Playback, Account, About & Help. No **This device** label is drawn
+  over an empty group.
 
 - **Profile** opens the page in [Profile](#profile): the current profile's name,
   avatar, kids flag, maturity limit, approved titles, lock, language, linked
@@ -133,7 +154,8 @@ where the platform implements it.
   `PLAY-NEXT-AUTOPLAY-001` and `PLAY-SUBTITLE-MODE-001` define them. **Autoplay
   next episode** keeps its note **"Plays the next episode after a 10-second
   countdown. Applies to this device."**
-- **This device** holds what changes this machine only. **Display** exists on TV.
+- **This device** holds what changes this machine only. **Display** exists on TV;
+  **Downloads** where the platform downloads (`DOWNLOADS-001`).
   **Notifications** appears only once it has a real page (app#243); until then no
   layout shows the row, because a row that opens "not available on this
   connection yet" is not a setting. The phone and tablet **Watch on TV** row
@@ -150,11 +172,13 @@ where the platform implements it.
   use. **Add a device** is the only place a TV signs in, and only an account
   session can approve it: the TV shows a code, and a phone, computer or the web
   dashboard approves it.
+- **About & Help** holds **About** (About VIPTV: version, updates, credits and
+  licences) and **Help**. Both exist without a server and need no account.
 
-Local mode (no server) keeps the same shell. Profile and Playback rows that need
-a server are absent rather than disabled, This device keeps its rows, and
-Account holds **Add a device** and **Sign out**, whose row reads **Change
-connection** in local mode.
+Local mode (no server) keeps the same shell and order. Profile and Playback rows
+that need a server are absent rather than disabled, Account holds **Add a
+device** and **Sign out**, whose row reads **Change connection** in local mode,
+and This device and About & Help keep their rows.
 
 ## Settings shell per platform
 
@@ -175,8 +199,9 @@ row inside it (44 back button, 17/700 centred title), content padding 110 / 16 /
   gap it sits inside.
 - Sub-pages replace the list (pushed page with a 48 back row), never a dialog,
   except the dialogs named in [Inputs](#inputs).
-- **Sign out** is the last row of the Account group, danger text, and opens the
-  existing confirmation.
+- **Sign out** and **Delete account** close the Account card in danger text;
+  Sign out opens the existing confirmation. The This device and About & Help
+  cards follow below them.
 
 ### Tablet (1194 × 834)
 
@@ -236,6 +261,13 @@ when current; content column at x 640, 1184 wide, page title 40/700, rows
   (`components.md` §7): 18/700, +0.08em, uppercase, `text.tertiary`,
   24 × scale above a group's first row and 8 × scale below its last. They are
   not focus stops.
+- The rail scrolls as one list in the group order, so Down from the last
+  Account row moves to Display and Down from Display to About. **About** and
+  **Help** are the rail's last focus stops; Down on the last one does nothing.
+- tv-web follows the same five groups in the same order on browser, webOS,
+  Tizen and Roku hosts: **Sign out** is the Account group's last rail row in
+  place of a row pinned to the rail's bottom, and **About VIPTV** sits in About &
+  Help, not under Account.
 - `Tv3SetParental` keeps its title **Parental controls** and moves under Profile:
   it lists every profile's limits with the profile pills at the top. The
   household PIN's last row (**PIN to leave [name]'s profile**) opens the PIN
@@ -666,13 +698,16 @@ web**, and the pages that need a browser session say where to use them.
 
 ## Acceptance
 
-1. **ACCT-SPLIT-01** On phone, desktop and TV, open Settings. Four labelled
-   groups appear in the order Profile, Playback, This device, Account, and no row
-   sits outside a group except the profile card.
+1. **ACCT-SPLIT-01** On phone, tablet, desktop, web, Android TV and tv-web, open
+   Settings. The labelled groups appear in the order Profile, Playback, Account,
+   This device, About & Help; no row sits outside a group except the profile
+   card; **About** and **Help** are the last rows; on web, desktop and iOS no
+   **This device** label is drawn and About & Help follows Account directly.
 2. **ACCT-SPLIT-02** The Account group shows Account, Password, Household PIN,
    Devices & sessions, Add a device, Add-ons, Source integrations, VOD matches,
    Playback gateways, Sign out and Delete account (no standalone Xtream
-   connections row); no row in it changes a single profile's playback.
+   connections row), with Sign out and Delete account its last two rows; no row
+   in it changes a single profile's playback.
 3. **ACCT-SPLIT-03** The Playback group holds Playback and Subtitles & audio; on
    desktop and web the sidebar is no longer titled Account, and neither page is
    reachable from the Account group.
@@ -747,21 +782,34 @@ web**, and the pages that need a browser session say where to use them.
     device too.
 20. **ACCT-SPLIT-20** A paired session gets **Add a device** on phone, tablet,
     desktop and web like a password sign-in, and approves a code.
+21. **ACCT-SPLIT-21** On TV and tv-web, from the rail's first row, hold Down.
+    Focus walks Profile, Playback, Account (ending on Sign out), This device,
+    then About & Help, and stops on the last row; Back from About lands on the
+    About rail row. On phone, scrolling to the end shows About and Help below
+    every other group.
 
 ## Superseded
 
 - `M3Settings`, `T3Settings` and `D3SetGeneral` draw one flat list and put
   **Account** last with no group labels. Their geometry and type stand; their row
-  lists are replaced by the four groups above.
+  lists are replaced by the five groups above.
 - `W3Account`'s nav is titled **Account** and lists Profiles, Devices, Add-ons,
   Source integrations, Parental controls, Playback and Subtitles & audio. Its
   geometry, row shapes and destructive button stand; the nav is retitled
-  **Settings** with the four groups, and Playback, Subtitles & audio and Parental
+  **Settings** with the five groups, and Playback, Subtitles & audio and Parental
   controls move out of the account group.
 - `Tv3SignOut` and `Tv3SetAbout` list Account, Profiles, Playback, Subtitles &
   audio, Add-ons, Source integrations, Display, Parental controls, About with no
-  group labels. The rail gains the four labels, **Profile**, and **Switch
+  group labels. The rail gains the group labels, **Profile**, and **Switch
   profile** in place of **Profiles**.
+- The earlier order Profile, Playback, This device, Account, with About and Help
+  inside This device, is superseded. On web, desktop and iOS it left About and
+  Help alone in This device, above every Account row.
+- tv-web's rail at `ba41438` (`src/ui/Settings.tsx`): Profile (Switch profile,
+  Manage profiles), Playback (Playback preferences), This device (Appearance,
+  Watch on TV), Account (Addons, About VIPTV) and a **Sign out** row pinned to
+  the rail's bottom. Its order, About VIPTV under Account and the pinned Sign
+  out are replaced by the five groups above.
 - The app's current `AccountSettingsSidebar` (web), `SettingsSidebar` (desktop,
   phone) and `TvSettingsSidebar` row lists are replaced. `DESIGN_GAPS`-style
   placeholder pages (**Notifications**, **General**) are not carried over.
