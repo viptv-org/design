@@ -70,9 +70,16 @@ The Downloads page rows carry the same actions as buttons and menu items.
 
 ## Downloads page
 
-Reached from a **Downloads** tab in the phone bottom bar after **My List**
-(`Lucide.Download`), from the rail after **History** on tablet and desktop,
-and from a **Downloads** entry at the top of **My List**. Title **Downloads**.
+Reached from **Downloads** in the [Profile menu](#profile-menu), from the
+**Downloads** entry at the top of **My List**, from the offline banner and page
+state, and by the offline cold start. No bottom bar tab or rail item leads to
+it. Title **Downloads**.
+
+- The page keeps the tab-page shell: on phone the header reads **Downloads**
+  with the avatar, and the bottom bar shows with no tab current; on tablet
+  and desktop the rail shows with no item current.
+- Back returns to the page that opened it. As the offline cold-start landing
+  it is the first page, so Back acts as it does on Home.
 
 - Above the list a storage bar: used download bytes against the limit, with
   `[12.4] GB of [50] GB used · [31] GB free on this device` (`[12.4] GB used ·
@@ -87,6 +94,37 @@ and from a **Downloads** entry at the top of **My List**. Title **Downloads**.
 - Tapping a completed row plays the local file; any other row opens its menu.
 - Empty: **No downloads yet** · `Download episodes from a title's page to
   watch them without a connection.` · **Browse** (to Home; absent offline).
+
+## Profile menu
+
+The avatar opens the Profile menu on phone, tablet, desktop and web: the
+shared anchored popover menu (`components.md` §8) with the profile header
+(avatar, **Watching as**, the profile's name), a divider, then:
+
+| Row | Icon | Opens | Present |
+|---|---|---|---|
+| **Downloads** | `Lucide.Download` | the Downloads page | only where the platform has downloads |
+| **Switch profile** | `Lucide.Users` | Who's watching? | always |
+| **Settings** | `Lucide.Settings` | Settings | always |
+
+| Layout | Avatar | Rows |
+|---|---|---|
+| Phone | 44 target, 28 avatar, right end of the tab-page header | Downloads, Switch profile, Settings |
+| Tablet | bottom of the rail, under Settings (44 target, 36 avatar; 32 on a short rail) | Downloads, Switch profile, Settings |
+| Desktop | bottom of the rail, under Add-ons and Settings (48 target, 32 avatar, radius 8) | Downloads where the desktop has downloads, Switch profile, Settings |
+| Web | title bar, avatar with a chevron | Switch profile, Settings |
+| iOS | header avatar | Switch profile, Settings |
+| TV | top bar avatar | Switch profile, Settings |
+
+- The menu opens in the frame of the tap, anchored to the avatar: below it in
+  a header, beside it to the right and bottom-aligned in a rail. The trigger's
+  accessible name is **Profile menu** on every layout.
+- A row closes the menu and opens its page in the same frame. **Downloads**
+  on the Downloads page only closes the menu.
+- Escape, Back, a tap outside or a pick close the menu; focus returns to the
+  avatar.
+- Offline, the menu still opens; **Downloads** works, **Switch profile** opens
+  the offline picker (`copy.md`, Profiles).
 
 ## Offline
 
@@ -199,4 +237,18 @@ A failed row offers **Try again** and **Remove**.
    the kept episode is never deleted to make space.
 8. With Smart downloads 3, finishing E2 queues the next three released
    episodes not yet downloaded.
-9. Web, iOS and TV show no download control, page, tab or setting.
+9. Web, iOS and TV show no download control, page, Profile menu row or
+   setting.
+10. On an Android phone the bottom bar holds Home, Live, Calendar and My List
+    only. Tapping the header avatar opens the Profile menu in that frame with
+    **Downloads**, **Switch profile** and **Settings**; **Downloads** opens the
+    Downloads page with no tab current, and Back returns to the page the menu
+    was opened on.
+11. On an Android tablet the rail has no Downloads item; the rail avatar opens
+    the same Profile menu beside it instead of going straight to Who's
+    watching?, and **Switch profile** there opens Who's watching?.
+12. On desktop the rail has no Downloads item and ends with the avatar, which
+    opens the Profile menu; it lists **Downloads** only when the desktop has
+    downloads. Escape closes it and focus returns to the avatar.
+13. The **Downloads** entry atop My List, the offline banner's **Downloads**
+    and the offline cold start still open the Downloads page.

@@ -1,5 +1,15 @@
 # Design changes
 
+## 2026-12-15 — Downloads moves into the Profile menu
+
+[DOWNLOADS-001](specs/behavior/downloads.md#profile-menu): the phone bottom
+bar and the tablet and desktop rails lose their **Downloads** item. The
+avatar opens the Profile menu on phone, tablet, desktop and web, and the menu
+lists **Downloads** above **Switch profile** and **Settings** where the
+platform has downloads. My List, the offline banner and the offline cold
+start still open Downloads. Refs
+[design#292](https://github.com/viptv-org/design/issues/292).
+
 ## 2026-12-15 — Settings: About & Help moves to the bottom
 
 Proposed ([ACCT-SPLIT-001](specs/behavior/account-and-profile-settings.md#the-five-groups)):
