@@ -1,5 +1,22 @@
 # Design changes
 
+## 2026-12-15 — Proposed: Consent and status for add-ons that receive watch activity
+
+[TRACK-CONSENT-001](specs/behavior/tracking-addon-consent.md) defines tracking
+add-ons (`player`/`library` resources): install and upgrade consent with an
+unchecked required checkbox and disabled **Install**/**Allow again**, per-profile
+consent and immediate revocation without uninstalling other capabilities, the
+**Receives your watch activity** status badge/label in the add-on list and
+details, kids profiles that never send events and show **Off for kids profiles**,
+and the Simkl native-overlap warning that keeps tracking dispatch off until an
+explicit opt-in. Phone, tablet, desktop, web and TV controls, exact copy in
+[copy.md](viptv-design-system/copy.md#watch-activity-tracking-add-ons-track-consent-001)
+and component rules in [components.md](viptv-design-system/components.md) are
+updated. Blocks [backend#418](https://github.com/viptv-org/backend/issues/418),
+[backend#419](https://github.com/viptv-org/backend/issues/419) and
+[app#1438](https://github.com/viptv-org/app/issues/1438). Refs
+[design#272](https://github.com/viptv-org/design/issues/272).
+
 ## 2026-12-15 — Picture-in-picture Next replaces Forward on 3-action devices
 
 [PLAY-NEXT-AUTOPLAY-001 § Picture-in-picture](specs/behavior/next-episode-autoplay.md#picture-in-picture): on a device that allows 3 picture-in-picture actions, **Next episode** takes Forward 10 seconds' place while up next is open; Forward returns when up next is dismissed, the viewer seeks back before the credits, or the next episode starts. Devices that allow 4 keep all four actions. Scenario PLAY-NEXT-AUTOPLAY-19. Refs [app#1506](https://github.com/viptv-org/app/issues/1506).

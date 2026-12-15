@@ -384,7 +384,11 @@ Title **Account**. Rows, in order, each its own page or dialog:
 5. **Add-ons** — the existing inventory page. Add-ons belong to the account;
    any account session with `manage_integrations` installs, enables, disables
    or removes one. The switch
-   on a row enables one for the current profile and the page says so. A source's
+   on a row enables one for the current profile and the page says so. An add-on
+   declaring `player`/`library` also carries its per-profile watch-activity
+   status badge and consent details ([TRACK-CONSENT-001](tracking-addon-consent.md));
+   its row body opens add-on details on phone, tablet, desktop and web, and the
+   TV hold-OK panel carries the status and tracking action. A source's
    **Configure [add-on]** (`components.md` §6, SRC-ROW-MENU-001) opens this page
    on that add-on: its row is scrolled into view, focused and drawn with the
    row's focus fill plus a 2 dp accent ring, on phone, tablet, desktop, web and
