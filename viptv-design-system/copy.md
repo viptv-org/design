@@ -119,12 +119,14 @@ Filter bar and chip lists (FILTER-CHIP-001, `components.md` §2): a chip reads *
 | Search, no results | No matching titles |
 | Search, no query | **Recent** · **Clear** · **Trending searches** |
 | Search, provider failed | **This search provider could not respond. Try again.** · **Try again** |
+| Any request, timed out on a reachable server (OFFLINE-001) | **Your server took too long to answer. Try again.** |
 | Search, some results unavailable | **Some search results are unavailable. Try again.** · **Try again** |
 | Live, no source (LIVE-EMPTY-001) | Eyebrow **LIVE TV** · **Live TV isn't set up yet.** · **Add an IPTV connection with Xtream or M3U, or install a live add-on. Channels, the guide and favourites appear here.** · **Set up live TV** · **Add-ons** |
 | Live, no source, locked kids profile (LIVE-EMPTY-001, proposed) | **Switch to an adult profile to set up live TV.** |
 | Live, no source, member on a server without `manage_integrations` (LIVE-EMPTY-001) | **Only the household owner can set up live TV.** |
 | Live, no channels (LIVE-EMPTY-001) | **No channels came back.** · the server's own human reason when it sent one, otherwise **This source is set up, but it isn't sending channels.** · **Try again** · **Source integrations** |
 | Live, first request failed (LIVE-EMPTY-001) | **Could not load Live TV.** · the message the request read, otherwise **Something went wrong. Try again.** · **Try again** · **Source integrations** |
+| Live, first request timed out on a reachable server (LIVE-EMPTY-001, OFFLINE-001) | **Could not load Live TV.** · **Your server is taking longer than usual to load Live TV. Try again.** · **Try again** · **Source integrations** |
 | Live, empty category | No channels here yet. Choose another category. (TV / desktop: "…another filter.") |
 | Live search, phone | No channels match your search. |
 | Live search, desktop / TV | No channels match your search. |
