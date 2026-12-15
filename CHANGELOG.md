@@ -1,5 +1,16 @@
 # Design changes
 
+## 2026-12-15 — TV Live takes the web/desktop layout
+
+[LIVE-TV-001](specs/behavior/live-native-tv.md#tv-grid-guide): the TV Live
+page is the browser Live page at TV scale: **Search channels**, one row with
+**Group**, **Favourites** and **Organize**, the selected-channel panel with
+**Watch**, **Favourite channel** and **Full guide**, and the grid with a
+**Channel** header and about 2.5 h across. The top text panel and the
+category chip strip are gone; Back and Up land on **Group** where they landed
+on the selected chip. Owner request; refs
+[design#285](https://github.com/viptv-org/design/issues/285).
+
 ## 2026-12-13 — TV Live guide: Back climbs one level
 
 [LIVE-TV-001](specs/behavior/live-native-tv.md#tv-grid-guide): Back in the

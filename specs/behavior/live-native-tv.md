@@ -72,33 +72,45 @@ channel.
 
 ## TV grid guide
 
-Render: `a-grid-tv-guide-with-guide.png` (1920 × 1080).
+The TV Live page is the web/desktop Live page at TV scale (owner,
+2026-12-15, [design#285](https://github.com/viptv-org/design/issues/285)):
+the same controls, selected-channel panel and grid, with the remote's focus
+rules below. Render reference: the browser Live page at 1920 × 1080.
 
-- **Top panel:** the focused block's channel (number, logo, name), its title
-  (display), **[start] – [end] · [n] min left** (or **Starts in [n] min**),
-  the detail line and one line of description. A focused Live block shows
-  **Live** as the title and the detail line under it. Top-right, the playing
-  channel's video with **● Playing · [number] [name]**; nothing plays → the
-  focused channel's logo on `surface`.
-- **Chips:** **Favourites**, **Recent**, **All channels**, then the provider's
-  groups. Recent lists the last 20 channels, newest first.
-- **Grid:** the channel column (number, logo, clean name; the playing
-  channel's number in `#9AC7FF`), 90 minutes across in 30-minute columns.
-  It runs to the screen's bottom edge, cutting off the next row; there is no
-  empty band under the last row.
+- **Controls:** **Search channels** (`components.md` §4, Live's channel
+  search), then one row with **Group: [group] ▾**, **Favourites** and
+  **Organize** (FILTER-CHIP-001). **Group** opens the TV choice list with
+  **All**, **Recent** and the provider's groups; Recent lists the last 20
+  channels, newest first. A chosen group never falls back to All.
+- **Selected-channel panel:** the guide line for the focused channel (the
+  programme, or **No programme guide for this channel**), then a 16:9 tile
+  on the left and, to its right, **[number] · [name]** with the quality
+  badge, and **Watch**, **Favourite channel** and **Full guide** (`copy.md`
+  §Live). The panel follows the focused row. The tile plays the playing
+  channel with **● Playing · [number] [name]**; nothing plays → the focused
+  channel's logo on `surface`.
+- **Grid:** a **Channel** header over the channel column (number, logo,
+  clean name with the quality badge under it; the playing channel's number
+  in `#9AC7FF`), and a ruler of about 2.5 h in 30-minute columns. Blocks show
+  the title with the start time under it. The focused row draws the focus
+  ring around both its channel cell and its block. The grid runs to the
+  screen's bottom edge, cutting off the next row; there is no empty band
+  under the last row.
 - **Opens** from the Live tab and from the Guide key or Back while a channel
   plays full screen, on the playing channel's row at the current half hour,
-  playback continuing in the preview. OK on the preview or on the playing
+  playback continuing in the tile. OK on the tile or on the playing
   channel's block on now returns to full screen.
 - **Back climbs one level:** in the grid it stops the preview, scrolls to the
-  first row and focuses the selected chip; on the chips or **Search
-  channels** it focuses the Live tab; on the navigation it is unchanged.
-- **Focus:** Down from the Live tab lands on the selected chip, never in the
-  grid. Up/Down move rows and keep the focused time; Left/Right move between
-  blocks, scrolling the window; Left at the current half hour focuses the
-  channel cell, where OK tunes it. Up from the first row reaches the chips,
-  and Up from the chips or **Search channels** reaches the Live tab; Left from
-  the first chip reaches **Search channels**. Channel Up/Down page the rows.
+  first row and focuses **Group**; on the panel it focuses **Group**; on the
+  controls it focuses the Live tab; on the navigation it is unchanged.
+- **Focus:** Down from the Live tab lands on **Group**, never in the grid.
+  Left from **Group** reaches **Search channels**. Down from the controls
+  lands on **Watch**; Left/Right walk the panel's actions; Down from the
+  panel enters the grid's first row. Up/Down move rows and keep the focused
+  time; Left/Right move between blocks, scrolling the window; Left at the
+  current half hour focuses the channel cell, where OK tunes it. Up from the
+  first row and from the panel reaches **Group**, and Up from the controls
+  reaches the Live tab. Channel Up/Down page the rows.
 
 ## TV channel banner and surfing
 
@@ -164,13 +176,18 @@ Render: `a-grid-phone-guide-with-guide.png` (390 × 844).
 - Left after tuning 3778 from 3625 returns to 3625 with **Last 3778 NESN**.
 - Back while 3625 plays opens the guide focused on 3625 at the current half
   hour with 3625 in the preview.
-- On **Sports**, scrolled 40 rows down, Back stops the preview, shows the
-  first row and focuses **Sports**; Back again focuses the Live tab; Back
-  again does what Back on the navigation does.
-- Down from the Live tab focuses the selected chip; Down again enters the
-  grid's first row.
-- Up from the first row focuses the selected chip; Up again focuses the Live
-  tab. Left from the first chip focuses **Search channels**.
+- On **Group: Sports**, scrolled 40 rows down, Back stops the preview,
+  shows the first row and focuses **Group: Sports**; Back again focuses the
+  Live tab; Back again does what Back on the navigation does.
+- Down from the Live tab focuses **Group**; Down again focuses **Watch**;
+  Down again enters the grid's first row.
+- Up from the first row focuses **Group**; Up again focuses the Live tab.
+  Left from **Group** focuses **Search channels**.
+- **Full guide** on the panel opens the focused channel's guide; **Watch**
+  plays it full screen.
+- At 1920 × 1080 the TV Live page reads the same as the browser Live page:
+  controls, panel and grid in the same places, with a **Channel** header and
+  about 2.5 h across.
 - At 1920 × 1080 the grid's last visible row is cut by the screen's bottom
   edge, with no empty band under it.
 
