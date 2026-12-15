@@ -1,5 +1,18 @@
 # Design changes
 
+## 2026-12-15 — Account & security
+
+Proposed ([ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#account--security-acct-sec-001)):
+**Account & security** replaces the read-only identity page and the
+**Password** row. It edits the display name and username, changes the
+password, makes a new recovery code shown once, sets up authenticator-app
+two-factor authentication, manages passkeys on the web and turns on
+passkey-only sign-in once a passkey and a recovery code exist. Sensitive
+changes ask **Confirm it's you** within a 5-minute window. Sign-in gains the
+code step and, on web, **Sign in with a passkey**; recovery turns 2FA off and
+removes passkeys. TV shows the values read-only. Refs
+[design#290](https://github.com/viptv-org/design/issues/290).
+
 ## 2026-12-15 — Every account manages itself; the owner administers the server
 
 Proposed ([ACCT-SPLIT-001 Roles](specs/behavior/account-and-profile-settings.md#roles)):
