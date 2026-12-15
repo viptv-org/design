@@ -54,7 +54,11 @@ Settled here:
   [backend#149](https://github.com/viptv-org/backend/pull/149)) is the rule
   behind the three forms; backend#168 relaxed it and
   [backend#205](https://github.com/viptv-org/backend/pull/205) restored it, also
-  reporting `capabilities.manage_account` only for the owner.
+  reporting `capabilities.manage_account` only for the owner. Proposed
+  ([design#287](https://github.com/viptv-org/design/issues/287)): every
+  account sets up its own Live TV through `capabilities.manage_integrations`;
+  only a locked kids profile reads "Switch to an adult profile to set up live
+  TV.", and the member line stays for servers that omit the capability.
 - **No free live add-ons action.** No add-on directory, catalogue or
   recommendation list exists in the app, the web dashboard or the server, so the
   issue's third next step is not drawn as an action; the body names the two

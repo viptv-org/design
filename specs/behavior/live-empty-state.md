@@ -37,12 +37,12 @@ backend `04bcbfc` ([backend#205](https://github.com/viptv-org/backend/pull/205))
 on `edge`, restoring the owner gate backend#149 added and backend#168 relaxed; it
 reports `capabilities.manage_account` only for the owner.
 
-## Intent
+The action rule in [No source](#no-source-live-empty-001a) is **proposed**
+([design#287](https://github.com/viptv-org/design/issues/287), app#1440): every
+account sets up its own Live TV. [Parity](#parity) describes the shipped
+owner-only baseline.
 
-For integration setup actions, the proposed
-[own-account integration permission](integration-permissions.md) supersedes the
-owner-role-only action gate described in the baseline. Existing profile and
-parent/PIN restrictions remain in force.
+## Intent
 
 The Live page is two different stories and it tells neither: with no live
 source configured it draws a filter chip over an empty page, one line and a
@@ -94,22 +94,21 @@ Actions, by who is looking:
 
 | Viewer | Action block |
 |---|---|
-| Owner account session | Primary **Set up live TV**, secondary **Add-ons** |
-| Member account session | No action; the who line **Only the household owner can set up live TV.** |
+| Account session with `manage_integrations` true, `owner` or `member`, password or paired | Primary **Set up live TV**, secondary **Add-ons** |
+| Account session with `manage_integrations` false (a kids profile the household PIN has not unlocked) | No action; the who line **Switch to an adult profile to set up live TV.** |
+| Older server that omits `manage_integrations` | The owner (`role == "owner" && manage_account`) gets both actions; a member gets the who line **Only the household owner can set up live TV.** |
 | Local mode (no account) | Primary plus secondary; the device owns its own sources |
 
 The who line occupies the action block's place, so the copy never moves between
-the two forms. The facts come from the account identity the app already reads
-(`/api/auth/me`): `account.role` is `owner` or `member` (a paired device carries its account's
-role), and `capabilities.manage_account` says whether this session may change
-household settings at all — false for a member, true for any owner session (backend `04bcbfc` reports it only for
-`role == "owner"`; [app#300](https://github.com/viptv-org/app/issues/300) puts
-that capability on the app's state; this state reads the same two fields and
-depends on neither landing first). Local mode is the app's own local build. The
-identity is requested when this state first appears. Until it answers, the text
-block draws without an action block or who line and reserves their height; the
-primary takes focus the frame it appears. No other loading state is drawn for
-this.
+the forms. The facts come from the account identity the app already reads
+(`/api/auth/me`): `capabilities.manage_integrations`
+([ACCOUNT-INTEGRATIONS-01](integration-permissions.md)), and, only when it is
+absent, `account.role` with `capabilities.manage_account`. A missing field never
+promotes a member and an explicit false wins. Local mode is the app's own local
+build. The identity is requested when this state first appears. Until it
+answers, the text block draws without an action block or who line and reserves
+their height; the primary takes focus the frame it appears. No other loading
+state is drawn for this.
 
 **Set up live TV** opens **Settings › Account › Source integrations** — the
 unified account page where multi-account IPTV/Xtream connections, M3U playlists,
@@ -117,9 +116,10 @@ VIPTV Sources and Live TV category/lineup management live (there is no separate
 Xtream connections page; see
 [ACCT-SPLIT-001](account-and-profile-settings.md#source-integrations)).
 **Add-ons** opens **Settings › Account › Add-ons**. Both are the existing
-destinations; nothing new is routed. A member's write answers
-`403 owner_required` ("Only the account owner can change household settings.");
-the who line says so before the tap instead of after it.
+destinations; nothing new is routed. A write from a locked kids profile answers
+`403 parent_required`; the who line says so before the tap instead of after it.
+The **Source integrations** secondary in the no-channels and failed forms below
+follows the same rule ("whenever the viewer may change sources").
 
 ## Sources, no channels (LIVE-EMPTY-001B)
 
@@ -348,10 +348,15 @@ button in the no-source state.
     browser at 1280 × 800, on a tablet at 1280 × 800 and with the desktop window
     narrowed to 600 wide. The first three use the wide crop; the 600-wide
     window uses the tall one. No layout shows a chip.
-5. **LIVE-EMPTY-05 (member):** signed in as a member, the page shows the
-    headline, body and **Only the household owner can set up live TV.** and no
-    button; Tab (or Down on TV) finds nothing in the block, and the page has no
-    focus stop beyond the navigation.
+5. **LIVE-EMPTY-05 (member):** signed in as a member on a server that reports
+    `manage_integrations`, the page shows both actions exactly as the owner's
+    does, and **Set up live TV** opens a Source integrations page with write
+    actions. On a kids profile the household PIN has not unlocked, the page
+    shows the headline, body and **Switch to an adult profile to set up live
+    TV.** and no button; Tab (or Down on TV) finds nothing in the block, and the
+    page has no focus stop beyond the navigation. On a server that omits
+    `manage_integrations`, a member reads **Only the household owner can set up
+    live TV.** with no button.
 6. **LIVE-EMPTY-06 (paired TV):** a TV paired to an owner account shows both
     actions, exactly as the owner's phone does.
 7. **LIVE-EMPTY-07 (local mode):** a local build shows both actions and they
@@ -386,7 +391,9 @@ button in the no-source state.
 ## Parity
 
 One row per state, in the fields [DESIGN_SYNC](../../docs/process/DESIGN_SYNC.md)
-requires. No reference screen draws these states, so the visual column holds the
+requires. The member and owner forms below are the shipped baseline, gated on
+`role == "owner"`; the `manage_integrations` rule in
+[No source](#no-source-live-empty-001a) has no implementation yet (app#1440). No reference screen draws these states, so the visual column holds the
 app's own rendered measurements, not a board comparison.
 
 | Field | No source (LIVE-EMPTY-001A) | Still loading (LIVE-EMPTY-001B) | Answered with no channels (LIVE-EMPTY-001B) | Failed first request (LIVE-EMPTY-001B) |
@@ -476,12 +483,7 @@ failed first request. app#349's own change is
   the app, the web dashboard or the server. The body names the two routes that
   exist; a free-add-on directory needs its own design and its own route.
 - How quickly the account identity answers is an app decision. This contract only
-  says the action block waits for it and holds its height. `account.role` picks
-  the owner/member/device form, and `capabilities.manage_account` — owner-only
-  since backend `04bcbfc` — confirms the owner before the setup actions draw.
-- A paired TV cannot write sources at all, so its line names other devices
-  rather than an action. Whether that line should become a QR code or a deep
-  link to the dashboard is open, and no origin string is added to copy.
+  says the action block waits for it and holds its height.
 - The wide artwork's top and bottom 66 px are cropped at 1920 × 948. A future
   page area of a different shape (an ultra-wide window) changes the crop, not
   the composition, but it has not been looked at on a 2560 × 1080 window.

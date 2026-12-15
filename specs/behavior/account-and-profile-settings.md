@@ -29,12 +29,15 @@ the earlier standalone Xtream connections baseline); **VOD matches** and
 revisions.
 Backend routes are cited from `server/src/routes.rs`,
 `server/src/auth/middleware.rs`, `server/src/auth/actions.rs` and
-`server/src/kids/` in viptv-org/backend. The owner-only household-write rule is
-backend `04bcbfc` (`server/src/auth/principal.rs`,
-`server/src/auth/handlers.rs`): household configuration writes answer
-`403 owner_required` to a member account session, while their reads stay open to
-any account session. A paired device session carries its account's role and has
-the same permissions as a password sign-in (viptv-org/backend#388).
+`server/src/kids/` in viptv-org/backend. A paired device session carries its
+account's role and has the same permissions as a password sign-in
+(viptv-org/backend#388).
+
+[Roles](#roles) is **proposed**
+([design#287](https://github.com/viptv-org/design/issues/287)): backend#459 and
+app#1440 implement it. Until they land, the baseline is backend `04bcbfc`, where
+the Household PIN, device sign-outs and gateway writes answer
+`403 owner_required` to a member account session.
 
 Reference boards exist for the parts, not for the split: `M3Settings`,
 `T3Settings`, `D3SetGeneral`, `W3Account`, `W3Recovery`, `M3Recovery`,
@@ -59,25 +62,24 @@ is opened.
 
 ## Who owns what
 
-The proposed [own-account integration permission](integration-permissions.md)
-overrides the global-owner-only add-on/source-connection write rules below.
-It does not change gateway, device-administration or parent/PIN authority.
+Every row below is one setting or one action, with its real owner. "Account",
+"Profile" and "Server owner" are the terms in [CONTEXT.md](../../CONTEXT.md).
+[Roles](#roles) states who may write each one.
 
-Every row below is one setting or one action, with its real owner. "Account" and
-"Profile" are the terms in [CONTEXT.md](../../CONTEXT.md).
-
-| Setting or action | Owner | Backend today |
+| Setting or action | Owner | Routes |
 |---|---|---|
 | Display name, `@username`, role | Account | `GET /auth/me`; no edit route |
 | Password | Account | `POST /auth/password` (current and new password) |
 | Recovery codes | Account | issued once at register/recover; no list or regenerate route |
-| Household PIN | Account owner; members read | `GET /parent/status`, `POST /parent/unlock` for any account session; `PUT /parent/pin` owner-only |
-| Add-ons (inventory) | Account owner; members read | `GET /addons` for any account session; `POST /addons`, `PATCH/DELETE /addons/:id` owner-only |
+| Household PIN | Account | `GET /parent/status`, `POST /parent/unlock`, `PUT /parent/pin` |
+| Add-ons (inventory) | Account | `GET /addons`; `POST /addons`, `PATCH/DELETE /addons/:id` |
 | Add-on on/off for a profile | Profile | `GET/PUT /profiles/:id/addon-activation`, `GET/PUT /profiles/:id/integrations` |
-| Source integrations (IPTV/Xtream accounts, M3U playlists and VIPTV Sources) | Account owner; members read | `GET/POST/PATCH/DELETE /iptv/connections` (credentials, status/check, refresh, adult/XXX filter, live-default and Live TV category/lineup routes) plus `GET /profiles/:id/source-integrations` for any account session and `PUT /profiles/:id/source-integrations`, `DELETE /profiles/:id/source-integrations/:connection` owner-only |
-| VOD match overrides | Account owner; members read | `GET/PUT /iptv/matches` |
-| Playback gateways and access grants | Gateway owner; shared accounts read and check capacity | `GET/POST/PATCH/PUT/DELETE /gateways*`; `POST /gateways/:id/check` stays open to a member |
-| Devices and sessions | Account owner for sign-outs; members read | `GET /account/devices`, `GET /auth/sessions` for any session; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions` owner-only |
+| Source integrations (IPTV/Xtream accounts, M3U playlists and VIPTV Sources) | Account | `GET/POST/PATCH/DELETE /iptv/connections` (credentials, status/check, refresh, adult/XXX filter, live-default and Live TV category/lineup routes), `GET/PUT /profiles/:id/source-integrations`, `DELETE /profiles/:id/source-integrations/:connection` |
+| VOD match overrides | Account | `GET/PUT /iptv/matches` |
+| Playback gateways and their grants | The account that registered the gateway | `GET/POST /gateways`, `PATCH/PUT/DELETE /gateways/:id`, `GET/PUT /gateways/:id/grants`, `POST /gateways/:id/check` |
+| Share a gateway with all server accounts | Server owner, on a gateway it registered | `share_with_all_accounts` on `POST /gateways`, `PATCH/PUT /gateways/:id` |
+| Devices and sessions | Account | `GET /account/devices`, `GET /auth/sessions`; `DELETE /account/devices`, `DELETE /account/devices/:id`, `DELETE /auth/sessions`, `POST /auth/device/revoke`, `DELETE /devices/:id` |
+| Server administration: account directory, any account's devices, audit log | Server owner | `GET /auth/accounts`, `GET /admin/devices`, `DELETE /admin/devices/:id`, `GET /auth/events` |
 | Add a device (pairing code approval) | Account | `POST /auth/device/lookup|approve|deny` for any session |
 | Delete account | Account | `DELETE /auth/account` (username, password, household PIN) |
 | Profile name and avatar | Profile | `PATCH /profiles/:id`, `DELETE /profiles/:id` |
@@ -92,19 +94,58 @@ Every row below is one setting or one action, with its real owner. "Account" and
 | Display (accent, text size, reduce motion, screen saver, fit) | Device | TV local store |
 | App updates, diagnostics, licences | Device | app updates: the signed-in server's `/updates/android/update.json` and the APK it names |
 
-Every row marked "Account owner; members read" follows one rule: the write is
-owner-only. A member account session writing it answers `403 owner_required`
-("Only the account owner can change household settings."). The reads of those same inventories stay
-open to any account session — a member still browses the household's PIN status,
-add-ons, connections, matches, gateways, devices and sessions, and checks a
-shared gateway's capacity — and the credential, profile and
-parental-policy routes stay self-service for any account session. `GET /auth/me`
-reports `capabilities.manage_account` only for the owner.
+### Roles
 
-A gated settings page (Source integrations, Add-ons, Household PIN and the other
-"members read" rows) shows one message at a time: a failed request shows its
-error alone, otherwise a session that cannot write reads the page's read-only
-note. Never both, and never the same sentence twice.
+Proposed ([design#287](https://github.com/viptv-org/design/issues/287)).
+
+- **Every account manages itself.** An account session, `owner` or `member`,
+  password or paired, writes every row owned by **Account** above for its own
+  `account_id`: the Household PIN, its own devices and sessions (one, or all of
+  them), add-ons, source integrations, VOD matches, and the gateways it
+  registers with their grants. No own-account write answers `owner_required`.
+- **The server owner administers the server.** `role == "owner"` adds only the
+  **Server owner** rows: the account directory, listing and revoking any
+  account's devices, the audit log, the last-owner guard on
+  `DELETE /auth/account` (`409 last_owner`, "Other accounts still need an
+  owner. Have them delete their accounts first."), and sharing its own gateway
+  with all server accounts. A member calling one answers `403 owner_required`.
+  The app has no page for the directory, cross-account devices or the audit
+  log.
+- **Only kids profiles are restricted.** Every non-kids profile watches,
+  favourites, saves to My List and plays without limits. While the active
+  profile is a kids profile and the household PIN has not unlocked the
+  session, every own-account write above answers `403 parent_required`, and
+  the matching capability below reads false. Reads stay open, and **Sign out**
+  of this device is never gated.
+- **Other accounts are invisible.** An identifier that belongs to another
+  account (a device, session, add-on, connection or gateway the caller cannot
+  use) answers `404` with that resource's not-found code, exactly as an
+  identifier that does not exist. A write never reaches another account's
+  rows.
+
+`GET /auth/me` and `/bootstrap` report three booleans under `capabilities`:
+
+| Capability | True when | Gates |
+|---|---|---|
+| `manage_account` | `role == "owner"` | Server administration and **Share with all server accounts** |
+| `manage_own_account` | an `owner` or `member` account session whose active profile passes the parent check | Household PIN, device and session sign-outs, **Register gateway** |
+| `manage_integrations` | the same condition as `manage_own_account` | Add-ons, source integrations, VOD matches ([ACCOUNT-INTEGRATIONS-01](integration-permissions.md)) |
+
+A server that omits `manage_own_account` or `manage_integrations` is older
+than this rule: the client keeps that capability's writes for
+`role == "owner" && manage_account` and shows a member the legacy read-only
+note. It never infers member permission from a missing field, and an explicit
+false wins over that fallback. Per-gateway writes also need the gateway's own
+`can_manage`.
+
+A settings page whose writes are gated (Household PIN, Devices & sessions,
+Add-ons, Source integrations, VOD matches, Playback gateways) shows one message
+at a time: a failed request shows its error alone, otherwise a session whose
+capability is false reads the page's read-only note. Never both, and never the
+same sentence twice. The note for a restricted kids profile is **"Unlock
+parental controls or switch to an adult profile to change this."**; the legacy
+note on an older server is the page's own owner line in
+[copy.md](../../viptv-design-system/copy.md#settings).
 
 There is **no sign-in email** anywhere: an account is a `username`, a display
 `name` and a password, and nothing sends mail. The identity page shows the
@@ -316,10 +357,10 @@ Title **Account**. Rows, in order, each its own page or dialog:
    digit PIN to protect leaving kids profiles. Turn off kids mode on all profiles
    before removing the PIN."** Removing it is disabled while any profile has kids
    mode on, with **"Turn off kids restrictions on all profiles before removing
-   the PIN."** Only the account owner can set, change or remove it; a member
-   reads the household's PIN status.
+   the PIN."** Any account session with `manage_own_account` sets, changes or
+   removes its own account's PIN.
 4. **Devices & sessions** — the page in [Devices and sessions](#devices-and-sessions).
-   Only the account owner can sign a device out; a member reads the same list.
+   Any account session with `manage_own_account` signs out its own devices.
 5. **Add a device** — the page where a TV signs in, opened from a device that
    is signed in, paired or by password.
    **Add a device**, with
@@ -334,7 +375,8 @@ Title **Account**. Rows, in order, each its own page or dialog:
    both devices to share profiles and progress."** with **Change connection**.
    This page, not a Settings row of its own, is how pairing is reached.
 6. **Add-ons** — the existing inventory page. Add-ons belong to the account;
-   only the account owner can install, enable, disable or remove one. The switch
+   any account session with `manage_integrations` installs, enables, disables
+   or removes one. The switch
    on a row enables one for the current profile and the page says so. A source's
    **Configure [add-on]** (`components.md` §6, SRC-ROW-MENU-001) opens this page
    on that add-on: its row is scrolled into view, focused and drawn with the
@@ -348,8 +390,8 @@ Title **Account**. Rows, in order, each its own page or dialog:
    link (`POST /api/addons/:id/configure-link`, relative to the server origin,
    five minutes), and the app opens it in the browser on phone, tablet, desktop
    and web. The token stays on the server: the client only ever holds the
-   ticketed path. Only the account owner sees **Reconfigure**, like every other
-   add-on write. On TV, where OK on a row toggles the switch, holding OK opens
+   ticketed path. **Reconfigure** follows `manage_integrations`, like every
+   other add-on write. On TV, where OK on a row toggles the switch, holding OK opens
    the **Manage [Addon]** panel and **Reconfigure** there opens the same link as
    a QR code with its address, "This code expires in 5 minutes." and **New
    code** for a stale one; a request the server refuses shows "Couldn't get the
@@ -358,13 +400,12 @@ Title **Account**. Rows, in order, each its own page or dialog:
    IPTV/Xtream accounts (multi-account, connection status/expiry/streams info,
    optional adult/XXX content filtering, sync/check, Live TV categories & lineup
    manager), M3U playlists and VIPTV Sources; see
-   [Source integrations](#source-integrations). Only the account owner can add,
-   change or remove a connection (unless
-   [own-account integration permission](integration-permissions.md) grants it);
-   a member reads the list.
+   [Source integrations](#source-integrations). Any account session with
+   `manage_integrations` adds, changes or removes its own connections.
 8. **VOD matches** — provider titles and their metadata overrides; see
    [VOD matches](#vod-matches-baseline).
-9. **Playback gateways** — shared stream gateways and their access grants; see
+9. **Playback gateways** — the account's own gateways, gateways shared with it,
+   and their access grants; see
    [Playback gateways](#playback-gateways-baseline).
 10. **Sign out** — danger, last but one, with the existing confirmation. Title
     **Sign out of VIPTV on this phone?** on phone, **Sign out of VIPTV on this
@@ -382,20 +423,15 @@ A paired session has the same rows as a password sign-in. The TV does not
 implement **Password**, **Household PIN** or **Delete account**, so those rows
 are absent there; its **Devices & sessions** list is read-only.
 
-A member account session reads the household's inventory but cannot write it:
-**Household PIN**, **Add-ons**, **Source integrations**, **VOD matches**,
-**Playback gateways** and the sign-out actions in **Devices & sessions** answer
-`403 owner_required` ("Only the account owner can change household settings.").
-The reads stay open — a member still lists add-ons, source integrations and
-connections, matches, gateways, devices and sessions, and checks a shared
-gateway's capacity — while password, delete-account, profile and parental-policy
-routes stay self-service for any account session.
+A member account session has the same Account rows and the same write actions
+as the server owner's; [Roles](#roles) is the rule. The only owner-only control
+on these pages is **Share with all server accounts** on Playback gateways.
 
 Account-level provider pages sit after **Add-ons** and before **Sign out**:
 **Source integrations**, **VOD matches** and **Playback gateways**. There is no
 separate **Xtream connections** row or page; Xtream accounts live inside
 **Source integrations**. Gateway access grants are managed from the Playback
-gateways page by the gateway owner.
+gateways page by the account that registered the gateway.
 
 ### Source integrations
 
@@ -451,11 +487,12 @@ Sources** (unifying the previous standalone Xtream connections baseline at
   credentials have not been migrated shows **"Operator migration required before
   this connection can be changed."** and disables Edit, Replace password, Sync
   now and Remove.
-- **Permissions and errors:** only the account owner (or an account with
-  [own-account integration permission](integration-permissions.md)) can change
-  integrations. A session that cannot write reads **"Only the account owner can
-  change connections."** and has no write actions. A paired session follows its
-  account's role. A failed request shows its error instead of the read-only
+- **Permissions and errors:** any account session with `manage_integrations`
+  changes its own integrations, paired sessions included. A restricted kids
+  profile reads **"Unlock parental controls or switch to an adult profile to
+  change this."** and has no write actions; a member on a server that omits
+  `manage_integrations` reads **"Only the account owner can change
+  connections."** A failed request shows its error instead of the read-only
   line, never both. Server/provider errors use mapped copy, including **"The
   provider rejected this login. Check the username, password and
   subscription."**, **"This provider login is already in your account."**,
@@ -489,7 +526,7 @@ button is disabled for a blank ID and while saving. Empty unfiltered results
 read **"No unmatched titles."**; an empty filtered result reads **"No matching
 titles. Change the filters or search."** A load failure shows its error and
 **Retry**. A profile restriction reads **"VOD matches aren’t available for this
-profile. Unlock parental controls or use the account owner’s profile."**; an
+profile. Unlock parental controls or switch to an adult profile."**; an
 unsupported server reads **"This server doesn’t support VOD matches. Update the
 server and try again."** A missing provider title reads **"That title is no
 longer in the provider catalog."**; an invalid metadata ID reads **"This title
@@ -497,10 +534,13 @@ cannot be matched to that metadata ID."** An unclassified failure reads
 **"Could not load VOD matches. Try again."** or **"Could not save the match.
 Try again."**
 
-Members can list matches; only the account owner can save. A rejected save reads
-**"Only the account owner can change matches."** A profile restriction while
-loading reads **"VOD matches aren’t available for this profile. Unlock parental
-controls or use the account owner’s profile."**
+Any account session with `manage_integrations` saves its own matches. A save
+rejected with `parent_required` reads **"Unlock parental controls or switch to
+an adult profile to change this."**; on a server that omits
+`manage_integrations`, a member's rejected save reads **"Only the account owner
+can change matches."** A profile restriction while loading reads **"VOD matches
+aren’t available for this profile. Unlock parental controls or switch to an
+adult profile."**
 
 On phone, desktop and web, the match form is a dialog. On TV, provider, type and
 search chips sit above the D-pad list. The search panel
@@ -515,15 +555,17 @@ Source revision: [app `f9da79f00f08fc78d83bc17191c221a52711cdb7`](https://github
 
 The **Playback gateways** page lead reads **"Gateways transcode and deliver
 streams this device cannot play directly. Gateways are shared across the
-account."** Each row shows the name, **Yours** or **Shared with your account**,
+account."** Each row shows the name, its [access line](#sharing-with-all-server-accounts),
 endpoint, namespace, priority, **Enabled** or **Disabled**, and any capacity
 check result: **Not ready**, **Capacity unknown**, or **Ready · [N] inputs, [N]
 outputs, [N] viewers**. **Check capacity** becomes **Check again** after a
 result. **Refresh** reloads the page; a load failure shows the error and **Retry**.
 An empty list reads **"No gateways are configured for your account."**
 
-An owner can enable or disable a gateway, **Register gateway**, **Replace** its
-configuration, **Delete** it, and open **Access**. Register and Replace use
+Any account session with `manage_own_account` can **Register gateway**; the new
+gateway belongs to that account and is private to it. On a gateway whose
+`can_manage` is true (the caller registered it), the account can enable or
+disable it, **Replace** its configuration, **Delete** it, and open **Access**. Register and Replace use
 **Name**, **HTTPS endpoint**, **Namespace**, **Priority (0–10000)**, and a masked
 **Integration key**; the key is required and is never prefilled. The action is
 **Register** or **Replace**, with **Cancel**. Invalid priority reads **"Use a
@@ -542,13 +584,81 @@ yet."**; **Account ID** and **Grant** add access. **Revoke** opens **Revoke
 access?** with **"Account [ID] will lose access to [gateway name]."** and
 **Revoke** / **Cancel**. **Close** dismisses access management.
 
-Only the gateway owner can change its configuration or grants. Members see
-shared gateways and can check capacity, but have no enable, Replace, Delete or
-Access action. On TV, the owner can toggle a gateway and check capacity; TV does
-not expose registration, replacement, deletion or grant management. The D-pad
-enters the first gateway, moves to **Check capacity**, and Left returns to the
-rail. A playback failure with code `gateway_required` offers **Open Gateways**
-and opens this page.
+Only the account that registered a gateway changes its configuration or
+grants. Every other account with access sees the row with `can_manage` false
+and can check capacity and play through it, but has no enable, Replace, Delete
+or Access action, never sees the integration key, and cannot read the grant
+list. On TV, the registering account can toggle a gateway and check capacity;
+TV does not expose registration, replacement, deletion, grant management or
+the sharing switch. The D-pad enters the first gateway, moves to **Check
+capacity**, and Left returns to the rail. A playback failure with code
+`gateway_required` offers **Open Gateways** and opens this page.
+
+### Sharing with all server accounts
+
+Proposed ([design#287](https://github.com/viptv-org/design/issues/287)).
+
+A gateway is private to the account that registered it. Two independent things
+widen it:
+
+- **Grants:** the registering account, `owner` or `member`, grants named
+  account IDs from **Access**, as above.
+- **Share with all server accounts:** a boolean `share_with_all_accounts` on the
+  gateway, default false. Only the server owner sets it, and only on a gateway
+  it registered. While it is true and the registering account's role is
+  `owner`, every account on the server, including accounts registered later,
+  lists the gateway, checks its capacity and plays through it.
+
+An account can use a gateway when it registered it, holds a grant, or the
+gateway is shared with all accounts. Playback picks among usable gateways by
+priority, the same way for all three.
+
+API rules for backend#459:
+
+- `GET /gateways` returns `share_with_all_accounts` and `can_manage` on every
+  row, to every account that can use the gateway. It never returns the key or
+  the grants.
+- `POST /gateways`, `PATCH /gateways/:id` and `PUT /gateways/:id` accept
+  `share_with_all_accounts`. `true` from a caller whose role is not `owner`
+  answers `403 owner_required` and changes nothing; `false` or an omitted field
+  is accepted from the registering account. A `PUT` that omits it keeps the
+  stored value.
+- Writes and `GET /gateways/:id/grants` on a gateway the caller did not
+  register answer `404 gateway_not_found`, shared or not.
+- Turning sharing off keeps every grant. An account that loses access by it
+  loses the gateway at its next playback, as a revoked grant does.
+- Grants stay listed and editable while sharing is on.
+- Existing gateways start with sharing off.
+
+**Access line** on each row:
+
+| Caller and gateway | Line |
+|---|---|
+| Registered by the caller, not shared | **Yours** |
+| Registered by the caller, shared | **Yours · Shared with all server accounts** |
+| Another account's, shared | **Shared with all server accounts** |
+| Another account's, reached by a grant only | **Shared with your account** |
+
+**The switch.** When `capabilities.manage_account` and the row's `can_manage`
+are both true, the gateway's row and its Register and Replace forms carry a
+switch **Share with all server accounts** with the note **"Every account on
+this server can play through this gateway. They can't see its key or change
+it."** Phone, tablet, desktop and web only; TV shows the access line and no
+switch. Every other account sees no switch.
+
+- Turning it on saves at once: the switch moves in the same frame, shows its
+  pending state until the server answers, and the access line follows.
+- Turning it off asks **Stop sharing [gateway name]?** · **"Accounts without
+  their own access lose this gateway at their next playback."** · **Stop
+  sharing** / **Cancel**. Cancel leaves the switch on.
+- A failed save puts the switch back and shows **"Could not change sharing. Try
+  again."**, or **"Only the server owner can share a gateway with all
+  accounts."** for `owner_required`.
+- When sharing is on, **Access to [gateway name]** adds **"Every account on
+  this server can already use this gateway. Accounts granted here keep access
+  if you stop sharing."** above the grant list.
+- Tap/OK toggles; hold and repeat do nothing. Focus stays on the switch after
+  saving and returns to it when the dialog closes.
 
 Gateway errors use mapped copy, including **"The server's encryption keyring is
 not configured, so gateways can't be saved. Ask the server operator."**, **"Use
@@ -588,11 +698,13 @@ Account page shows the **Manage on the web** row and opens the dashboard instead
   session's own name, else **This browser** for a browser session and **VIPTV
   app** for an app session — and **Now** or **Signed in [when]**. The current
   device reads **This device** in place of a sign-out action.
-- **Sign out** on each other row, where the server allows it, opening **Sign out
+- The list holds only this account's devices. The sign-out actions below appear
+  when `manage_own_account` is true, for an `owner` or `member` session alike;
+  otherwise the page reads its [read-only note](#roles).
+- **Sign out** on each other row opening **Sign out
   [device name]?** · **"This device will need to sign in again. Your profiles,
   lists and history stay on your account."** · Cancel · Sign out (danger).
-- **Sign out of all devices** below the list (240 × 40, danger fill), when the
-  server allows it. It signs out this device too, so it is offered on the device
+- **Sign out of all devices** below the list (240 × 40, danger fill). It signs out this device too, so it is offered on the device
   you are using as well: **Sign out of all devices?** · **"Every device,
   including this browser, will need to sign in again. Your profiles, lists and
   history stay on your account."** · Cancel · Sign out of all devices (danger).
@@ -751,8 +863,8 @@ web**, and the pages that need a browser session say where to use them.
 15. **ACCT-SPLIT-15** On phone, Back from a sub-page returns to the list at the
     same scroll position with the same row visible; on tablet, desktop and web
     the rail stays visible and keeps the current row filled throughout.
-16. **ACCT-SPLIT-16** From **Account › Source integrations**, an account owner
-    manages IPTV/Xtream accounts (multi-account add, status/expiry/streams info,
+16. **ACCT-SPLIT-16** From **Account › Source integrations**, an account
+    session, `owner` or `member`, manages IPTV/Xtream accounts (multi-account add, status/expiry/streams info,
     content scopes, optional adult/XXX filtering, password replacement,
     sync/check, Live TV categories & lineup manager, eligible default live
     playlist and confirmed removal), M3U playlists and VIPTV Sources in one
@@ -762,24 +874,25 @@ web**, and the pages that need a browser session say where to use them.
     Load, provider and sync failures keep the page available with mapped error
     copy and a retry path. TV Back returns focus to the **Source integrations**
     rail row.
-17. **ACCT-SPLIT-17** A member filters and searches VOD matches and opens a
-    title; the account owner saves its metadata ID and sees that row update
-    without losing list position or filters. Empty, filtered-empty and failed-
-    load states remain distinct. A member's rejected save shows the owner-only
-    message; TV Escape returns focus to the title row and an empty list starts
-    on Search.
-18. **ACCT-SPLIT-18** A gateway owner registers and checks a gateway, replaces
+17. **ACCT-SPLIT-17** A member filters and searches VOD matches, opens a title,
+    saves its metadata ID and sees that row update without losing list
+    position or filters. Empty, filtered-empty and failed-load states remain
+    distinct. A save from a locked kids profile shows the restricted note; TV
+    Escape returns focus to the title row and an empty list starts on Search.
+18. **ACCT-SPLIT-18** A member registers and checks its own gateway, replaces
     or deletes it with confirmation, and grants or revokes another account's
-    access. A member can inspect shared gateways and check capacity but cannot
-    change them. TV exposes the owner's toggle and capacity check, and a
-    `gateway_required` playback failure opens Gateways. Missing secret storage,
-    load errors and gateway failures show their mapped copy and recovery action.
-19. **ACCT-SPLIT-19** A member account session reads the household PIN status,
-    add-ons, source integrations, connections, matches, gateways, devices and
-    sessions and checks a shared gateway's capacity, but every household write
-    answers `403 owner_required` ("Only the account owner can change household
-    settings.") while the account owner's same write succeeds, from a paired
-    device too.
+    access. Another account's gateway shared with it shows **Shared with your
+    account** or **Shared with all server accounts**, checks capacity, and has
+    no change action. TV exposes the registering account's toggle and capacity
+    check, and a `gateway_required` playback failure opens Gateways. Missing
+    secret storage, load errors and gateway failures show their mapped copy and
+    recovery action.
+19. **ACCT-SPLIT-19** A member account session, by password and from a paired
+    device, sets and removes its Household PIN, signs out one of its other
+    devices and then all of its devices, and installs an add-on and a source
+    integration, with no `owner_required` and no read-only note. Using another
+    account's device, gateway, add-on or connection ID answers `404` and
+    changes nothing.
 20. **ACCT-SPLIT-20** A paired session gets **Add a device** on phone, tablet,
     desktop and web like a password sign-in, and approves a code.
 21. **ACCT-SPLIT-21** On TV and tv-web, from the rail's first row, hold Down.
@@ -787,6 +900,26 @@ web**, and the pages that need a browser session say where to use them.
     then About & Help, and stops on the last row; Back from About lands on the
     About rail row. On phone, scrolling to the end shows About and Help below
     every other group.
+22. **ACCT-SPLIT-22** The server owner turns on **Share with all server
+    accounts** on a gateway it registered; a member and an account registered
+    afterwards list it with **Shared with all server accounts**, check its
+    capacity and play through it. Turning it off asks **Stop sharing [gateway
+    name]?**; afterwards a granted account keeps it and an ungranted one loses
+    it at its next playback. A member never sees the switch, and a member's
+    request with `share_with_all_accounts: true` answers `403 owner_required`.
+    The setting survives a reload.
+23. **ACCT-SPLIT-23** A member calling `GET /auth/accounts`,
+    `GET /admin/devices`, `DELETE /admin/devices/:id` or `GET /auth/events`
+    answers `403 owner_required`; the server owner's same calls succeed.
+24. **ACCT-SPLIT-24** On a kids profile the household PIN has not unlocked,
+    the Household PIN, device sign-out, gateway, add-on, source and match
+    writes answer `403 parent_required`, each page shows **"Unlock parental
+    controls or switch to an adult profile to change this."** and no write
+    action, and **Sign out** of this device still works. After unlocking, the
+    same writes succeed.
+25. **ACCT-SPLIT-25** Against a server that omits `manage_own_account` and
+    `manage_integrations`, a member sees the legacy read-only notes and no write
+    actions, and the owner keeps every write.
 
 ## Superseded
 
@@ -816,11 +949,11 @@ web**, and the pages that need a browser session say where to use them.
 - The earlier standalone **Account › Xtream connections** row and page are
   superseded and unified into **Account › Source integrations**, alongside M3U
   playlists and VIPTV Sources.
-- The issue text's "sign-in email" is corrected here: there is no email. The
-  household writes are gated by the server's owner role — a member answers
-  `403 owner_required` — while the other reads, credential, profile and
-  parental-policy routes, the devices list and pairing approval stay with any
-  session, paired or signed in.
+- The issue text's "sign-in email" is corrected here: there is no email.
+- The owner-only household writes of backend `04bcbfc` (Household PIN, device
+  sign-outs, add-ons, source integrations, matches, gateways): [Roles](#roles)
+  gives each account its own writes and keeps the owner role for server
+  administration and gateway sharing.
 
 ## Unknowns
 
@@ -833,10 +966,13 @@ web**, and the pages that need a browser session say where to use them.
 - **No route edits the account's display name or username.**
 - **No per-profile menu language exists** and the app has one string language, so
   the Language row covers audio and subtitles only.
-- A member account session reads the household inventories and checks a shared
-  gateway's capacity, but cannot write household configuration: the household
-  PIN, add-ons, source integrations, connections, matches, gateways and
-  device/session sign-outs are owner-only (backend `04bcbfc`).
+- [Roles](#roles) and [Sharing with all server accounts](#sharing-with-all-server-accounts)
+  have no implementation yet (backend#459, app#1440). No board draws the
+  sharing switch or its dialog; they take the page's existing switch row and
+  confirmation geometry.
+- A gateway stays shared only while its registering account's role is
+  `owner`. No route changes a role today, so this matters only once role
+  changes exist.
 - No device evidence exists for the account page layouts. The unified Source
   integrations page and the baseline VOD matches and Playback gateways pages
   above have no device parity evidence.

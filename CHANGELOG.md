@@ -1,5 +1,20 @@
 # Design changes
 
+## 2026-12-15 — Every account manages itself; the owner administers the server
+
+Proposed ([ACCT-SPLIT-001 Roles](specs/behavior/account-and-profile-settings.md#roles)):
+members and the server owner alike set their own Household PIN, sign out their
+own devices, manage their own add-ons, source integrations and matches, and
+register their own playback gateways. `owner` keeps server administration and a
+new **Share with all server accounts** switch on its own gateways
+([Sharing](specs/behavior/account-and-profile-settings.md#sharing-with-all-server-accounts)).
+`capabilities.manage_own_account` joins `manage_integrations`; only a locked
+kids profile is restricted. [ACCOUNT-INTEGRATIONS-01](specs/behavior/integration-permissions.md)
+is accepted and [LIVE-EMPTY-001](specs/behavior/live-empty-state.md) gives a
+member the setup actions. Owner request; refs
+[design#287](https://github.com/viptv-org/design/issues/287), backend#459,
+app#1440.
+
 ## 2026-12-15 — Downloads moves into the Profile menu
 
 [DOWNLOADS-001](specs/behavior/downloads.md#profile-menu): the phone bottom
