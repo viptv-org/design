@@ -1,5 +1,14 @@
 # Design changes
 
+## 2026-12-15 — Settings: About & Help moves to the bottom
+
+Proposed ([ACCT-SPLIT-001](specs/behavior/account-and-profile-settings.md#the-five-groups)):
+Settings groups read Profile, Playback, Account, This device, About & Help on
+every platform, tv-web included. About and Help are always the last rows; Sign
+out and Delete account close the Account group and are never pinned. A group
+with no rows has no label, so web, desktop and iOS show no This device group.
+Refs [design#291](https://github.com/viptv-org/design/issues/291).
+
 ## 2026-12-15 — Source picker opens over the player
 
 [SRC-DRAWER-001](specs/behavior/source-drawer.md#in-the-player): **Streams**
