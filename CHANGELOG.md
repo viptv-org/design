@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Household PIN step on Account & security
+
+[ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#page) and [copy.md](viptv-design-system/copy.md): a `parent_required` refusal on **Account & security** opens the household PIN step titled **Change your display name**, **Change your username** or **Make a new recovery code**, over "Enter the household PIN to change this account.", and retries the write. Refs [app#1450](https://github.com/viptv-org/app/issues/1450).
+
 ## 2026-12-15 — Two-factor copy for the remaining failures
 
 [ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#two-factor-setup) and [copy.md § Two-factor code and passkeys](viptv-design-system/copy.md#two-factor-code-and-passkeys-acct-sec-001-proposed): setup answering `409 totp_already_enabled` returns to the page with **"Two-factor authentication is already on."**; any other setup or verify failure reads **"Could not set up two-factor authentication. Try again."**; a sign-in code step that fails for another reason reads **"Could not check your code. Try again."** and keeps the step. Refs [app#1451](https://github.com/viptv-org/app/issues/1451).
