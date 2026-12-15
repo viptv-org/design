@@ -665,6 +665,13 @@ preparation has its own timers in
     4K profile the same row starts at 2.5 s too, ahead of an instant 480p row.
     On a 720p profile it is above the Preferred quality: nothing starts early
     and the best match starts when discovery ends.
+35. Opening screen on TV (app TV layout and tv-web): from Play until the first
+    frame, **Press Back to cancel** shows under the stage's status line. One
+    Back press closes the player and nothing starts. At the first frame the
+    line leaves with the
+    opening screen and never returns through later buffering.
+36. Opening screen on phone, desktop and web: the visible back control sits at
+    the top start and no **Press Back to cancel** line shows at any stage.
 
 ## Open items
 

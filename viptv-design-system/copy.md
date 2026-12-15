@@ -9,7 +9,8 @@ Proposed scope and availability are defined by
 [PLAY-SUBTITLE-SYNC-001](../specs/behavior/subtitle-synchronization.md).
 
 - Normal detail loading uses skeletons without a visible Loading label. Source
-  preparation uses the title/clearlogo and progress, with **Press Back to cancel**.
+  preparation uses the title/clearlogo and progress, with **Press Back to cancel**
+  under the status line until the first frame (TV only; see the player opening screen).
   Actual failures retain the existing error/retry copy.
 - TV-web Home/Details reserve a supplied logo's slot while its pixels load;
   the ordinary title fallback appears only when that logo is absent or fails.
@@ -269,7 +270,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Closed after 30 minutes paused / Closed after 30 minutes without activity (Home notice after an idle player closes: the first when it was paused, the second when it was buffering, before its first frame or on a failure; [PLAY-IDLE-CLOSE-001](../specs/behavior/idle-player-close.md))
 - Error-slate notice ([SRC-ERROR-SLATE-001](../specs/behavior/error-slate-detect.md)): **This source might not be working.** Then **[Add-on] handed back this video. Its settings may need a new key.** (no provider name: **This source's settings may need a new key.**) with **Configure source** and **Choose another source**.
 - Preparing playback…
-- Player opening screen (proposed, [SRC-BEST-MATCH-001](../specs/behavior/source-best-match.md) and [components §9](components.md#9-feedback)): the muted title art fills left to right with real startup progress before the first frame and the status line under it names the stage. It reuses the existing lines — **Finding sources**, **Still checking sources**, **Opening [provider] [quality]…** — and never shows a percentage or a byte counter, so no string is added.
+- Player opening screen (proposed, [SRC-BEST-MATCH-001](../specs/behavior/source-best-match.md) and [components §9](components.md#9-feedback)): the muted title art fills left to right with real startup progress before the first frame and the status line under it names the stage. It reuses the existing lines — **Finding sources**, **Still checking sources**, **Opening [provider] [quality]…** — and never shows a percentage or a byte counter. On TV (app TV layout and tv-web), which has no visible close control, the line **Press Back to cancel** sits under the status line until the first frame; phone, desktop and web keep their visible close control and show no such line.
 - Loading more titles… / Loading more channels… / Loading more channels… [120] of [860]
 - Paging footer: a finished list reads **"You’ve reached the end."**; a later page that fails reads **"Couldn’t load more"** with a **Retry** button.
 - Still checking [2] addons
