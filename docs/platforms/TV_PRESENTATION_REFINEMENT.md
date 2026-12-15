@@ -48,7 +48,8 @@ ground, a centered 800×180 logo/title slot at x560,y250 and a 56px progress ind
 centered near x960,y540. Prefer a valid clearlogo, with the title immediately
 available as fallback when absent, pending or failed. Keep the slot stable and
 never wait for art before starting video. Normal opening needs no redundant
-Loading/Opening text; retain **Press Back to cancel**. Discovery, failure and retry
+Loading/Opening text; keep **Press Back to cancel** under the status line until the
+first frame, on the app TV layout and tv-web alike. Discovery, failure and retry
 remain truthful states. Hide the source drawer visually during opening while
 retaining its logical selection for failure/cancellation recovery. Late results
 cannot reopen a cancelled attempt; release admitted playback resources exactly once.
