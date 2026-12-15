@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — Minute-aware account lockout copy
+
+[ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#account-lockout-copy) and [copy.md § Sign-in and entry](viptv-design-system/copy.md#sign-in-and-entry): every `429` from the shared account lockout bucket reads **"Too many attempts. Wait 1 minute and try again."** for `Retry-After` up to 60 s, or **"Too many attempts. Wait [n] minutes and try again."** with `n = ceil(Retry-After / 60)` (minimum 1), on password sign-in, device sign-in, password step-up, the sign-in TOTP code step and the step-up TOTP factor; change password uses the same minute-aware line. Refs [backend#506](https://github.com/viptv-org/backend/issues/506).
+
 ## 2026-12-15 — Proposed: Account and profile setup on every device
 
 [SETUP-001](specs/behavior/account-setup.md) gives every device one guided flow:
