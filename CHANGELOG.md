@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-15 — TV Live channel column scales with TV type
+
+[components.md § Live guide](viptv-design-system/components.md): on TV the Live channel column is 276 wide at web type and grows with the TV name type (16/13 × the TV text size, about 340 at 1×), so full channel names fit; row height stays 60. Refs [app#1531](https://github.com/viptv-org/app/issues/1531).
+
 ## 2026-12-15 — Allow new accounts and unsupported passkey copy
 
 [ACCT-SEC-001](specs/behavior/account-and-profile-settings.md#allow-new-accounts) and [copy.md § Settings](viptv-design-system/copy.md#settings): the server owner's **Allow new accounts** switch in **Account & security › Server** reads "Anyone who can reach this server can create an account." when on and "Nobody can create a new account on this server." when off; it flips in the same frame and reverts on failure, and TV shows it read-only. A passkey route answering `404` reads "This server doesn't support passkeys yet." Refs [app#1515](https://github.com/viptv-org/app/issues/1515), [app#1501](https://github.com/viptv-org/app/issues/1501).
