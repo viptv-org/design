@@ -127,7 +127,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 
 | Card | P | D | T |
 |---|---|---|---|
-| Poster | 3-column grid, 2:3 (111 × 167 at 390 wide), radius 16, proposed | 172 × 258 (web 164 × 246), radius 14 | grid 360 × 202 still; My List: 2:3 poster 200 × 300, 7 columns (Home My List shelf 160 × 240), proposed |
+| Poster | 3-column grid, 2:3 (111 × 167 at 390 wide), radius 16, proposed | 172 × 258 (web 164 × 246), radius 14 | grid 360 × 202 still; My List: 2:3 poster 200 × 300, 7 columns (Home My List shelf 160 × 240), proposed; + caption (title 24/600, meta 20, 1 line each, 76 box) |
 | Continue watching | 292 × 96 (thumb + text + play disc) | still 256 × 128 + caption | still 320 × 180 + caption |
 | Episode | row | 272 × 150 + number, title, 2-line synopsis | 360 × 200 |
 | Live | live-now card 200 wide | live tile 220 × 124 with a text monogram | guide blocks |
@@ -152,6 +152,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Hover (D):** art dims to 0.38, an accent play disc appears, and an inset 2 px off-white ring is drawn (inset, so the card's clipping never cuts it). The scrim, ring and disc fade in and out over 120 ms (`motion.response`); the card does not scale, lift or move.
 - **Press (P, tablet, D):** the art frame scales to 0.98 (`motion.pressed-scale-card`) under the press and returns on release; the caption and the card's slot in the grid never move. A press that becomes a scroll returns the scale and does not activate.
 - **Focus (D):** the keyboard ring outside the tile. **Focus (T):** a 4 px white ring without scale; the caption brightens.
+- **TV captions:** every TV catalog card (Home shelves, Movies/Series/Anime, My List, More Like This, Continue Watching) always carries its caption under the art: 14 art-to-caption, title 24/29 semibold on one line with an ellipsis, meta 20/26 `text.secondary` on one line, in a 76 box. Unfocused titles are `text.body`; focus brightens the title to `text.primary` and changes nothing else, so card bounds are identical in both states. A focused title too long for its line marquees after 1.2 s unless reduced motion is on. Above font scale 1.3 the meta line is dropped and the box stays 76. A landscape logo is decoration on the art; the text title still draws under it. This matches the below-art captions on native Roku ([ROKU_DESIGN.md](../docs/platforms/ROKU_DESIGN.md)) and tv-web ([TV_POLISH.md](../docs/platforms/TV_POLISH.md)).
 - **Touch overflow (P):** a ⋯ button (44 target) on posters and continue cards opens the title menu. Long-press does the same.
 - **Profile tiles:** a lock glyph on PIN-protected profiles, with the accessible name **Locked** and no visible word. **Add a profile** shows as a dashed tile and is disabled at 12 profiles.
 - **Avatar tiles:** the selected tile shows a check badge. Worlds are shown as chips, one grid page at a time (P 15, D and T 18) with Previous / Next.
@@ -606,7 +607,7 @@ app never show these senders' controls.
   column at x=640, rows 1184×96 radius 14; Up/Down clamp inside the content
   column, Left returns to the sidebar.
 - **TV browse**: `BrowseFilterBar` above a 7-across grid at 1920 with
-  232×348 cards, 16/36 spacing, 96 inset, appending pages. `TvBrowseChrome`,
+  232×348 cards, 16/36 spacing, 424 card (348 art + 76 caption), 460 row pitch, 96 inset, appending pages. `TvBrowseChrome`,
   the `TvLibrary*` filter files and `TvSourcesFilters` are deleted, so no TV
   page has a filter surface of its own.
 - **Filter bar**: `FilterBar.kt` draws the one scrolling chip row (8 dp gaps, the

@@ -7,7 +7,9 @@ Android design pin remains the baseline until the owner approves a design commit
 
 Home uses the 1920 × 1080 TV frame. The backdrop and hero stay fixed and have no
 focus targets or buttons. The focused card in any Home shelf supplies hero data.
-The bottom 400px viewport shows one shelf, beginning at x=104; Up/Down changes
+Every shelf card shows its caption; the hero adds detail.
+The bottom 400px viewport (superseded by the KMP Home geometry in
+[ROKU_KMP_REMOTE.md](../../docs/platforms/ROKU_KMP_REMOTE.md)) shows one shelf, beginning at x=104; Up/Down changes
 shelves. Left/Right slides the selected card to the leading edge until the end
 of the row, where focus moves across the remaining visible cards. Continue watching remains the first populated
 shelf. Remove Recently watched live TV and all live-TV shelves from Android TV Home.

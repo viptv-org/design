@@ -30,7 +30,7 @@
  "font": {
   "ui": "Onest (400/500/600/700)",
   "wordmark": "Bricolage Grotesque 800 — the VIPTV wordmark only",
-  "titles": "Title logos (images) instead of typed titles wherever art provides one"
+  "titles": "Title logos alongside typed titles; cards always carry text names"
  },
  "radius": {
   "button": "12px (min(12, height/3))",
