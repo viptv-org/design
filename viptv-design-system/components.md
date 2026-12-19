@@ -253,7 +253,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Streams (SRC-DRAWER-001):** opens the source picker over the player (D drawer, P sheet, P landscape end sheet, tablet drawer, T panel) with the playing source marked **Playing**; the player stays mounted and keeps playing, Escape / Back / × / scrim close only the picker, the playing row closes it, and another row replaces the stream in place. **Choose another source** on the failure page opens the same picker. Rules and acceptance are in [source-drawer.md](../specs/behavior/source-drawer.md#in-the-player).
 - **Errors:** one page on every platform, from the same state: **"This source stopped working"**, the source's failure (`[Source] didn’t respond. Choose another source.`, adding `to continue from [time]` when playback had a position above 0), then **Try [next source]** / **Choose another source** / **Back**. Phone and tablet keep the title and the back chevron in the header; desktop and web put **Back** in the row. There is no Details disclosure. "Playback could not be restored" appears on resume.
 - **Live:** no timeline or next. It shows the channel name, "Live TV" and the live dot, and audio / exit only on TV.
-- **Live guide and banner ([LIVE-TV-001](../specs/behavior/live-native-tv.md)):** TV Live: the web/desktop Live layout at TV scale — the search field (460 wide) and one chip row with **Group**, **Favourites** and **Organize**; the selected-channel panel, a 320 × 180 tile on the left with **[number] · [name]**, the quality badge and the **Watch**, **Favourite channel** and **Full guide** buttons to its right; then the grid: a **Channel** header over the channel column (number, logo, clean name with the quality badge under it), 276 wide at web type and scaled with the TV name type (16/13 × the TV text size, about 340 at 1×) so full names fit, 60-tall rows with 6 gaps, about 2.5 h across the rest of the width in 30-minute columns, a 2-wide `#FF5A4E` now line; programme and Live blocks radius 8 with the title over the start time, `raised` while on now, `surface` after, the focused row ringed across its channel cell and block (§7). Every gap in a row is a Live block; gaps under 3 minutes are absorbed by the block before. Banner: a bottom scrim 420 tall (0 → 0.94), the number 54 display over a 150 × 96 logo, title 38 display, a 620 × 5 bar between start and end times, clock and the **Last** pill on the right. Phone grid: a sticky 72-wide logo column with the number under the logo, 56-tall rows, the same blocks and now line, **Jump to now** floating at the bottom.
+- **Live guide and banner ([LIVE-TV-001](../specs/behavior/live-native-tv.md)):** TV Live: the web/desktop Live layout at TV scale — the search field (460 wide) and one chip row with **Group**, **Favourites** and **Organize**; the selected-channel panel, a 320 × 180 tile on the left with **[number] · [name]**, the quality badge and the **Watch**, **Favourite channel** and **Full guide** buttons to its right; then the grid: a **Channel** header over the channel column (number, logo, clean name with the quality badge under it), 276 wide at web type and scaled with the TV name type (16/13 × the TV text size, about 340 at 1×) so full names fit, 60-tall rows with 6 gaps, about 2.5 h across the rest of the width in 30-minute columns, a 2-wide `#FF5A4E` now line; programme and Live blocks radius 8 with the title over the start time, `raised` while on now, `surface` after, the focused row ringed across its channel cell and block (§7). Every gap in a row is a Live block; gaps under 3 minutes are absorbed by the block before. Banner: a bottom scrim 420 tall (0 → 0.94), the number 54 display over a 150 × 96 logo, title 38 display, a 620 × 5 bar between start and end times, clock and the **Last** pill on the right. Phone Live: the same controls, panel and grid at phone size — the search field across the page and the chip row under it (one line in landscape); the panel's 132-wide 16:9 tile beside **[number] · [name]**, the guide and time lines, with **Watch**, **Full guide** and the icon-only favourite star under them, collapsing to a 48-tall strip in landscape; a sticky **Channel** column 140 wide (180 in landscape) with the logo over the number and the clean name on up to two lines with the favourite star and its badge under it, 60-tall rows with 4 gaps, the TV blocks and now line, **Jump to now** floating at the bottom.
 
 
 ## 11. TV remote (phone, Watch on TV) — Android phone and tablet
@@ -535,17 +535,13 @@ trending term keeps its normal results area rather than a blank.
 | Tablet Details pane | 30, clear at 30 %, 95 at 70 % |
 | Desktop Details | 88, 92 at 50 %, ground |
 | Web Details hero | clear to 30 %, 55 at 52 %, 86 at 70 %, the dialog's own surface |
-| Phone Live preview | clear to 34 %, 90 at 52 %, 97 |
 | TV Live preview | clear to 58 %, 90 at 82 %, 97 |
 | Live empty state, wide | 92, 60 at 45 %, 18 |
 | Live empty state, tall crop | clear, 35 at 40 %, 90 |
 | Live empty state, phone band | clear, 30 at 45 %, 86 at 80 %, ground |
 
-The Live preview's copy sits on its artwork, not beside it: the phone card is at
-least 196 dp tall and draws the channel number and name, the programme title,
-the progress bar and the status line inside the 90 to 97 band; on TV only
-"OK to watch" sits on the picture, in the band at its bottom edge. The LIVE
-badge keeps its own red fill above the band.
+On TV only "OK to watch" sits on the Live preview's picture, in the band at
+its bottom edge. The LIVE badge keeps its own red fill above the band.
 
 The Live empty state's crops, placement and credit stay
 [LIVE-EMPTY-001](../specs/behavior/live-empty-state.md#artwork)'s; this table owns
