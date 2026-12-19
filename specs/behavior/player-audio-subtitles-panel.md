@@ -53,7 +53,8 @@ the popover is focusable and keyboard focus stays inside on web.
   profile's subtitle preferences and apply immediately (see
   [apply](#apply)). They are **Show subtitles** (mode), **Language**,
   **Size** and **Background**, in one row under both columns on D and stacked
-  on P.
+  on P. On D a divider separates the Audio and Subtitles columns, and a
+  horizontal divider separates the columns from the inline settings row.
 - **Footer:** the **Subtitles & audio settings** link stays and opens the full
   page, unchanged.
 
@@ -87,9 +88,12 @@ owns (`subtitle_mode`, `preferred_subtitle_language`, `subtitle_font_scale`,
 | **Size** | **Small** (0.75) · **Medium** (1.0) · **Large** (1.25) | `subtitle_font_scale` |
 | **Background** | **None** · **Box** | `subtitle_background_color` (`#00000000` / `#B3000000`) |
 
-- **Size** and **Background** are segmented controls shown inline. **Show subtitles**
-  and **Language** are radio rows whose value opens the same one-choice
-  dialog the Settings page uses; choosing a value returns to the panel.
+- **Size** and **Background** are segmented controls shown inline. Each
+  segment is measured to its label, so segments take proportional width, labels
+  stay on one line and never reach the pill edge; the selected segment has a
+  light fill with dark ink. **Show subtitles** and **Language** are radio rows
+  whose value opens the same one-choice dialog the Settings page uses; choosing
+  a value returns to the panel.
 - **Extra large** (1.5) stays on the full page only, so the panel's Size stays
   three segments.
 - A **shadow** (a text edge without a box) still has no shared preference field
@@ -125,9 +129,9 @@ and 1280 × 800.
 | P | Full-height end sheet, 0.82 × window wide, single-column stack (Audio, Subtitles, inline settings) |
 | T | Bottom focus panel, existing geometry (1920 × 1080, 540 × scale tall): Audio, Subtitles and Subtitle size columns, unchanged |
 
-On D the two track columns sit side by side above the inline settings, which
-share one row under them; on P they stack vertically so the grouped two-line
-rows have room on a 390-wide screen.
+On D the two track columns sit side by side, divided by a vertical rule, above
+the inline settings, which share one row under a horizontal rule; on P they
+stack vertically so the grouped two-line rows have room on a 390-wide screen.
 
 The transport bar the popover sits above skips **−10** and **+10** seconds on
 every platform (`components.md` §10).
