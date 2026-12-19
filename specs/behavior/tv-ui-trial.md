@@ -61,9 +61,9 @@ A nonfocusable vertical dash indicator sits beside the carousel: the active dash
 is brighter and three times longer, inactive dashes are muted. It tracks the visible
 row and adapts spacing to the row count; it is hidden for a single row.
 
-TV Title exposes Play/Resume and an icon-only plus/check control with accessible
-Add to My List/Remove from My List labels. Remove the source-summary button and
-More info button. Hold Play/Resume for 700ms opens manual source selection;
+TV Title exposes Play/Resume and a plus/check control labelled
+**Add to My List** / **Remove from My List** ([TV-DETAILS-001](tv-details.md)).
+Remove the source-summary button and More info button. Hold Play/Resume for 700ms opens manual source selection;
 release does not also play. Failed metadata keeps retry and list access.
 
 Replace previous/next season cards and TV season dropdown with one horizontally
