@@ -161,7 +161,8 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   (`copy.md` §Live). Under them **Watch**, **Full guide** and the
   **Favourite channel** star (icon-only, its label as the accessible name),
   plus **Sources ([n])** for a channel with several streams. The tile plays
-  the playing channel with **● Playing · [number] [name]**; nothing plays →
+  the playing channel with **● Playing · [number] [name]**, or **● Playing**
+  alone on the landscape strip's tile; nothing plays →
   the selected channel's logo on `surface`. **Full guide** hides the panel
   and **Show preview** brings it back.
 - **Landscape:** the search field (260 wide) and the chip row share one
@@ -169,9 +170,10 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   80-wide tile, the channel and guide lines, then **Watch**, the star and
   **Full guide**. The grid keeps the rest of the height.
 - **Grid:** a **Channel** header over a sticky channel column (140 wide, 180
-  in landscape): the logo with the number under it, then the clean name
-  with the quality badge (or the detail line) under it, so every name reads
-  without playing anything. The **Channel** header takes the place of
+  in landscape): the logo with the number under it, then the clean name on
+  up to two lines at the column's full width, with the favourite star and
+  the quality badge (or the detail line) under it, so every name reads in
+  full without playing anything. The **Channel** header takes the place of
   **Today**. Rows are 60 tall with 4 gaps; the playing
   channel's number is `#9AC7FF`. The ruler, the now line and the grid
   scroll both ways; blocks are the TV blocks: title with the start time
@@ -187,7 +189,11 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
 ## Acceptance
 
 - MSG Sportsnet 2 (no guide) shows **● Live · Sports** across the whole
-  window on TV and phone; its banner has no bar or times.
+  window on TV and phone; its banner has no bar or times. A favourite MSG
+  Sportsnet 2 reads in full in the phone channel column at 390 × 844 and
+  844 × 390.
+- A Live block too narrow for its detail reads **● Live** alone, with no
+  separator.
 - BBC World News, whose first programme starts at 2:45, shows **● Live ·
   [detail]** from the window start to 2:45 on a 2:54 render, then **BBC
   World News**.
