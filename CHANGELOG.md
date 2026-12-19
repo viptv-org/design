@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-19 — TV Details always shows its text title and names its hero actions
+
+[TV-DETAILS-001](specs/behavior/tv-details.md), [components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles) and [copy.md § Details](viptv-design-system/copy.md#details): the TV Details hero keeps the title logo as decoration and always draws the title as text under it; a pinned Episodes or More Like This row repeats the page title in the shared section header, with pinned More Like This at least the viewport minus 96; and Save and Restart always show **Add to My List** / **Remove from My List** (pending **Saving…**) and **Play from the beginning** beside their icons, with focus changing only colours. Refs [app#1574](https://github.com/viptv-org/app/issues/1574).
+
 ## 2026-12-19 — TV top bar at large text and TV names read in full
 
 [components.md § Navigation](viptv-design-system/components.md): on TV at large text the wordmark hides once it no longer clears the tab row; the row starts at the 96 gutter, ends 16 before the avatar and scrolls horizontally only if it still overflows, and 1× and 1.3× text are unchanged. [components.md § Cards and tiles](viptv-design-system/components.md): a single-line name that does not fit scrolls while its element is focused so it is never left as an ellipsis, stays still under reduced motion, and a non-focusable surface such as the channel banner scrolls while shown. Refs [app#1584](https://github.com/viptv-org/app/issues/1584), [app#1572](https://github.com/viptv-org/app/issues/1572).
