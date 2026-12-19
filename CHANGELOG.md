@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-19 — TV top bar at large text and TV names read in full
+
+[components.md § Navigation](viptv-design-system/components.md): on TV at large text the wordmark hides once it no longer clears the tab row; the row starts at the 96 gutter, ends 16 before the avatar and scrolls horizontally only if it still overflows, and 1× and 1.3× text are unchanged. [components.md § Cards and tiles](viptv-design-system/components.md): a single-line name that does not fit scrolls while its element is focused so it is never left as an ellipsis, stays still under reduced motion, and a non-focusable surface such as the channel banner scrolls while shown. Refs [app#1584](https://github.com/viptv-org/app/issues/1584), [app#1572](https://github.com/viptv-org/app/issues/1572).
+
 ## 2026-12-15 — TV Live channel column scales with TV type
 
 [components.md § Live guide](viptv-design-system/components.md): on TV the Live channel column is 276 wide at web type and grows with the TV name type (16/13 × the TV text size, about 340 at 1×), so full channel names fit; row height stays 60. Refs [app#1531](https://github.com/viptv-org/app/issues/1531).
