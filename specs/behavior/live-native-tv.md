@@ -144,14 +144,43 @@ Render: `a-grid-tv-banner-with-guide.png`.
 
 ## Phone grid guide
 
-Render: `a-grid-phone-guide-with-guide.png` (390 × 844).
+Phone Live is the web/desktop Live page laid out for a phone (owner,
+2026-12-19, [app#1605](https://github.com/viptv-org/app/issues/1605)): the
+same controls, selected-channel panel and grid as [TV grid
+guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
+844 and 844 × 390 against the browser Live page at 1280 × 800.
 
-- Header **Live** with **[n] channels**, then chips **All**, **Favourites**,
-  **Recent** and the groups.
-- A sticky 72-wide logo column (logo with the number under it), 56-tall rows,
-  and the grid scrolling both ways under the ruler with the now line.
-- Tapping a block on now, a Live block or the logo plays the channel; a later
-  programme opens its details.
+- **Controls:** **Search channels** across the page, then the chip row
+  **Group: [group] ▾**, **Favourites** and **Organize** (and **Source** while
+  a second source exists). **Group** opens a phone sheet with **All**,
+  **Recent** and the provider's groups. A chosen group never falls back to
+  All, and the chip reads the new group in the frame it is picked.
+- **Selected-channel panel:** a 16:9 tile, 132 wide, on the left; to its
+  right **[number] · [name]** with the quality badge, the guide line (the
+  programme, or **No programme guide for this channel**) and the time line
+  (`copy.md` §Live). Under them **Watch**, **Full guide** and the
+  **Favourite channel** star (icon-only, its label as the accessible name),
+  plus **Sources ([n])** for a channel with several streams. The tile plays
+  the playing channel with **● Playing · [number] [name]**; nothing plays →
+  the selected channel's logo on `surface`. **Full guide** hides the panel
+  and **Show preview** brings it back.
+- **Landscape:** the search field (260 wide) and the chip row share one
+  line, and the panel collapses to one 48-tall strip above the grid: an
+  80-wide tile, the channel and guide lines, then **Watch**, the star and
+  **Full guide**. The grid keeps the rest of the height.
+- **Grid:** a **Channel** header over a sticky channel column (140 wide, 180
+  in landscape): the logo with the number under it, then the clean name
+  with the quality badge (or the detail line) under it, so every name reads
+  without playing anything. The **Channel** header takes the place of
+  **Today**. Rows are 60 tall with 4 gaps; the playing
+  channel's number is `#9AC7FF`. The ruler, the now line and the grid
+  scroll both ways; blocks are the TV blocks: title with the start time
+  under it.
+- **Tapping:** a tap on a row's channel cell or a block selects that row and
+  the panel follows in the same frame; the selected row is ringed across
+  its channel cell and its block. A later programme shows in the panel with
+  **Starts at [time]**. A second tap on the selected channel cell, or on its
+  block on now, plays it; **Watch** plays the selected channel.
 - **Jump to now** floats at the bottom while the now line is out of view and
   scrolls back to the current half hour.
 
@@ -190,6 +219,13 @@ Render: `a-grid-phone-guide-with-guide.png` (390 × 844).
   about 2.5 h across.
 - At 1920 × 1080 the grid's last visible row is cut by the screen's bottom
   edge, with no empty band under it.
+
+- Phone, 390 × 844 and 844 × 390: **Group: Sports** picked from the sheet
+  reads **Group: Sports** at once and stays when the next page arrives; a
+  tap on NESN's row shows **3778 · NESN** and **Outside the Fame** in the
+  panel in the same frame; **Watch** plays NESN; every visible row shows its
+  name in the channel column; **Jump to now** returns the ruler to the
+  current half hour.
 
 ## Unknown
 
