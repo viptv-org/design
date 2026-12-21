@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-21 — A title is watched at 90 %
+
+[Downloads § Watched downloads expire](specs/behavior/downloads.md#watched-downloads-expire) and [Roku § Server-owned queue](specs/behavior/roku-ux-contract.md#server-owned-queue-and-next-episode-eligibility): a title counts as watched at 90 % of a known duration, when playback ends, or when it reaches its marked credits. The server, the engine and every client share this one rule, so stopping in the end credits of an episode marks it watched on every surface. Refs [app#1635](https://github.com/viptv-org/app/issues/1635).
+
 ## 2026-12-21 — Silver default accent, Purple option, focus lift, Display on every platform
 
 [tokens.json](viptv-design-system/tokens/tokens.json), [README.md](viptv-design-system/README.md), [components.md](viptv-design-system/components.md), [copy.md § Settings](viptv-design-system/copy.md#settings) and [ACCT-SPLIT-001 § Display](specs/behavior/account-and-profile-settings.md#display): the default accent is Silver `#D4D4D8`; the choices are Silver, Amber, Coral, Mint, Periwinkle and Purple `#C8A0FF`, each at least 8.5:1 on `bg`. Focus rings stay white; the Live guide selection ring (TV rows and blocks, the phone chosen row) follows the accent at 2.5; and a focused image card lifts with a shadow and a 1.03 scale. **Display › Accent colour** is on every platform and applies in the same frame. The player timeline's track and buffered range are darker so the played part stays distinct with every accent. Refs [app#1628](https://github.com/viptv-org/app/issues/1628).

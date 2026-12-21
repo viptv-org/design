@@ -260,7 +260,7 @@ it opens (or at once if open): **Removed [N] old downloads to make space**
 
 Setting **Delete watched downloads**: **Right after watching**, **After 1
 hour**, **After 1 day** (default), **After 1 week**, **Never**. An episode is
-watched (`watchedAtMillis`) when playback reaches 95 % or its credits; its
+watched (`watchedAtMillis`) when playback reaches 90 % or its credits; its
 expiry (`expiresAtMillis`) counts from when the player is left. The row reads
 `Watched · deletes in [23 h]` (`[45 min]`, `[6 d]`; **Right after watching**
 deletes on leaving the player and shows no line). A movie follows the same
