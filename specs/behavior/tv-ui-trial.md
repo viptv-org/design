@@ -61,6 +61,14 @@ A nonfocusable vertical dash indicator sits beside the carousel: the active dash
 is brighter and three times longer, inactive dashes are muted. It tracks the visible
 row and adapts spacing to the row count; it is hidden for a single row.
 
+While the hero shows, the first shelf peeks in from y=824 and is cut at the
+1080 edge, so its cards hide their on-art logo; the caption still names each
+title. The logo fades in with the row as the shelves rise into browsing (the
+same 450ms move) and hides again on return to the hero.
+Hero carousel dots are unlabeled progress: they take no focus and carry no
+title names, only the position (`Featured 2 of 5`). The slide's title (or logo
+with its accessible title) names the slide.
+
 TV Title exposes Play/Resume and a plus/check control labelled
 **Add to My List** / **Remove from My List** ([TV-DETAILS-001](tv-details.md)).
 Remove the source-summary button and More info button. Hold Play/Resume for 700ms opens manual source selection;
@@ -112,6 +120,11 @@ TV-044-05: Title exposes only Play/Resume and plus/check in loaded states; manua
 sources remain reachable by hold and focus returns to Play/Resume.
 TV-044-06: collapsed sidebar has equal 20px gutters on Home, Title, Discover,
 My List, Search, Live TV and Settings.
+TV-044-07: in the hero state at 1x and 2x density, with Continue Watching first
+and second, no shelf logo pixels appear in the peek band below y=824; entering
+the shelves fades the logos in, and Back to the hero hides them.
+TV-044-08: hero dots expose no focus stop and no title names; the slide title
+names the slide.
 LIVE-044-01: switch between two playlists; old async responses cannot change the
 selected playlist, categories or channels. Test failure, empty, cancel and player
 return separately per platform. No platform parity claim follows from this trial.
