@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-21 — Desktop in-app updates
+
+[AND-APP-UPDATE-001 § Desktop](specs/behavior/app-updates.md#desktop) and [copy.md](viptv-design-system/copy.md): the desktop app checks `<server origin>/updates/desktop/<os>-<arch>/update.json`, offers the update with the same prompt and About row, and installs with no permission step. The Updating screen's body, restart line and failure line follow the install (Linux user install, `.deb`, Windows MSI, macOS app), a Linux build that doesn't start is rolled back with its own notice, and **Update required** opens the updater on desktop. Refs [app#1579](https://github.com/viptv-org/app/issues/1579).
+
 ## 2026-12-21 — A title is watched at 90 %
 
 [Downloads § Watched downloads expire](specs/behavior/downloads.md#watched-downloads-expire) and [Roku § Server-owned queue](specs/behavior/roku-ux-contract.md#server-owned-queue-and-next-episode-eligibility): a title counts as watched at 90 % of a known duration, when playback ends, or when it reaches its marked credits. The server, the engine and every client share this one rule, so stopping in the end credits of an episode marks it watched on every surface. Refs [app#1635](https://github.com/viptv-org/app/issues/1635).
