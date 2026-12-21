@@ -119,7 +119,7 @@ function emitCss({ googleFonts = false, reset = true } = {}) {
   lines.push('  /* The one runtime accent the user picks (Settings). Components read only this. */');
   lines.push(`  --viptv-accent: var(${cssName(['color', 'accent', 'default'])});`);
   lines.push('}', '', '/* OLED mode (device setting) */', `:root[data-oled] { ${cssName(['color', 'bg'])}: var(${cssName(['color', 'bg-oled'])}); }`, '');
-  lines.push('/* Accent choices: <html data-accent="gold|coral|mint|periwinkle"> */');
+  lines.push('/* Accent choices: <html data-accent="silver|gold|coral|mint|periwinkle|purple"> */');
   for (const t of colors.filter(c => c.path[1] === 'accent' && c.path[2] === 'options')) {
     lines.push(`:root[data-accent="${t.path[3]}"] { --viptv-accent: var(${cssName(t.path)}); }`);
   }

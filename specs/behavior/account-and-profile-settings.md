@@ -98,7 +98,7 @@ Every row below is one setting or one action, with its real owner. "Account",
 | Linked services (Simkl — watch tracking/sync and "More like this" enrichment) | Profile | `GET/DELETE /profiles/:id/simkl`, `POST /profiles/:id/simkl/authorize` |
 | Import from Stremio | Profile | `POST /profiles/:id/imports/stremio/preview|…/review|…/apply` |
 | Autoplay next episode | Device | app-local; `PLAY-NEXT-AUTOPLAY-001` |
-| Display (accent, text size, reduce motion, screen saver, fit) | Device | TV local store |
+| Display (accent on every platform; text size, reduce motion, screen saver and fit on TV) | Device | device-local display store |
 | App updates, diagnostics, licences | Device | app updates: the signed-in server's `/updates/android/update.json` and the APK it names |
 
 ### Roles
@@ -176,7 +176,7 @@ it, and a group with no rows on a platform is left out together with its label.
 | 1 | **Profile** | Profile · Switch profile (TV only) · Linked services · Parental controls · Import from Stremio |
 | 2 | **Playback** | Playback · Subtitles & audio |
 | 3 | **Account** | Account & security · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
-| 4 | **This device** | Display (TV) · Downloads (where the platform has downloads) · Watch on TV (Android phone and tablet) · Notifications (only where implemented) |
+| 4 | **This device** | Display · Downloads (where the platform has downloads) · Watch on TV (Android phone and tablet) · Notifications (only where implemented) |
 | 5 | **About & Help** | About · Help |
 
 - **About & Help** is always the last group, and **About** and **Help** are the
@@ -187,10 +187,8 @@ it, and a group with no rows on a platform is left out together with its label.
   device and About & Help. They are never pinned to the bottom of a rail or
   list, and never moved below About & Help. On TV, where Delete account is
   absent, Sign out is the Account group's last row.
-- Web, desktop and iOS have no This device rows today (Downloads, Watch on TV
-  and Display are absent there), so their Settings shows four groups:
-  Profile, Playback, Account, About & Help. No **This device** label is drawn
-  over an empty group.
+- Every platform shows **This device** with at least **Display**, so Settings
+  always has five groups. No **This device** label is drawn over an empty group.
 
 - **Profile** opens the page in [Profile](#profile): the current profile's name,
   avatar, kids flag, maturity limit, approved titles, lock, language, linked
@@ -204,7 +202,8 @@ it, and a group with no rows on a platform is left out together with its label.
   `PLAY-NEXT-AUTOPLAY-001` and `PLAY-SUBTITLE-MODE-001` define them. **Autoplay
   next episode** keeps its note **"Plays the next episode after a 10-second
   countdown. Applies to this device."**
-- **This device** holds what changes this machine only. **Display** exists on TV;
+- **This device** holds what changes this machine only. **Display** exists on every
+  platform (see [Display](#display)); off TV it holds only **Accent colour**;
   **Downloads** where the platform downloads (`DOWNLOADS-001`).
   **Notifications** appears only once it has a real page (app#243); until then no
   layout shows the row, because a row that opens "not available on this
@@ -322,6 +321,31 @@ when current; content column at x 640, 1184 wide, page title 40/700, rows
   it lists every profile's limits with the profile pills at the top. The
   household PIN's last row (**PIN to leave [name]'s profile**) opens the PIN
   dialog from there, so TV needs no separate Household PIN page.
+
+## Display
+
+Device-local, stored with the rest of the display record on this device; it
+never syncs to the account or the profile.
+
+- **Accent colour**, note **"Progress bars, marks and toggles"**, value the
+  current name. Choices in order: **Silver** (default), **Amber**, **Coral**,
+  **Mint**, **Periwinkle**, **Purple**, as `accent.options` in `tokens.json`.
+- Phone, tablet, desktop and web: Settings › This device › **Display** opens a
+  page titled **Display** with one preference group holding the **Accent
+  colour** row (current name at its end) and a row of six round swatches, the
+  current one ringed white (`components.md` accent swatches). Tap or click a
+  swatch to choose it; keyboard focus moves along the swatches with Left and
+  Right, and Enter or Space chooses.
+- TV: Settings › Display keeps its rows; OK on **Accent colour** cycles to the
+  next choice, wrapping from Purple to Silver.
+- A choice repaints every accent surface in the same frame (toggles, progress,
+  selected chips, marks); nothing waits on storage.
+- A device that never chose a colour shows Silver. A stored choice is kept,
+  except that a stored Amber reads as the old default and becomes Silver.
+- Focus rings stay white on every platform, so the focus contrast is the
+  same for every choice. The Live guide selection ring (TV rows and blocks,
+  the phone chosen row) is the exception: it draws 2.5 in the accent, and
+  every choice keeps at least 8.5:1 on `bg`.
 
 ## Profile
 
@@ -1684,6 +1708,13 @@ web** only when the server refuses the list, and the pages that need a browser s
 31. **ACCT-SPLIT-31** Loading shows one This device skeleton row and three Other
     devices skeleton rows; a failed load keeps the loaded rows with one error
     line and **Retry**; on TV, after a sign-out focus lands on the next row.
+32. **ACCT-SPLIT-32** On phone, tablet, desktop, web and TV, Settings › This
+    device › **Display** shows **Accent colour** with value **Silver** on a
+    fresh install, and the choices list Silver first, then Amber, Coral, Mint,
+    Periwinkle and Purple. Choosing Purple repaints toggles, progress and
+    selected chips in the same frame, survives a restart, and Back returns
+    focus to the Display row. A device that had stored Amber opens on Silver;
+    one that had stored Mint keeps Mint.
 
 ### Account & security (ACCT-SEC)
 

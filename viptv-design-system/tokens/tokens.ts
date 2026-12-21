@@ -18,11 +18,13 @@ export const tokens = {
   "color.text.on-light-accent": "#6B5A12",
   "color.on.light": "#111113",
   "color.on.accent": "#15130F",
-  "color.accent.default": "#F5C542",
+  "color.accent.default": "#D4D4D8",
+  "color.accent.options.silver": "#D4D4D8",
   "color.accent.options.gold": "#F5C542",
   "color.accent.options.coral": "#FF8B5C",
   "color.accent.options.mint": "#62D9BC",
   "color.accent.options.periwinkle": "#A3BCFF",
+  "color.accent.options.purple": "#C8A0FF",
   "color.status.live": "#FF5A4E",
   "color.status.danger": "#FF7A6E",
   "color.status.danger-tv": "#FF8A7E",
@@ -1237,10 +1239,12 @@ export const tokens = {
 } as const;
 export type TokenName = keyof typeof tokens;
 export const accentOptions = {
+  "silver": "#D4D4D8",
   "gold": "#F5C542",
   "coral": "#FF8B5C",
   "mint": "#62D9BC",
-  "periwinkle": "#A3BCFF"
+  "periwinkle": "#A3BCFF",
+  "purple": "#C8A0FF"
 } as const;
 export type AccentName = keyof typeof accentOptions;
 /** CSS custom property for a token path, e.g. cssVar('color.surface.1'). */

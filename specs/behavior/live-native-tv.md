@@ -92,8 +92,8 @@ rules below. Render reference: the browser Live page at 1920 × 1080.
 - **Grid:** a **Channel** header over the channel column (number, logo,
   clean name with the quality badge under it; the playing channel's number
   in `#9AC7FF`), and a ruler of about 2.5 h in 30-minute columns. Blocks show
-  the title with the start time under it. The focused row draws the focus
-  ring around both its channel cell and its block. The grid runs to the
+  the title with the start time under it. The selected row draws a 2.5 ring
+  in the accent around both its channel cell and its block. The grid runs to the
   screen's bottom edge, cutting off the next row; there is no empty band
   under the last row.
 - **Opens** from the Live tab and from the Guide key or Back while a channel
