@@ -342,8 +342,10 @@ never syncs to the account or the profile.
   selected chips, marks); nothing waits on storage.
 - A device that never chose a colour shows Silver. A stored choice is kept,
   except that a stored Amber reads as the old default and becomes Silver.
-- Focus never uses the accent: rings stay white on every platform, so the
-  focus contrast is the same for every choice.
+- Focus rings stay white on every platform, so the focus contrast is the
+  same for every choice. The Live guide selection ring (TV rows and blocks,
+  the phone chosen row) is the exception: it draws 2.5 in the accent, and
+  every choice keeps at least 8.5:1 on `bg`.
 
 ## Profile
 
