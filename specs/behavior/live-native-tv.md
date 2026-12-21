@@ -169,19 +169,24 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   line, and the panel collapses to one 48-tall strip above the grid: an
   80-wide tile, the channel and guide lines, then **Watch**, the star and
   **Full guide**. The grid keeps the rest of the height.
-- **Grid:** a **Channel** header over a sticky channel column (140 wide, 180
-  in landscape): the logo with the number under it, then the clean name on
-  up to two lines at the column's full width, with the favourite star and
-  the quality badge (or the detail line) under it, so every name reads in
-  full without playing anything. The **Channel** header takes the place of
-  **Today**. Rows are 60 tall with 4 gaps; the playing
-  channel's number is `#9AC7FF`. The ruler, the now line and the grid
-  scroll both ways; blocks are the TV blocks: title with the start time
-  under it.
-- **Tapping:** a tap on a row's channel cell or a block selects that row and
-  the panel follows in the same frame; the selected row is ringed across
-  its channel cell and its block. A later programme shows in the panel with
-  **Starts at [time]**. A second tap on the selected channel cell, or on its
+- **Grid:** a **Channel** header over a sticky channel column 56 wide (64
+  in landscape): the logo (40 × 24) with the number under it. Each row's
+  name sits in a strip above its programmes ([app#1629](https://github.com/viptv-org/app/issues/1629),
+  owner 2026-12-21, variant B): the clean name (12, semibold), then the
+  quality badge, the favourite star and the group in `tertiary`. The name
+  wraps and never truncates, so every name reads in full without tapping
+  or playing anything. The strip stays put while the timeline scrolls
+  sideways. Under it the blocks are 48 tall; a row is the strip plus the
+  blocks, with 4 gaps, and grows by a line when the name wraps. The playing
+  channel's number is `#9AC7FF`. The ruler, the blocks and the now line
+  scroll sideways; the now line crosses the blocks, not the strips. Blocks
+  are the TV blocks: title with the start time under it.
+- **Tapping:** the column tile and the strip are one target with the row: a
+  tap there or on a block selects that row and the panel follows in the
+  same frame. The selected row is ringed (`accent`) around its tile, strip
+  and blocks, and its chosen block is ringed too; keyboard focus rings the
+  row in `text`. A later programme shows in the panel with **Starts at
+  [time]**. A second tap on the selected row's tile or strip, or on its
   block on now, plays it; **Watch** plays the selected channel.
 - **Jump to now** floats at the bottom while the now line is out of view and
   scrolls back to the current half hour.
@@ -190,8 +195,8 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
 
 - MSG Sportsnet 2 (no guide) shows **● Live · Sports** across the whole
   window on TV and phone; its banner has no bar or times. A favourite MSG
-  Sportsnet 2 reads in full in the phone channel column at 390 × 844 and
-  844 × 390.
+  Sportsnet 2 reads in full in its phone name strip, followed by **FHD**
+  and the star, at 360 × 800, 390 × 844 and 844 × 390.
 - A Live block too narrow for its detail reads **● Live** alone, with no
   separator.
 - BBC World News, whose first programme starts at 2:45, shows **● Live ·
@@ -230,7 +235,9 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   reads **Group: Sports** at once and stays when the next page arrives; a
   tap on NESN's row shows **3778 · NESN** and **Outside the Fame** in the
   panel in the same frame; **Watch** plays NESN; every visible row shows its
-  name in the channel column; **Jump to now** returns the ruler to the
+  name in full in its strip, including **ESPN Deportes Plus Alternate Feed**
+  and **NBC Sports Boston Celtics Overflow 4K**; scrolled 2 h ahead, every
+  strip stays where it was; **Jump to now** returns the ruler to the
   current half hour.
 
 ## Unknown
