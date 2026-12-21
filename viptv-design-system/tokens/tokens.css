@@ -22,11 +22,13 @@
   --viptv-color-text-on-light-accent: #6B5A12;
   --viptv-color-on-light: #111113;
   --viptv-color-on-accent: #15130F;
-  --viptv-color-accent-default: #F5C542;
+  --viptv-color-accent-default: #D4D4D8;
+  --viptv-color-accent-options-silver: #D4D4D8;
   --viptv-color-accent-options-gold: #F5C542;
   --viptv-color-accent-options-coral: #FF8B5C;
   --viptv-color-accent-options-mint: #62D9BC;
   --viptv-color-accent-options-periwinkle: #A3BCFF;
+  --viptv-color-accent-options-purple: #C8A0FF;
   --viptv-color-status-live: #FF5A4E;
   --viptv-color-status-danger: #FF7A6E;
   --viptv-color-status-danger-tv: #FF8A7E;
@@ -712,11 +714,13 @@
 /* OLED mode (device setting) */
 :root[data-oled] { --viptv-color-bg: var(--viptv-color-bg-oled); }
 
-/* Accent choices: <html data-accent="gold|coral|mint|periwinkle"> */
+/* Accent choices: <html data-accent="silver|gold|coral|mint|periwinkle|purple"> */
+:root[data-accent="silver"] { --viptv-accent: var(--viptv-color-accent-options-silver); }
 :root[data-accent="gold"] { --viptv-accent: var(--viptv-color-accent-options-gold); }
 :root[data-accent="coral"] { --viptv-accent: var(--viptv-color-accent-options-coral); }
 :root[data-accent="mint"] { --viptv-accent: var(--viptv-color-accent-options-mint); }
 :root[data-accent="periwinkle"] { --viptv-accent: var(--viptv-color-accent-options-periwinkle); }
+:root[data-accent="purple"] { --viptv-accent: var(--viptv-color-accent-options-purple); }
 
 /* Type roles: .viptv-type-<platform>-<role> */
 .viptv-type-phone-screen-title { font-family: var(--viptv-font-family-display); font-size: var(--viptv-type-phone-screen-title-size); font-weight: var(--viptv-type-phone-screen-title-weight); line-height: var(--viptv-type-phone-screen-title-line-height); letter-spacing: var(--viptv-type-phone-screen-title-letter-spacing); }
