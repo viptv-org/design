@@ -158,7 +158,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **TV names read in full:** a single-line name that does not fit scrolls (marquee) while its element is focused, so it is never left as an ellipsis, and stays still under reduced motion. A non-focusable surface, such as the channel banner, scrolls while shown. Shared guide cells, preview panels and search cards on desktop and web use the same rule.
 - **Touch overflow (P):** a ⋯ button (44 target) on posters and continue cards opens the title menu. Long-press does the same.
 - **Profile tiles:** a lock glyph on PIN-protected profiles, with the accessible name **Locked** and no visible word. **Add a profile** shows as a dashed tile and is disabled at 12 profiles.
-- **Avatar tiles:** the selected tile shows a check badge; a named character's tile is labelled with its name. Worlds are shown as chips, one grid page at a time (P 15, D and T 18) with Previous / Next.
+- **Avatar tiles:** the selected tile shows a check badge; a named character shows its name as a one-line secondary caption under the tile. Worlds are shown as chips, one grid page at a time (P 15, D and T 18) with Previous / Next.
 
 ---
 
