@@ -332,8 +332,8 @@ never syncs to the account or the profile.
   **Mint**, **Periwinkle**, **Purple**, as `accent.options` in `tokens.json`.
 - Phone, tablet, desktop and web: Settings › This device › **Display** opens a
   page titled **Display** with one preference group holding the **Accent
-  colour** row and a row of six swatches (40 round, 12 gap, the current one
-  ringed white with a 3 dark gap, its name under the row). Tap or click a
+  colour** row (current name at its end) and a row of six round swatches, the
+  current one ringed white (`components.md` accent swatches). Tap or click a
   swatch to choose it; keyboard focus moves along the swatches with Left and
   Right, and Enter or Space chooses.
 - TV: Settings › Display keeps its rows; OK on **Accent colour** cycles to the
