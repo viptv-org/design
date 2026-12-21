@@ -79,6 +79,9 @@ setup step, **Add a profile**, Edit profile and Settings › Profile.
   - Moving onto a chip shows its world.
 - **Grid:** 15 avatars per page on phone, 18 elsewhere. **Previous** and
   **Next** wrap around, with "[World] · [page] / [pages]".
+  - Named characters carry their name as the tile label, and while one has
+    focus the pager reads "[Name] · [page] / [pages]". Generated worlds keep
+    "[World] [position]".
   - The selected avatar carries the check badge.
   - The picker opens on the selected avatar's world and page, with focus on it.
   - With no choice yet, it opens on the default avatar's world, with the
