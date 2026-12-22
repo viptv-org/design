@@ -100,6 +100,20 @@ from its release group only when no other source is left.
 Where the format allows it, the tracks are read from the start of the remote
 file first, so a failing source is skipped before it is downloaded.
 
+A subtitle add-on that fails or answers late has not answered yet; it never
+counts as "no subtitles":
+
+- No source is skipped because of it, and the file is saved as usual.
+- A saved file that passes without it is not held up. For any other file, the
+  add-ons that did not answer are asked again after 5, 15 and 30 seconds. Until
+  then the file shows no message and is not replaced; other downloads go on.
+- After about a minute the file is judged as if the add-on had no subtitles.
+  The wait counts once per download: its replacements are judged after one
+  request each.
+- The add-on is asked again when the app starts, when the connection returns
+  and when the profile changes. Subtitles that arrive then are saved, the
+  message goes, and a replacement still on its way is ended and deleted.
+
 ## Download-mode source list
 
 The source picker serves downloads in the same drawer, sheet and panel geometry
@@ -403,3 +417,7 @@ A failed row offers **Try again** and **Remove**.
     first stays with `No English subtitles`.
 19. The same file picked by hand stays, with `No English subtitles`. A file
     whose subtitle track has no language shows no message.
+20. The file of 18, with a subtitle add-on that does not answer, shows no
+    message for about a minute while the next download runs, then counts as
+    failing. When the add-on answers after the next app start with English
+    subtitles, they are saved, the message goes and the file is not replaced.
