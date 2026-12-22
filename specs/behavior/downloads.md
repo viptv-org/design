@@ -39,7 +39,10 @@ the item menu has **Change source**, and the accessibility action becomes
 movie). On a Downloads page row the control menu also has **Download details**.
 **Choose source…** and **Change source** open the [download-mode source
 list](#download-mode-source-list) for that episode or movie; a pick downloads it,
-replacing the current source when one exists, and closes the list. A failed
+replacing the current source when one exists, and closes the list. When the list
+is opened from the Downloads page, a pick and Back both return to Downloads,
+where the new progress shows; a list opened from a title's Details page returns
+to Details. A failed
 switch keeps the old file and shows `Couldn't switch source: [reason]` on the row
 and in the sheet.
 
