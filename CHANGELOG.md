@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — Title logos are always readable
+
+[components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles): title logo art too dark to read on `bg` is drawn in `text.primary` when it is one colour, and becomes the text title when it has several colours and the dark part carries the name. Every other logo is drawn exactly as supplied. Refs [app#1830](https://github.com/viptv-org/app/issues/1830).
+
 ## 2026-12-22 — Watch on TV says why pairing failed and finds a TV that moved
 
 [components.md § TV remote](viptv-design-system/components.md#11-tv-remote-phone-watch-on-tv--android-phone-and-tablet), [copy.md § Watch on TV](viptv-design-system/copy.md) and [CORE-003](docs/architecture/SHARED_CORE.md): a refused pairing reads "Can't pair with [TV name]" with the reason and what to do on the TV, and the PIN page claims a PIN only once the TV shows one. **Forget** removes the TV at once and ends the pairing in the background. A paired TV that doesn't answer is looked for once, and its pairing moves to the new address when the pinned certificate answers there. Refs [app#1212](https://github.com/viptv-org/app/issues/1212), [app#1211](https://github.com/viptv-org/app/issues/1211).
