@@ -10,8 +10,7 @@ grace window and start cap below supersede. Also shipped: the
 [fallback](#fallback) with its notices in app `805b7c0f`
 ([app#411](https://github.com/viptv-org/app/issues/411)), the [remembered
 source](#remembered-source) in app `5e4ebbc7`
-([app#419](https://github.com/viptv-org/app/issues/419), on the app's `edge`
-branch) and the [controlled next
+([app#419](https://github.com/viptv-org/app/issues/419)) and the [controlled next
 episode](next-episode-autoplay.md#how-the-next-episode-starts) with its
 last-three-minutes preparation in app `f19e0dc6` and `9e236f52`
 ([app#417](https://github.com/viptv-org/app/issues/417),
@@ -20,8 +19,8 @@ last-three-minutes preparation in app `f19e0dc6` and `9e236f52`
 [grace window](#start) and start cap, the early instant start now at 1.5 s
 after the first eligible row, and Play seeded from the [Details
 preview](#details-preview-seed). Shipped in core `b580b43`, backend `679368c`
-([backend#562](https://github.com/viptv-org/backend/issues/562)) and, on the
-app's `edge` branch, `7ade6d8f`
+([backend#562](https://github.com/viptv-org/backend/issues/562)) and app
+`7ade6d8f`
 ([app#1790](https://github.com/viptv-org/app/issues/1790)): the [original
 language](#original-language) in ranking on the server and on the device.
 Shipped in core `e9f9d3e`, backend `d3940db` and app `676ffdf46`
@@ -31,10 +30,12 @@ core `104971b`, backend `8efc8c7` and app `0c8a5c251`
 ([design#142](https://github.com/viptv-org/design/issues/142)): [provider
 affinity](#provider-affinity). Shipped in core `b81839d`
 ([app#1755](https://github.com/viptv-org/app/issues/1755)): the [can be
-followed](#can-be-followed) key. tv-web sends no device capability, series
-memory or provider affinity. Proposed, not implemented: [racing
-starts](#racing-starts-proposed-not-authorised), from the same owner decision
-of 2026-11-06. The player's opening screen and its progress art are
+followed](#can-be-followed) key. tv-web reports its device capability since
+tv-web `dda8f17`, but sends no series memory, provider affinity or original
+language. Proposed, not implemented: keeping [series memory](#series-memory) on
+the device ([app#1816](https://github.com/viptv-org/app/issues/1816)), and
+[racing starts](#racing-starts-proposed-not-authorised), from the same owner
+decision of 2026-11-06. The player's opening screen and its progress art are
 [components.md §9](../../viptv-design-system/components.md#9-feedback). No
 device evidence is recorded for the shipped parts.
 
@@ -217,8 +218,8 @@ it, a discovery starts exactly one source.
 
 Shipped in app `5e4ebbc7` ([app#419](https://github.com/viptv-org/app/issues/419))
 on both **Default source** values. It stores a choice; it does not rank. The
-ranking order never reads it, and the [series
-memory](#order-each-key-breaks-ties-of-the-previous-one) stays separate from it.
+ranking order never reads it, and the [series memory](#series-memory) stays
+separate from it.
 
 **Stored:** the add-on's `provider_id` and the source's audio languages, never
 the source id or URL, because both expire and are resolved again from a fresh
@@ -270,16 +271,43 @@ first frame leaves the stored provider in place, so the entry follows the source
 that actually played. (The [remembered source](#remembered-source) differs: only
 a manual pick writes it.)
 
-**Read** by ranking as the tie-breaker of key 8: rows from that provider win
+**Read** by ranking as the tie-breaker of key 9: rows from that provider win
 ties within their tier. It cannot lift a row over a better language tier,
-quality cap class, resolution or HDR answer, cannot subvert a hard filter and
-never decides the target on its own. For an episode the series-memory key still
-outranks it. The [remembered source](#remembered-source) start ignores it,
-because it starts the remembered add-on's row.
+quality cap class, resolution, HDR answer or delivery, cannot subvert a hard
+filter and never decides the target on its own. For an episode the series-memory
+key still outranks it. The [remembered source](#remembered-source) start ignores
+it, because it starts the remembered add-on's row.
 
 The shared ranking applies it; clients render the order it returns and never
 recompute the tie-break. A row whose provider is unknown neither wins nor loses
 a tie.
+
+## Series memory
+
+The ranking key is shipped in app `676ffdf46`, which keeps the memory until the
+app closes. Keeping it on the device is proposed
+([app#1816](https://github.com/viptv-org/app/issues/1816)).
+
+**Stored:** the add-on's `provider_id` and binge group of the last episode that
+started. One entry per profile and series, in the device's own store, at most
+100 series and 8,000 characters; the series started longest ago goes first. It
+survives restarts. Every ranking request for an episode carries its series'
+entry, and the server never keeps it.
+
+**Written** by every start of an episode that reaches a presented frame, manual
+or automatic, so a manual pick of another source replaces it. A start from a
+source without a binge group clears the entry: the older one no longer describes
+what the viewer watches. A failed or cancelled start leaves it alone, and so
+does a download that only passes its [language
+check](downloads.md#language-check).
+
+**Cleared** entirely when the viewer signs out (offline too), signs out all
+devices or deletes the account; for one profile when it is removed; and for one
+series when a download from the remembered source turns out to have neither audio
+nor subtitles the profile [understands](#can-be-followed). An expired session or
+a lost connection clears nothing.
+
+**Read** by ranking as key 5, for episodes only.
 
 ## tv-web remembered source (proposed)
 
@@ -336,50 +364,65 @@ other row:
 
 - Camera, telesync, telecine, screener and R5 releases.
 - 3D releases.
+- Debrid rows their provider marks as not cached: they open a "being prepared"
+  clip or nothing, not the title. A row without a cache mark is not filtered.
 - Torrents reporting fewer than 5 seeders. Torrents with an unknown seeder
   count are not filtered.
+- Torrents, and 10-bit H.264, when the account has no playback gateway: the
+  server then has nothing to fetch the one or convert the other. Only the
+  server's ranking applies this; the app's own, for local mode and device-only
+  accounts, does not.
 - Decode class *unsupported* (device reports it cannot decode the video codec,
   profile or resolution). Shipped for the codec; a resolution above the
   device's maximum ranks as *risky*, and the profile is not reported.
 
 ### Order (each key breaks ties of the previous one)
 
-The shipped order is this list, except that delivery (key 10) ranks before
-provider affinity (key 8) and release type (key 9) since core `577d20d`. For a
-device that reports its codecs, delivery is the predicted one since core
-`023313a`: direct, proxied, remuxed, audio transcode, then video transcode or
-torrent.
+This is the shipped order.
 
 1. **Can be followed** (below): a release known to have neither audio nor
    subtitles the profile understands ranks after every other one that passes the
    hard filters.
 2. **Decode class:** supported, unknown, risky. *Risky* is a Dolby Vision
    release without an HDR10/SDR base layer on a device without a Dolby Vision
-   decoder, or a codec the device decodes only in software at this resolution.
+   decoder, 10-bit H.264 (Hi10P), or a codec the device decodes only in software
+   at this resolution. A codec with no hardware decoder at all is risky at every
+   known resolution (proposed,
+   [app#1815](https://github.com/viptv-org/app/issues/1815)).
 3. **Language tier** (below).
 4. **Quality cap class:** within cap, unknown height, over cap. With no profile
    cap the device's maximum decodable height is the cap.
 5. **Series memory:** for an episode, a row from the same add-on binge group as
    the last successfully started episode of this series on this profile ranks
-   first within its tier.
-6. **Resolution:** highest first, within the cap.
+   first within its tier (see [Series memory](#series-memory)).
+6. **Resolution:** highest first within the cap; over the cap, the closest to it
+   first.
 7. **HDR/Dolby Vision preference:** applies only if the profile changed it from
    **No preference**. *Prefer* ranks HDR10, HDR10+, HLG and decodable Dolby
    Vision first; *Avoid* ranks SDR first.
-8. **Provider affinity:** rows from the provider, add-on or debrid service, of
+8. **Delivery:** a row over the bitrate the device reports it can take ranks
+   after the others (only tv-web reports one). Then, for a device that reports
+   its codecs, the way the row is expected to reach the player: direct, proxied,
+   remuxed, audio transcode, then video transcode or torrent. Then direct
+   HTTP(S) (including debrid) before torrents.
+9. **Provider affinity:** rows from the provider, add-on or debrid service, of
    the last start on this profile that reached a presented frame rank first
    within their tier (see [Provider affinity](#provider-affinity)).
-9. **Release type:** WEB-DL and BluRay encodes; WEBRip; unknown; BluRay remux;
-   HDTV, DVD and other rips. Remux sits below because its size makes starts
-   slow; it is not filtered.
-10. **Delivery:** direct HTTP(s) (including debrid) before torrents; among
-    torrents, more seeders first.
-11. Provider order, then arrival order (stable).
+10. **Release type:** WEB-DL and BluRay encodes; WEBRip; unknown; BluRay remux;
+    HDTV, DVD and other rips. Remux sits below because its size makes starts
+    slow; it is not filtered.
+11. **Seeders:** among torrents, more first; an unknown count last.
+12. Provider order, then arrival order (stable).
+
+Delivery sits above affinity and release type because it decides whether and how
+fast a row starts: a row the device plays directly needs no peers and no
+conversion, and a familiar add-on or a better release type is not worth a slower
+or failed start. It sits below language, quality, series memory, resolution and
+HDR, so it only decides between rows that already give the viewer the same
+picture and sound (core `577d20d` and `023313a`).
 
 Owner decision 2026-11-06 ([design#142](https://github.com/viptv-org/design/issues/142))
-puts affinity after the quality, audio and HDR keys and before release type:
-HDR/Dolby Vision preference therefore outranks release type from key 7 on,
-where it used to sit below it.
+puts affinity after the quality, audio and HDR keys and before release type.
 
 ### Language tiers
 
@@ -621,7 +664,9 @@ Shipped in the app ([core#32](https://github.com/viptv-org/core/issues/32)) on
 Android, desktop, iOS and web: the client sends its capabilities with every
 ranking request and the server never guesses them. Android derives them from
 `MediaCodecList` and Media3 decoder queries plus the display's HDR types: per
-codec (AVC, HEVC Main/Main10, AV1, VP9) maximum hardware-decodable height,
+codec (AVC, HEVC Main/Main10, AV1, VP9) maximum hardware-decodable height, or
+that it only has a software decoder (proposed,
+[app#1815](https://github.com/viptv-org/app/issues/1815)),
 Dolby Vision decoder presence, display HDR types, and audio decode/passthrough
 for AC-3, E-AC-3, TrueHD and DTS. Each answer is *supported*, *unsupported* or
 *unknown*. Platforms without a reliable query report *unknown*. Emulators report
@@ -809,12 +854,14 @@ preparation has its own timers in
     preference. The first eligible row arrives at 1 s and the last provider
     answers at 40 s; the best eligible row starts at 6 s and the picker never
     waits for that provider.
-32. Provider affinity: two 1080p direct WEB-DLs tie on every key above release
-    type, one from the add-on of the last start that reached a presented frame
-    and one from a second add-on. The affinity row comes first and carries the
-    marker. A 1080p remux from that provider still ranks below a WEB-DL from
-    another add-on, and for an episode a row from the series-memory add-on still
-    ranks above it.
+32. Provider affinity: two 1080p direct WEB-DLs tie on every key above it, one
+    from the add-on of the last start that reached a presented frame and one from
+    a second add-on. The affinity row comes first and carries the marker. A
+    1080p BluRay remux from that provider, delivered the same way, also ranks
+    above the second add-on's WEB-DL, because affinity outranks release type. A 1080p torrent from that provider
+    ranks below the second add-on's direct WEB-DL, because delivery outranks
+    affinity, and for an episode a row from the series-memory add-on still ranks
+    above all of them.
 33. Provider affinity is written by an automatic start that presents a frame
     and not by one that fails, is cancelled or never decodes: after the failure
     the stored provider is the one that last played.
@@ -838,6 +885,15 @@ preparation has its own timers in
     from the preview's first eligible row. Once the preview has settled, Play
     starts the best row at once without a second discovery. On **Always ask**
     the picker opens with the preview's rows and nothing starts.
+38. Hard filters: a debrid row marked as not cached, and on an account without a
+    playback gateway every torrent, are listed under `All sources` after every
+    other row and never start by themselves. When nothing else arrives, no header
+    shows and nothing starts (scenario 18).
+39. Series memory across restarts: episode 1 plays from binge group G and the app
+    is closed and opened again. For episode 2 a G row ranks first within its
+    language tier and quality cap class. Episode 2 then plays from a source
+    without a binge group: for episode 3 no row gets this advantage. After
+    signing out and in again, or on another profile, there is no entry either.
 
 ## Open items
 
@@ -849,8 +905,5 @@ preparation has its own timers in
 - A prepared successor can hand off a source outside the remembered audio while
   the same next episode taken without a preparation opens the picker
   ([app#475](https://github.com/viptv-org/app/issues/475)).
-- Series memory storage: the app keeps it in memory, so closing the app forgets
-  it. Undecided: server-side per profile and series, reset by a manual pick of a
-  different source, or per device.
 - Whether the playback gateway can remux/convert an undecodable source instead
   of ranking it down (not investigated).
