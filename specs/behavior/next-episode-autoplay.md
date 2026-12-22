@@ -11,8 +11,7 @@ The start of the next episode is app `f19e0dc6`
 ([app#417](https://github.com/viptv-org/app/issues/417)), its last-three-minutes
 preparation app `9e236f52`
 ([app#420](https://github.com/viptv-org/app/issues/420)) and the remembered
-source choice app `5e4ebbc7` ([app#419](https://github.com/viptv-org/app/issues/419),
-on the app's `edge` branch).
+source choice app `5e4ebbc7` ([app#419](https://github.com/viptv-org/app/issues/419)).
 The owner decided after implementation, so this contract records what
 shipped rather than leading it. The evidence is desktop UI tests that
 drive the countdown with a test clock. No device evidence is recorded yet.
