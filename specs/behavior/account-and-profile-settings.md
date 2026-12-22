@@ -222,7 +222,10 @@ it, and a group with no rows on a platform is left out together with its label.
   session can approve it: the TV shows a code, and a phone, computer or the web
   dashboard approves it.
 - **About & Help** holds **About** (About VIPTV: version, updates, credits and
-  licences) and **Help**. Both exist without a server and need no account.
+  licences) and **Help**. About opens with the title **VIPTV** and the build's
+  version line under it, `Version {version}` or `Development build` when the
+  build has none ([AND-APP-UPDATE-001](app-updates.md#settings--about-viptv));
+  both pages exist without a server and need no account.
 
 Local mode (no server) keeps the same shell and order. Profile and Playback rows
 that need a server are absent rather than disabled, Account holds **Add a
