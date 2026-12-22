@@ -121,7 +121,7 @@ and restarts the idle deadline. A new featured identity restarts the artwork
 effect, even if its image URL is shared; unrelated metadata changes do not reload
 artwork. Reduced motion keeps artwork at 100%, disables automatic cycling and
 shows a static indicator. Auto-cycling must never request viewing intent, sources
-or playback. Source: owner request tv-web#162, implemented in tv-web `b390337`.
+or playback.
 
 Cancel obsolete image loads/timers on navigation or profile retirement. Use
 bounded renderer state for animation; do not accumulate a shader-cache entry
