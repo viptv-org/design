@@ -342,8 +342,9 @@ write got and what happens next.
 
 | State | Title | Body | Progress | Line under the bar | Actions |
 |---|---|---|---|---|---|
-| The APK is written into Android's installer session | **`Updating VIPTV to {version}…`** | `Writing the update. Android asks you to confirm before it installs.` | Determinate bar and **`{N}%`** | `VIPTV restarts by itself when the update is installed.` | none |
-| The session is committed and Android shows its confirmation, or is already replacing the process | **`Updating VIPTV to {version}…`** | `Confirm the update in the dialog Android is showing.` | Indeterminate bar, no percent | same restart line | none |
+| The APK is written into Android's installer session | **`Updating VIPTV to {version}…`** | `Writing the update.` | Determinate bar and **`{N}%`** | `VIPTV restarts by itself when the update is installed.` | none |
+| The session is committed and Android has not asked for confirmation; it is installing silently or preparing to replace the process | **`Updating VIPTV to {version}…`** | `Installing the update.` | Indeterminate bar, no percent | same restart line | none |
+| Android asked for confirmation (`STATUS_PENDING_USER_ACTION`) and its dialog is up | **`Updating VIPTV to {version}…`** | `Confirm the update in the dialog Android is showing.` | Indeterminate bar, no percent | same restart line | none |
 | Android needs "Install unknown apps" | **`Allow updates`** | `Allow VIPTV to install apps in the screen that opens, then come back to finish the update.` | none | `The update continues by itself when you come back.` | **`Open settings`** · **`Later`** |
 | The same permission step where the device has no such setting screen (some Fire TV models) | **`Allow updates`** | `On Fire TV, open Settings › My Fire TV › Developer options › Install unknown apps, turn on VIPTV, then come back.` | none | same line | **`Try again`** · **`Later`** |
 | TV, once: VIPTV can't reopen itself and the device has the "Display over other apps" screen | **`Let VIPTV reopen after updates`** | `In the screen that opens, find VIPTV and turn it on, then come back. VIPTV then opens by itself after each update.` | none | `The update continues when you come back.` | **`Open settings`** · **`Skip`** |
@@ -355,11 +356,13 @@ write got and what happens next.
   is installed. Open it again from the notification or your apps.` on phones
   and tablets and `VIPTV closes when the update is installed. Open it again
   from your apps.` on TV, instead of the restart line.
-- Neither the writing nor the confirming state offers an action: the system
-  installer owns the decision at that point.
+- The writing, installing and confirming states offer no action: the system
+  installer owns the decision once the session is committed. The confirmation
+  line appears only after Android asks for its dialog, never on the silent
+  install path.
 - The layout has no other text: no step counter, no download speed, no
   remaining time, no cancel action. There is no empty or disabled state: the
-  screen is either writing, confirming, or asking for a permission.
+  screen is either writing, installing, confirming, or asking for a permission.
 
 ### Progress
 
@@ -370,7 +373,7 @@ download, whose progress the prompt showed.
 - The percent is the rounded-down fraction of the APK's size, so it starts at
   `0%`, moves in chunk-sized jumps and reaches `100%` as the write ends.
 - As soon as the session is committed the percent disappears and the bar
-  becomes indeterminate, because Android's confirmation and the process
+  becomes indeterminate, because Android's install, confirmation and process
   replacement are no longer measurable.
 - A feed with no usable size (`size` 0) shows the indeterminate bar from the
   start and never shows a percent.
@@ -565,9 +568,11 @@ download, verification and Updating screen. What differs:
    with a TV remote (D-pad, OK, Back) on Android TV and Fire TV.
 8. **AND-APP-UPDATE-08:** choosing `Install` on a 390-wide phone covers the page
    with the Updating screen: `Updating VIPTV to 0.1.1301+a1b2c3d…`,
-   `Writing the update. Android asks you to confirm before it installs.`, a
-   determinate bar with `{N}%` and
-   `VIPTV restarts by itself when the update is installed.` The `Update ready`
+   `Writing the update.`, a determinate bar with `{N}%` and
+   `VIPTV restarts by itself when the update is installed.` Once the session is
+   committed the body reads `Installing the update.` and the bar is
+   indeterminate; it does not read `Confirm the update in the dialog Android is
+   showing.` until Android asks for its confirmation. The `Update ready`
    prompt is gone, and a tap where the page's controls were does nothing.
 9. **AND-APP-UPDATE-09:** the same press on 1920-wide Android TV covers the page
    with the same screen; D-pad presses move nothing, and Back does nothing while
