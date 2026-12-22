@@ -182,14 +182,16 @@ version and the update part are:
   TV shows the same value as the trailing value of its **Version** row.
 - **Phone, tablet, desktop, web and iOS:** the status line, while
   downloading a progress bar (max 420 wide, 6 tall, `color.accent.default` on
-  `color.surface.2`), then the last-check line, then one action:
+  `color.surface.2`), then the last-check line once a check has run, then one
+  action:
   **`Download update`** or **`Install update`** (filled) when a build is offered
   or ready, **`Cancel download`** (outlined) while it downloads, otherwise
   **`Check for updates`** (outlined). The action is disabled while a check or
   an install runs.
 - **TV:** one row whose label is that action, whose subtitle is the status line
-  and whose trailing value is the last-check line. Activating the row runs the
-  action. The **Version** row opens the Build panel, which reads `Updates come
+  and whose trailing value is the last-check line once a check has run.
+  Activating the row runs the action. The **Version** row opens the Build
+  panel, which reads `Updates come
   from the server you are signed in to. VIPTV checks when you open the app or
   come back to it, never while you watch. When a new build is out it asks first
   and downloads it only after you choose Update.`
@@ -219,7 +221,7 @@ The last-check line under the status:
 
 | Elapsed since the last check that reached the feed | Line |
 |---|---|
-| None | `Not checked yet` |
+| None | absent: the status line reads `Not checked yet` |
 | Under a minute | `Checked just now` |
 | Under an hour | `Checked {n} min ago` |
 | Under 48 hours | `Checked {n} h ago` |
@@ -227,8 +229,8 @@ The last-check line under the status:
 
 Choosing the action always follows the status: it downloads only an offered
 build, cancels only a running download, installs only a downloaded build, and
-otherwise checks. Before the first check the status line and
-the last-check line both read `Not checked yet`.
+otherwise checks. Before the first check only the status line reads
+`Not checked yet`; the last-check line is absent, so it appears once.
 
 ## Update flow
 
