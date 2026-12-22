@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — Watch on TV says why pairing failed and finds a TV that moved
+
+[components.md § TV remote](viptv-design-system/components.md#11-tv-remote-phone-watch-on-tv--android-phone-and-tablet), [copy.md § Watch on TV](viptv-design-system/copy.md) and [CORE-003](docs/architecture/SHARED_CORE.md): a refused pairing reads "Can't pair with [TV name]" with the reason and what to do on the TV, and the PIN page claims a PIN only once the TV shows one. **Forget** removes the TV at once and ends the pairing in the background. A paired TV that doesn't answer is looked for once, and its pairing moves to the new address when the pinned certificate answers there. Refs [app#1212](https://github.com/viptv-org/app/issues/1212), [app#1211](https://github.com/viptv-org/app/issues/1211).
+
 ## 2026-12-22 — Delivery in the ranking order, startup retries, one licence list, focus size
 
 - [Best match § Order](specs/behavior/source-best-match.md#order-each-key-breaks-ties-of-the-previous-one): the list is the shipped order. Delivery is key 8, above provider affinity and release type, because it decides whether and how fast a row starts. Two hard filters were missing: debrid rows marked as not cached, and torrents on an account without a playback gateway. Scenario 32 follows [design#142](https://github.com/viptv-org/design/issues/142): the affinity provider's BluRay remux ranks above another add-on’s WEB-DL when both are delivered the same way.

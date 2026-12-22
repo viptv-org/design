@@ -615,10 +615,15 @@ starts from until it ships (`components.md` §11). A TV signs in with
 - Choose your TV: "Looking for Vizio TVs on your Wi‑Fi…" · "Don't see your TV?" / "Turn the TV on, then check it's on the same Wi‑Fi as this phone. It can take a few seconds to show up." · **Enter IP address**.
 - Permission off: "VIPTV can't look for TVs" / "Local network access is off for VIPTV. Turn it on in your phone's settings, then come back here." · **Open phone settings** (Manual IP entry does not bypass a network permission denial).
 - IP entry: "Enter your TV's IP address" / "Find it on the TV under Settings › Network." · **Connect** · **Cancel**.
-- PIN: "Enter the PIN on your TV" / "[TV name] is showing a 4-digit PIN." · "Pairs as soon as all 4 digits are in." · **New PIN** · **Cancel**.
+- PIN: "Enter the PIN on your TV" / "Connecting to [TV name]…" until the TV accepts the request, then "[TV name] is showing a 4-digit PIN." · "Pairs as soon as all 4 digits are in." · **New PIN** · **Cancel**. A wrong PIN reads "Incorrect PIN. Try again."
+- Pairing failed: "Can't pair with [TV name]" with one reason, **Try again** and **Cancel**:
+  - Too many paired devices: "[TV name] can't pair another device. On the TV, open Menu › System › Mobile Devices and remove one, then try again."
+  - Another PIN is open, or too many wrong PINs: "[TV name] isn't taking a PIN right now. Close any PIN on the TV, wait a minute, then try again."
+  - Any other refusal: "[TV name] didn't pair. Turn the TV off and on, then try again."
+  - No answer: "Can't reach [TV name]. Check the TV is on the same Wi‑Fi and try again."
 - Connected: "Connected to [TV name]" / "You can control it from this phone now." · Remote button: "Shows at the top of Home, Live and My List." · **Open the remote** · **Done**.
 - One-time tip: "Your TV remote" / "It stays up here on Home, Live and My List. Turn it off in Settings › Watch on TV." · **Got it**.
-- Remote: "Connected · [IP]" · "Not reachable" · **Open VIPTV on TV** · Buttons / Swipe · "Swipe to move · Tap for OK" · Back · Play · Pause · Volume. Offline: "Can't reach [TV name]" / "Turn the TV on and check it's on the same Wi‑Fi as this phone." · **Try again** · **Pair again**.
+- Remote: "Connected · [IP]" · "Not reachable" · **Open VIPTV on TV** · Buttons / Swipe · "Swipe to move · Tap for OK" · Back · Play · Pause · Volume. Offline: "Can't reach [TV name]" / "Turn the TV on and check it's on the same Wi‑Fi as this phone." · **Try again** · **Pair again**. While it looks for a TV that didn't answer: "Looking for [TV name]…" / "It didn't answer at its last address. Checking your Wi‑Fi for it." · **Try again** (disabled) · **Pair again**.
 - Settings: Remote button ("At the top of Home, Live and My List") · Vibrate on press · Keep screen on ("While the remote is open") · Change TV ("Pair a different Vizio TV") · Forget this TV ("Turns off Watch on TV").
 - Forget: "Forget [TV name]?" / "The remote button goes away. You can set up a TV again at any time." · **Forget TV** (danger) · **Cancel**.
 
