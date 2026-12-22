@@ -100,6 +100,20 @@ from its release group only when no other source is left.
 Where the format allows it, the tracks are read from the start of the remote
 file first, so a failing source is skipped before it is downloaded.
 
+A subtitle add-on that fails or answers late has not answered yet; it never
+counts as "no subtitles":
+
+- No source is skipped because of it, and the file is saved as usual.
+- A saved file that passes without it is not held up. For any other file, the
+  add-ons that did not answer are asked again after 5, 15 and 30 seconds. Until
+  then the file shows no message and is not replaced; other downloads go on.
+- After about a minute the file is judged as if the add-on had no subtitles.
+  The wait counts once per download: its replacements are judged after one
+  request each.
+- The add-on is asked again when the app starts, when the connection returns
+  and when the profile changes. Subtitles that arrive then are saved, the
+  message goes, and a replacement still on its way is ended and deleted.
+
 ## Download-mode source list
 
 The source picker serves downloads in the same drawer, sheet and panel geometry
@@ -259,10 +273,28 @@ shared anchored popover menu (`components.md` §8) with the profile header
 ## Smart downloads
 
 Setting **Smart downloads**: Off (default), 1, 3, 5. With N on, for a series
-the profile is watching, finishing an episode queues the next N released
-episodes that are not downloaded and starts the watched-downloads expiry of
-the finished one. The next unwatched downloaded episode of such a series is
-protected from eviction.
+the profile is watching, the anchor is the last finished episode; it moves
+only when an episode is finished, including on another device. The window is
+the first N aired, unwatched, regular episodes after the anchor, downloaded
+ones included. Finishing an episode queues the episodes in the window that
+have no download and starts the watched-downloads expiry of the finished one.
+When the window is not full, the next upcoming episode's air time is
+remembered with the profile; at the next app opening or refresh after that
+time the series is read again and a newly aired episode in the window is
+queued. A re-check only queues episodes that aired after the air time was
+remembered, so an episode the viewer deleted from Downloads is not brought
+back. The next unwatched downloaded episode of such a series is protected
+from eviction.
+
+Turning Smart downloads off, removing the series from Continue Watching
+(Undo restores it), or deleting all downloads of the series on the Downloads
+page drops the remembered air time; deleting one episode does not.
+
+A smart download whose episode aired less than 3 days ago is not Failed when
+no source is found: it stays Queued and checks again after 1 h, then 3 h,
+then every 6 h, persisted across app restarts, and becomes Failed with the
+usual text once 3 days have passed. A download the viewer started by hand
+still fails at once.
 
 ## Storage limit
 
@@ -403,3 +435,7 @@ A failed row offers **Try again** and **Remove**.
     first stays with `No English subtitles`.
 19. The same file picked by hand stays, with `No English subtitles`. A file
     whose subtitle track has no language shows no message.
+20. The file of 18, with a subtitle add-on that does not answer, shows no
+    message for about a minute while the next download runs, then counts as
+    failing. When the add-on answers after the next app start with English
+    subtitles, they are saved, the message goes and the file is not replaced.

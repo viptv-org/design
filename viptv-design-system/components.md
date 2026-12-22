@@ -153,7 +153,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Phone title source-summary row (AND-043):** on the phone title page a full-width 58 dp row under the primary Play/Resume action summarizes the exact Play/Resume target's sources and keeps its 58 dp height in every state. It is one tap target with the accessible name **Choose source**; activating it opens the source picker and never starts playback. With a best source it draws an outlined quality badge (17 dp tall, 1 dp border at 0.5 alpha, 4 dp radius, bold 10 sp text) reading the best source's quality, or **Auto** when it has none, then **`[provider] · [N sources]`** (**`1 source`** singular) in 13 sp / 18 sp secondary text and a trailing 16 dp chevron in tertiary. Before a source arrives it shows the chevron beside two layout-matching skeleton blocks (38 × 17 dp badge and 142 × 14 dp text). A settled discovery with no rows reads **No sources found**; a failed or timed-out discovery with no rows reads **Sources unavailable**. Both stay actionable and open a fresh picker attempt. A failure after partial rows keeps those rows and their summary. Only safe display facts are exposed — no stream URLs, headers or tokens — and a title that issues no discovery (a series without an available episode, a live channel) keeps the skeleton. See [AND-043](../docs/platforms/ANDROID_DESIGN.md#and-043--title-source-summary-and-episode-watching-marker-2026-10-02).
 - **Hover (D):** art dims to 0.38, an accent play disc appears, and an inset 2 px off-white ring is drawn (inset, so the card's clipping never cuts it). The scrim, ring and disc fade in and out over 120 ms (`motion.response`); the card does not scale, lift or move.
 - **Press (P, tablet, D):** the art frame scales to 0.98 (`motion.pressed-scale-card`) under the press and returns on release; the caption and the card's slot in the grid never move. A press that becomes a scroll returns the scale and does not activate.
-- **Focus (D):** the keyboard ring outside the tile. **Focus (T):** a 4 px white ring without scale; the caption brightens.
+- **Focus (D):** the keyboard ring outside the tile. **Focus (T):** a 4 px white ring and a lift: a shadow and a 1.03 scale drawn on the art's own layer, so the layout never moves; a card wider than 640 dp lifts without scaling. The caption brightens.
 - **TV captions:** every TV catalog card (Home shelves, Movies/Series/Anime, My List, More Like This, Continue Watching) always carries its caption under the art: 14 art-to-caption, title 24/29 semibold on one line with an ellipsis, meta 20/26 `text.secondary` on one line, in a 76 box. Unfocused titles are `text.body`; focus brightens the title to `text.primary` and changes nothing else, so card bounds are identical in both states. A focused title too long for its line marquees after 1.2 s unless reduced motion is on. Above font scale 1.3 the meta line is dropped and the box stays 76. A landscape logo is decoration on the art; the text title still draws under it. This matches the below-art captions on native Roku ([ROKU_DESIGN.md](../docs/platforms/ROKU_DESIGN.md)) and tv-web ([TV_POLISH.md](../docs/platforms/TV_POLISH.md)).
 - **TV Details title and pinned rows ([TV-DETAILS-001](../specs/behavior/tv-details.md)):** the TV hero keeps the title logo as decoration and draws the title as text under it — 36/44 bold, up to two lines with an ellipsis, `text.primary`, in the 800 × scale column — with a 12 × scale gap and a top spacer 56 × scale shorter so a one-line title keeps the actions at their 1× height; a title without a logo keeps its 52/60 bold text in the logo slot. A focused/pinned Episodes or More Like This row shows the page title in one shared 154 × scale header (96 × scale side and 56 × scale top insets, 36/44 bold, up to two lines with an ellipsis); pinned More Like This is at least the viewport height minus 96 × scale. TV hero Save and Restart always show their labels beside the icon — **Add to My List** / **Remove from My List** (pending **Saving…**) and **Play from the beginning** — at 24/30 bold with a 12 × scale icon gap; focus changes only the colours.
 - **TV names read in full:** a single-line name that does not fit scrolls (marquee) while its element is focused, so it is never left as an ellipsis, and stays still under reduced motion. A non-focusable surface, such as the channel banner, scrolls while shown. Shared guide cells, preview panels and search cards on desktop and web use the same rule.
@@ -338,12 +338,25 @@ and name the parts that remain proposed.
   this phone.", a **Try again** text button), and every control drops to
   opacity 0.4. Only transport, HTTP-status and authentication failures take the
   TV offline; a single rejected command does not.
+- **TV at a new address:** when the paired TV doesn't answer, the remote
+  searches the local network once in the background and the card reads "Looking
+  for [TV name]…" with a progress ring. **Try again** stays in its place, dimmed
+  and disabled, until the search ends, so no button moves. A TV counts as
+  the paired one only when it presents the pinned certificate, never by name.
+  The pairing, its token and its pin then move to the new address and the remote
+  connects without a new PIN. When the search finds nothing the card goes back to
+  "Can't reach [TV name]"; **Try again** checks the address and searches again.
 - **Pairing PIN:** 4 boxes 64 × 72 (radius 18). It pairs automatically when the
   4th digit goes in, so there's no confirm button. **New PIN** starts a fresh
   challenge and **Cancel** leaves it. The page shows no certificate fingerprint:
   the app pins the TV's certificate on first pairing, and the TV displays
   nothing to compare a fingerprint with, so the four-digit PIN is the only
-  pairing proof.
+  pairing proof. The page says that a PIN is showing only once the TV accepted
+  the request. When the TV refuses, "Can't pair with [TV name]" replaces the
+  title and one line says why and what to do on the TV (copy.md).
+- **Forget:** the TV leaves the list in the same frame and its token and pin are
+  cleared at once, whether or not the TV is on. The pairing on the TV is ended in
+  the background, with no message when the TV doesn't answer.
 - **Watch on TV settings (still proposed):** a TV card (name, status, "Open the
   remote"), then Remote (Remote button, Vibrate on press, Keep screen on) and
   TV (Change TV; Forget this TV, danger). Forgetting the TV turns the feature

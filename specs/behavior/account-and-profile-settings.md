@@ -222,7 +222,7 @@ it, and a group with no rows on a platform is left out together with its label.
   session can approve it: the TV shows a code, and a phone, computer or the web
   dashboard approves it.
 - **About & Help** holds **About** (About VIPTV: version, updates, credits and
-  licences) and **Help**. About opens with the title **VIPTV** and the build's
+  [open-source licences](#open-source-licences)) and **Help**. About opens with the title **VIPTV** and the build's
   version line under it, `Version {version}` or `Development build` when the
   build has none ([AND-APP-UPDATE-001](app-updates.md#settings--about-viptv));
   both pages exist without a server and need no account.
@@ -231,6 +231,40 @@ Local mode (no server) keeps the same shell and order. Profile and Playback rows
 that need a server are absent rather than disabled, Account holds **Add a
 device** and **Sign out**, whose row reads **Change connection** in local mode,
 and This device and About & Help keep their rows.
+
+### Open-source licences
+
+Proposed ([design#251](https://github.com/viptv-org/design/issues/251)). About has
+one entry for every licence and notice, **Open-source licences**, on every
+platform. It replaces the app's separate font, licence and third-party lists.
+
+- **Contents:** one row per bundled work, reading `[name] — [licence]` with its
+  source address under it. VIPTV itself is first, then the fonts and photography,
+  then the native libraries in alphabetical order. A build lists what it bundles
+  and nothing else:
+
+| Build | Rows |
+|---|---|
+| Every build | VIPTV application (GNU GPL v2) · Onest and Bricolage Grotesque (SIL Open Font License 1.1) · Live sport photography (CC0) |
+| Android and Android TV | Expat · FFmpeg audio decoders with the Media3 extension (GNU LGPL v2.1 or later, Apache License 2.0) · Fontconfig · FreeType · FriBidi · HarfBuzz · libass · libass-android · libunibreak |
+| Desktop | mpv and FFmpeg with their version, and each library packaged beside them (libass, HarfBuzz, libplacebo, dav1d and the rest of that build's manifest) |
+
+- **Full text:** activating a row opens the whole licence text, on TV too. The
+  text ships inside the app, so it opens without a network or a server.
+- **Phone, tablet, desktop, web:** the entry opens a list; a row opens a dialog
+  titled with the work's name, with the text selectable and scrolling and
+  **Close**.
+- **TV:** the row opens a panel with the list, first row focused. OK opens the
+  text in the same panel; Up and Down scroll it by most of a screen, held keys
+  repeat. Back returns to the list with focus on the row that opened it, and Back
+  again returns to **Open-source licences** in Settings.
+- **Failure:** a text that cannot be read shows **The packaged notice could not be
+  opened.** in its place; the other rows still open.
+
+Acceptance: on each platform **Open-source licences** is the only licence entry
+in About; every row opens its full text offline; a desktop build lists mpv; on TV
+the last line of the GNU GPL can be reached with the D-pad and Back restores focus
+to the row.
 
 ## Settings shell per platform
 

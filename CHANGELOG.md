@@ -4,6 +4,18 @@
 
 [components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles): title logo art too dark to read on `bg` is drawn in `text.primary` when it is one colour, and becomes the text title when it has several colours and the dark part carries the name. Every other logo is drawn exactly as supplied. Refs [app#1830](https://github.com/viptv-org/app/issues/1830).
 
+## 2026-12-22 — Watch on TV says why pairing failed and finds a TV that moved
+
+[components.md § TV remote](viptv-design-system/components.md#11-tv-remote-phone-watch-on-tv--android-phone-and-tablet), [copy.md § Watch on TV](viptv-design-system/copy.md) and [CORE-003](docs/architecture/SHARED_CORE.md): a refused pairing reads "Can't pair with [TV name]" with the reason and what to do on the TV, and the PIN page claims a PIN only once the TV shows one. **Forget** removes the TV at once and ends the pairing in the background. A paired TV that doesn't answer is looked for once, and its pairing moves to the new address when the pinned certificate answers there. Refs [app#1212](https://github.com/viptv-org/app/issues/1212), [app#1211](https://github.com/viptv-org/app/issues/1211).
+
+## 2026-12-22 — Delivery in the ranking order, startup retries, one licence list, focus size
+
+- [Best match § Order](specs/behavior/source-best-match.md#order-each-key-breaks-ties-of-the-previous-one): the list is the shipped order. Delivery is key 8, above provider affinity and release type, because it decides whether and how fast a row starts. Two hard filters were missing: debrid rows marked as not cached, and torrents on an account without a playback gateway. Scenario 32 follows [design#142](https://github.com/viptv-org/design/issues/142): the affinity provider's BluRay remux ranks above another add-on’s WEB-DL when both are delivered the same way.
+- [Best match § Series memory](specs/behavior/source-best-match.md#series-memory) (proposed): kept on the device per profile and series, bounded, cleared by signing out or removing the profile. Refs [app#1816](https://github.com/viptv-org/app/issues/1816).
+- [STARTUP-RECOVERY-001](specs/behavior/startup-recovery.md) and [copy.md § Startup screen](viptv-design-system/copy.md#startup-screen): an unreachable server keeps the startup screen, with the reason, **Try again** and **Change connection**; only the browser uses its sign-in form. Every client with a startup screen keeps retrying by itself. Refs [app#1814](https://github.com/viptv-org/app/issues/1814).
+- [Settings § Open-source licences](specs/behavior/account-and-profile-settings.md#open-source-licences) (proposed): one entry with that name on every platform, each row opening its full text, TV included; desktop lists its mpv and FFmpeg.
+- [CmpTv2](viptv-design-system/reference/components/CmpTv2.webp), [components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles) and [decisions.md](viptv-design-system/decisions.md): focused profile and avatar tiles keep their size; only an image card lifts.
+
 ## 2026-12-22 — Subtitles without a box always have a black outline
 
 [PLAY-TRACKS-001 § Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look), [components.md § Player](viptv-design-system/components.md) and [copy.md](viptv-design-system/copy.md): Background **None** is text with an even black outline, 5 % of the text size on each side, on every platform; **Box** is a box and no outline. The TV Settings page offers **None** and **Box** only, and the Settings previews draw what the player draws. Refs [app#1754](https://github.com/viptv-org/app/issues/1754).
