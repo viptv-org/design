@@ -339,7 +339,8 @@ and name the parts that remain proposed.
   TV offline; a single rejected command does not.
 - **TV at a new address:** when the paired TV doesn't answer, the remote
   searches the local network once in the background and the card reads "Looking
-  for [TV name]…" with a progress ring in place of **Try again**. A TV counts as
+  for [TV name]…" with a progress ring. **Try again** stays in its place, dimmed
+  and disabled, until the search ends, so no button moves. A TV counts as
   the paired one only when it presents the pinned certificate, never by name.
   The pairing, its token and its pin then move to the new address and the remote
   connects without a new PIN. When the search finds nothing the card goes back to

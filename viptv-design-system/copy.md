@@ -622,7 +622,7 @@ starts from until it ships (`components.md` §11). A TV signs in with
   - No answer: "Can't reach [TV name]. Check the TV is on the same Wi‑Fi and try again."
 - Connected: "Connected to [TV name]" / "You can control it from this phone now." · Remote button: "Shows at the top of Home, Live and My List." · **Open the remote** · **Done**.
 - One-time tip: "Your TV remote" / "It stays up here on Home, Live and My List. Turn it off in Settings › Watch on TV." · **Got it**.
-- Remote: "Connected · [IP]" · "Not reachable" · **Open VIPTV on TV** · Buttons / Swipe · "Swipe to move · Tap for OK" · Back · Play · Pause · Volume. Offline: "Can't reach [TV name]" / "Turn the TV on and check it's on the same Wi‑Fi as this phone." · **Try again** · **Pair again**. While it looks for a TV that didn't answer: "Looking for [TV name]…" / "It didn't answer at its last address. Checking your Wi‑Fi for it." · **Pair again**.
+- Remote: "Connected · [IP]" · "Not reachable" · **Open VIPTV on TV** · Buttons / Swipe · "Swipe to move · Tap for OK" · Back · Play · Pause · Volume. Offline: "Can't reach [TV name]" / "Turn the TV on and check it's on the same Wi‑Fi as this phone." · **Try again** · **Pair again**. While it looks for a TV that didn't answer: "Looking for [TV name]…" / "It didn't answer at its last address. Checking your Wi‑Fi for it." · **Try again** (disabled) · **Pair again**.
 - Settings: Remote button ("At the top of Home, Live and My List") · Vibrate on press · Keep screen on ("While the remote is open") · Change TV ("Pair a different Vizio TV") · Forget this TV ("Turns off Watch on TV").
 - Forget: "Forget [TV name]?" / "The remote button goes away. You can set up a TV again at any time." · **Forget TV** (danger) · **Cancel**.
 
