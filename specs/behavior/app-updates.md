@@ -168,11 +168,18 @@ screens.
 
 ## Settings › About VIPTV
 
-About is a page on phone and tablet and a row list on TV; the rest of it is owned
-by [account-and-profile-settings.md](account-and-profile-settings.md). The update
-part is:
+About is a page on phone, tablet, desktop, web and iOS, and a row list on TV; the
+rest of it is owned by
+[account-and-profile-settings.md](account-and-profile-settings.md). The build
+version and the update part are:
 
-- **Phone and tablet:** under `Version {version}` the status line, while
+- **Every layout** shows the build's version once. Phone, tablet, desktop, web
+  and iOS draw it as the first line under the title **VIPTV**, in the same
+  secondary line style as the page's other notes and selectable so it can be
+  copied into a bug report: `Version {version}`, or `Development build` when the
+  build carries no version. The update lines below it never repeat the version.
+  TV shows the same value as the trailing value of its **Version** row.
+- **Phone, tablet, desktop, web and iOS:** the status line, while
   downloading a progress bar (max 420 wide, 6 tall, `color.accent.default` on
   `color.surface.2`), then the last-check line, then one action:
   **`Download update`** or **`Install update`** (filled) when a build is offered
@@ -186,8 +193,10 @@ part is:
   come back to it, never while you watch. When a new build is out it asks first
   and downloads it only after you choose Update.`
 - A build with updates off (the QA torrent build) shows no update line and no
-  action; its Build panel reads `Experimental native build. There is no update
-  check in this build: updates are installed with a new build.`
+  action but keeps the version line; its Build panel reads `Experimental native
+  build. There is no update check in this build: updates are installed with a
+  new build.` The web build, whose page has no updater, shows only the version
+  line and the page's notes.
 
 | State | Status line | Action |
 |---|---|---|
@@ -464,11 +473,12 @@ it: they do not install themselves.
 
 ## Acceptance
 
-1. **AND-APP-UPDATE-01:** an Android build with updates on shows `Version
-   {version_name}`, a status line and one update action in About; a build with
-   updates off (the QA torrent build) shows none of them, and its TV Build panel
-   reads `Experimental native build. There is no update check in this build:
-   updates are installed with a new build.`
+1. **AND-APP-UPDATE-01:** an Android build with updates on shows the version
+   line `Version {version}`, a status line and one update action in About; a
+   build with updates off (the QA torrent build) shows the version line and no
+   update lines or action, and its TV Build panel reads `Experimental native
+   build. There is no update check in this build: updates are installed with a
+   new build.`
 2. **AND-APP-UPDATE-02:** a signed-in build whose feed names a higher
    `version_code` requests only `update.json`, then shows **`Update
    available`** with `VIPTV {version} is available. The download is {size}.`
@@ -575,3 +585,8 @@ it: they do not install themselves.
     the step again; Back puts the version off and asks again next time. A
     phone, Android 9 and older, a TV that already allows it and a Fire TV
     without the screen never see it, and it never shows over the player.
+21. **AND-APP-UPDATE-21:** About shows the build's version once on every
+    layout, selectable: phone, tablet, desktop, web and iOS draw
+    `Version {version}` under the title **VIPTV** and never repeat it in the
+    update lines; a build with no version reads `Development build` there. TV
+    draws the same value as the trailing value of its **Version** row.
