@@ -78,17 +78,24 @@ be read, is unknown and passes.
 
 - **Chosen by Best match:** a failing download is replaced by the next source,
   at most twice and with at most 5 GB of replacements in total. The first file
-  stays playable until a replacement passes; a replacement that also fails is
-  deleted. When none passes, the first file stays.
-- **Picked by the viewer:** never replaced.
+  stays playable until a replacement passes, and is not swapped while it plays;
+  a replacement that also fails is deleted. When none passes, the first file
+  stays. A replacement never removes another download to make room; without
+  space it is given up.
+- **Picked by the viewer:** never replaced. Further episodes downloaded from a
+  release the viewer picked count as picked while that release serves them.
 - **Saved before this check:** never replaced or deleted.
 
 A failing file that stays shows `No [English] subtitles` in danger, under the
 source line on its Downloads page row and under the title in **Download
-details**. It plays as before, and **Change source** offers another. The line
-goes once the file passes, for example when add-on subtitles arrive. A release
-that failed is not remembered for later episodes and is not picked again for the
-same title.
+details**. While a replacement is on its way, both read
+`No [English] subtitles. Trying another source.` The file plays as before, and
+**Change source** offers another. The line goes once the file passes, for
+example when add-on subtitles arrive.
+
+A release that failed is not remembered for later episodes and is not picked
+again for the same title. For other episodes of the series, Best match downloads
+from its release group only when no other source is left.
 
 Where the format allows it, the tracks are read from the start of the remote
 file first, so a failing source is skipped before it is downloaded.
