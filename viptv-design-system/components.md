@@ -337,12 +337,24 @@ and name the parts that remain proposed.
   this phone.", a **Try again** text button), and every control drops to
   opacity 0.4. Only transport, HTTP-status and authentication failures take the
   TV offline; a single rejected command does not.
+- **TV at a new address:** when the paired TV doesn't answer, the remote
+  searches the local network once in the background and the card reads "Looking
+  for [TV name]…" with a progress ring in place of **Try again**. A TV counts as
+  the paired one only when it presents the pinned certificate, never by name.
+  The pairing, its token and its pin then move to the new address and the remote
+  connects without a new PIN. When the search finds nothing the card goes back to
+  "Can't reach [TV name]"; **Try again** checks the address and searches again.
 - **Pairing PIN:** 4 boxes 64 × 72 (radius 18). It pairs automatically when the
   4th digit goes in, so there's no confirm button. **New PIN** starts a fresh
   challenge and **Cancel** leaves it. The page shows no certificate fingerprint:
   the app pins the TV's certificate on first pairing, and the TV displays
   nothing to compare a fingerprint with, so the four-digit PIN is the only
-  pairing proof.
+  pairing proof. The page says that a PIN is showing only once the TV accepted
+  the request. When the TV refuses, "Can't pair with [TV name]" replaces the
+  title and one line says why and what to do on the TV (copy.md).
+- **Forget:** the TV leaves the list in the same frame and its token and pin are
+  cleared at once, whether or not the TV is on. The pairing on the TV is ended in
+  the background, with no message when the TV doesn't answer.
 - **Watch on TV settings (still proposed):** a TV card (name, status, "Open the
   remote"), then Remote (Remote button, Vibrate on press, Keep screen on) and
   TV (Change TV; Forget this TV, danger). Forgetting the TV turns the feature
