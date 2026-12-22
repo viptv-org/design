@@ -19,8 +19,12 @@ last-three-minutes preparation in app `f19e0dc6` and `9e236f52`
 `e8483653` ([app#1350](https://github.com/viptv-org/app/issues/1350)): the
 [grace window](#start) and start cap, the early instant start now at 1.5 s
 after the first eligible row, and Play seeded from the [Details
-preview](#details-preview-seed). Proposed, not
-implemented: decode-class ranking, series memory and device capability
+preview](#details-preview-seed). Shipped in core `b580b43` and, on the backend's
+`edge` branch, `679368c`
+([backend#562](https://github.com/viptv-org/backend/issues/562)): the
+[original language](#original-language) in server ranking; ranking on the device
+doesn't use it yet ([app#1790](https://github.com/viptv-org/app/issues/1790)).
+Proposed, not implemented: decode-class ranking, series memory and device capability
 reporting ([core#32](https://github.com/viptv-org/core/issues/32)), and the
 owner's 2026-11-06 decisions — [provider affinity](#provider-affinity-proposed)
 and [racing starts](#racing-starts-proposed-not-authorised) — recorded in
@@ -30,7 +34,8 @@ opening screen and its progress art are [components.md
 recorded for the shipped parts.
 
 Source revisions: design `05c6078`; app `62e0c949`, `805b7c0f`, `f19e0dc6`,
-`9e236f52`, `5e4ebbc7` and `e8483653`; backend `e1ec02d`; core `985a23f`.
+`9e236f52`, `5e4ebbc7` and `e8483653`; backend `e1ec02d` and `679368c`; core
+`985a23f` and `b580b43`.
 Prior art and citations: [workspace research
 note](https://github.com/viptv-org/workspace/blob/main/docs/research/source-autoplay.md).
 
@@ -171,9 +176,9 @@ hold:
 | Delivery | Not a torrent: direct HTTP(S), including debrid, and a row whose transport is unknown. |
 
 A lower release type or a resolution below the cap orders the row under another;
-it does not withhold the start. The server ranks without the title's original
-language, so with **Original language** every row meets the audio preference
-there.
+it does not withhold the start. When the title's [original
+language](#original-language) is unknown, every row meets the audio preference
+under **Original language**.
 
 ### What stops an automatic start
 
@@ -372,9 +377,9 @@ implemented.
 ### Language tiers
 
 The profile has one **Preferred audio** setting for every title type:
-**Original language** or a specific language *L*. The title's original
-language comes from its metadata (TMDB `original_language`); when it is
-missing, **Original language** behaves as no language preference.
+**Original language** or a specific language *L*. When the title's [original
+language](#original-language) is unknown, **Original language** behaves as no
+language preference.
 
 For requested language *L* (or the original language *O*):
 
@@ -390,6 +395,34 @@ original-language evidence only through the tier 3 rule. Some add-ons hide
 English when it is the only language, and Torrentio removes Japanese from
 anime language lines, which is why dual/multi audio never falls to tier 4.
 Subtitle languages are never audio evidence.
+
+### Original language
+
+The title's original language comes from its own metadata. The first of these
+that gives a language decides, and an episode uses its series' language:
+
+1. An explicit original-language field, such as TMDB `original_language`.
+2. The spoken languages, when the metadata lists exactly one.
+3. The country, when one language dominates its film and television and any
+   spoken languages listed include that language. Several countries count only
+   when they all lead to the same language.
+
+| Country | Language |
+|---|---|
+| Japan | Japanese |
+| South Korea | Korean |
+| China | Chinese |
+| United States, United Kingdom, Australia | English |
+| Mexico, Argentina | Spanish |
+| Brazil | Portuguese |
+| Russia | Russian |
+| Turkey | Turkish |
+| Poland | Polish |
+| Thailand | Thai |
+
+Otherwise it is unknown: a co-production between countries with different
+languages, and any country not listed. The title's script, its catalog id and
+the add-on's name are never evidence.
 
 ### Can be followed
 
