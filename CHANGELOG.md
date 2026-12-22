@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — Subtitles without a box always have a black outline
+
+[PLAY-TRACKS-001 § Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look), [components.md § Player](viptv-design-system/components.md) and [copy.md](viptv-design-system/copy.md): Background **None** is text with an even black outline, 5 % of the text size on each side, on every platform; **Box** is a box and no outline. The TV Settings page offers **None** and **Box** only, and the Settings previews draw what the player draws. Refs [app#1754](https://github.com/viptv-org/app/issues/1754).
+
 ## 2026-12-22 — Sources and downloads the profile can follow
 
 [Best match § Can be followed](specs/behavior/source-best-match.md#can-be-followed), [Downloads § Language check](specs/behavior/downloads.md#language-check) and [copy.md § Downloads](viptv-design-system/copy.md#downloads): a source known to have neither audio nor subtitles the profile understands ranks after every other one, also when its release group is remembered. A saved file is checked the same way: one chosen by Best match is replaced by the next source while it stays playable, and a file that stays shows **No [English] subtitles**. A picked source and earlier downloads are never replaced. Anything unnamed is unknown and passes. Refs [app#1755](https://github.com/viptv-org/app/issues/1755).
