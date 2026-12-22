@@ -302,10 +302,11 @@ what the viewer watches. A failed or cancelled start leaves it alone, and so
 does a download that only passes its [language
 check](downloads.md#language-check).
 
-**Cleared** for a profile when it is removed, for every profile of the account
-when the viewer signs out, and for a series when a download from the remembered
-source turns out to have neither audio nor subtitles the profile
-[understands](#can-be-followed). An expired session clears nothing.
+**Cleared** entirely when the viewer signs out (offline too), signs out all
+devices or deletes the account; for one profile when it is removed; and for one
+series when a download from the remembered source turns out to have neither audio
+nor subtitles the profile [understands](#can-be-followed). An expired session or
+a lost connection clears nothing.
 
 **Read** by ranking as key 5, for episodes only.
 
