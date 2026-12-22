@@ -10,8 +10,7 @@ grace window and start cap below supersede. Also shipped: the
 [fallback](#fallback) with its notices in app `805b7c0f`
 ([app#411](https://github.com/viptv-org/app/issues/411)), the [remembered
 source](#remembered-source) in app `5e4ebbc7`
-([app#419](https://github.com/viptv-org/app/issues/419), on the app's `edge`
-branch) and the [controlled next
+([app#419](https://github.com/viptv-org/app/issues/419)) and the [controlled next
 episode](next-episode-autoplay.md#how-the-next-episode-starts) with its
 last-three-minutes preparation in app `f19e0dc6` and `9e236f52`
 ([app#417](https://github.com/viptv-org/app/issues/417),
@@ -20,8 +19,8 @@ last-three-minutes preparation in app `f19e0dc6` and `9e236f52`
 [grace window](#start) and start cap, the early instant start now at 1.5 s
 after the first eligible row, and Play seeded from the [Details
 preview](#details-preview-seed). Shipped in core `b580b43`, backend `679368c`
-([backend#562](https://github.com/viptv-org/backend/issues/562)) and, on the
-app's `edge` branch, `7ade6d8f`
+([backend#562](https://github.com/viptv-org/backend/issues/562)) and app
+`7ade6d8f`
 ([app#1790](https://github.com/viptv-org/app/issues/1790)): the [original
 language](#original-language) in ranking on the server and on the device.
 Shipped in core `e9f9d3e`, backend `d3940db` and app `676ffdf46`
