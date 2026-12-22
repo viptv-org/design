@@ -564,9 +564,10 @@ prepared handoff or the successor start — never after a manual row activation;
 every start failure shows the existing failure screen.
 
 1. A start failure is: a player error before the first frame, the
-   undecodable state (clock advances with no frame), or no first frame within
-   the startup deadline (20 s for direct sources; for torrents, the native
-   torrent runtime's own startup errors and deadlines).
+   undecodable state (clock advances with no frame), a
+   [stand-in clip](stand-in-clip.md) served instead of the title, or no first
+   frame within the startup deadline (20 s for direct sources; for torrents, the
+   native torrent runtime's own startup errors and deadlines).
 2. On a start failure the player shows
    `[reason]. Trying the next best source…` with the next target's facts and a
    **Stop** button, for 2 s, then opens the next ranked row that survives hard

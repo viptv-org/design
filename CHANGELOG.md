@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — A clip served instead of the title
+
+[SRC-STAND-IN-001](specs/behavior/stand-in-clip.md), [copy.md § Errors](viptv-design-system/copy.md#errors), [components.md § Player controls](viptv-design-system/components.md#10-player-controls), [Best match § Fallback](specs/behavior/source-best-match.md#fallback) and [Downloads § Failure](specs/behavior/downloads.md#failure): a "torrent is being prepared" clip never counts as the title. An automatic start moves on to the next source; a picked source shows **This source isn't ready yet** with **Try again** and **Choose another source**, at the viewer's own position. Refs [app#1756](https://github.com/viptv-org/app/issues/1756).
+
 ## 2026-12-21 — Desktop in-app updates
 
 [AND-APP-UPDATE-001 § Desktop](specs/behavior/app-updates.md#desktop) and [copy.md](viptv-design-system/copy.md): the desktop app checks `<server origin>/updates/desktop/<os>-<arch>/update.json`, offers the update with the same prompt and About row, and installs with no permission step. The Updating screen's body, restart line and failure line follow the install (Linux user install, `.deb`, Windows MSI, macOS app), a Linux build that doesn't start is rolled back with its own notice, and **Update required** opens the updater on desktop. Refs [app#1579](https://github.com/viptv-org/app/issues/1579).

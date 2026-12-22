@@ -293,6 +293,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - This addon is already installed.
 - This source could not be played / The selected source did not become ready in time.
 - Playback failure page: **This source stopped working**; `[Source] didn’t respond. Choose another source.` (`to continue from [time]` when playback had a position above 0); **Try [next source]**, **Choose another source**, **Back**.
+- Stand-in clip (proposed, [SRC-STAND-IN-001](../specs/behavior/stand-in-clip.md)): **This source isn't ready yet** · `[Source] is still preparing this video. Try again in a few minutes, or choose another source.` (`to continue from [time]` when the viewer had a position above 0) · **Try again**, **Choose another source**, **Back**. After an automatic start: **This source isn't ready yet. Trying the next best source…**
 - Playback could not be restored
 - The TV could not complete this request.
 - VIPTV receiver is unavailable (HTTP [status]). The TV was not launched.
@@ -478,7 +479,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 - Row menus: **Pause** / **Resume** · **Cancel download** · **Play** · **Delete download** · **Keep** / **Don't keep** · **Download details** (Downloads page rows) · **Change source** · failed rows **Try again** and **Remove**. Offline, network actions are disabled with **Needs a connection**.
 - State lines: **Queued** · **Finding a source** · `[42]% · [1.1] of [2.6] GB` · `Paused · [42]%` · **Waiting for Wi‑Fi** · **Waiting for a connection** · **Storage limit reached** · `[1080p] · [2.4] GB` · `[1080p] · [2.4] GB · Kept` · `Watched · deletes in [23 h]` · `Watched · kept` · **Couldn't download**.
 - Completed-row source line: `[provider] · [quality] · [size]` (`Torrentio · 1080p · 2.4 GB`), with **Kept** above it when kept; a failed source switch reads "Couldn't switch source: [reason]".
-- Failure texts: "No downloadable source found." · "The source stopped working." · "Not enough space on this device." · "Something went wrong."
+- Failure texts: "No downloadable source found." · "The source stopped working." · "Not enough space on this device." · "This source isn't ready yet." · "Something went wrong."
 - Profile menu: **Watching as** · [profile name] · **Downloads** (where the platform has downloads) · **Switch profile** · **Settings**; the trigger's accessible name is **Profile menu**; the TV top bar shows the profile name beside the avatar (**Profile** without a profile) and labels **Search** in text.
 - Downloads page: title and Profile menu row **Downloads**; storage `[12.4] GB of [50] GB used · [31] GB free on this device` (no limit: `[12.4] GB used · [31] GB free on this device`); **Delete watched**, then the toast **Deleted [N] watched downloads**; group **Delete**.
 - Download details sheet: **Download details** · **Close** · the source's label and detail verbatim · **Provider** · **Quality** · **Size** · **Format** · **Audio** · **Subtitles** · **Embedded** · **Add-on** · **Unknown language** · track names `[language] · [label]` · "Listed when the download finishes." · **Checking tracks…** · **No audio tracks found.** · **No subtitles.** · **Play** · **Change source** · **Keep** / **Don't keep** · **Delete** · offline **Changing sources needs a connection.**
