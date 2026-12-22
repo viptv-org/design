@@ -259,10 +259,28 @@ shared anchored popover menu (`components.md` §8) with the profile header
 ## Smart downloads
 
 Setting **Smart downloads**: Off (default), 1, 3, 5. With N on, for a series
-the profile is watching, finishing an episode queues the next N released
-episodes that are not downloaded and starts the watched-downloads expiry of
-the finished one. The next unwatched downloaded episode of such a series is
-protected from eviction.
+the profile is watching, the anchor is the last finished episode; it moves
+only when an episode is finished, including on another device. The window is
+the first N aired, unwatched, regular episodes after the anchor, downloaded
+ones included. Finishing an episode queues the episodes in the window that
+have no download and starts the watched-downloads expiry of the finished one.
+When the window is not full, the next upcoming episode's air time is
+remembered with the profile; at the next app opening or refresh after that
+time the series is read again and a newly aired episode in the window is
+queued. A re-check only queues episodes that aired after the air time was
+remembered, so an episode the viewer deleted from Downloads is not brought
+back. The next unwatched downloaded episode of such a series is protected
+from eviction.
+
+Turning Smart downloads off, removing the series from Continue Watching
+(Undo restores it), or deleting all downloads of the series on the Downloads
+page drops the remembered air time; deleting one episode does not.
+
+A smart download whose episode aired less than 3 days ago is not Failed when
+no source is found: it stays Queued and checks again after 1 h, then 3 h,
+then every 6 h, persisted across app restarts, and becomes Failed with the
+usual text once 3 days have passed. A download the viewer started by hand
+still fails at once.
 
 ## Storage limit
 
