@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — Subtitles without a box always have a black outline
+
+[PLAY-TRACKS-001 § Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look), [components.md § Player](viptv-design-system/components.md) and [copy.md](viptv-design-system/copy.md): Background **None** is text with an even black outline, 5 % of the text size on each side, on every platform; **Box** is a box and no outline. The TV Settings page offers **None** and **Box** only, and the Settings previews draw what the player draws. Refs [app#1754](https://github.com/viptv-org/app/issues/1754).
+
 ## 2026-12-21 — Desktop in-app updates
 
 [AND-APP-UPDATE-001 § Desktop](specs/behavior/app-updates.md#desktop) and [copy.md](viptv-design-system/copy.md): the desktop app checks `<server origin>/updates/desktop/<os>-<arch>/update.json`, offers the update with the same prompt and About row, and installs with no permission step. The Updating screen's body, restart line and failure line follow the install (Linux user install, `.deb`, Windows MSI, macOS app), a Linux build that doesn't start is rolled back with its own notice, and **Update required** opens the updater on desktop. Refs [app#1579](https://github.com/viptv-org/app/issues/1579).
