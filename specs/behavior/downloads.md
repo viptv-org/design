@@ -327,6 +327,7 @@ its preferred language while online and keeps them with the file.
 | No directly playable source | `No downloadable source found.` |
 | Source failed and re-discovery found no match | `The source stopped working.` |
 | Device storage full (not the limit) | `Not enough space on this device.` |
+| The picked source served a [stand-in clip](stand-in-clip.md#downloads) | `This source isn't ready yet.` |
 | Anything else | `Something went wrong.` |
 
 A failed row offers **Try again** and **Remove**.
