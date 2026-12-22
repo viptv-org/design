@@ -19,11 +19,11 @@ last-three-minutes preparation in app `f19e0dc6` and `9e236f52`
 `e8483653` ([app#1350](https://github.com/viptv-org/app/issues/1350)): the
 [grace window](#start) and start cap, the early instant start now at 1.5 s
 after the first eligible row, and Play seeded from the [Details
-preview](#details-preview-seed). Shipped in core `b580b43` and, on the backend's
-`edge` branch, `679368c`
-([backend#562](https://github.com/viptv-org/backend/issues/562)): the
-[original language](#original-language) in server ranking; ranking on the device
-doesn't use it yet ([app#1790](https://github.com/viptv-org/app/issues/1790)).
+preview](#details-preview-seed). Shipped in core `b580b43`, backend `679368c`
+([backend#562](https://github.com/viptv-org/backend/issues/562)) and, on the
+app's `edge` branch, `7ade6d8f`
+([app#1790](https://github.com/viptv-org/app/issues/1790)): the [original
+language](#original-language) in ranking on the server and on the device.
 Proposed, not implemented: decode-class ranking, series memory and device capability
 reporting ([core#32](https://github.com/viptv-org/core/issues/32)), and the
 owner's 2026-11-06 decisions — [provider affinity](#provider-affinity-proposed)
@@ -34,8 +34,8 @@ opening screen and its progress art are [components.md
 recorded for the shipped parts.
 
 Source revisions: design `05c6078`; app `62e0c949`, `805b7c0f`, `f19e0dc6`,
-`9e236f52`, `5e4ebbc7` and `e8483653`; backend `e1ec02d` and `679368c`; core
-`985a23f` and `b580b43`.
+`9e236f52`, `5e4ebbc7`, `e8483653` and `7ade6d8f`; backend `e1ec02d` and
+`679368c`; core `985a23f` and `b580b43`.
 Prior art and citations: [workspace research
 note](https://github.com/viptv-org/workspace/blob/main/docs/research/source-autoplay.md).
 
