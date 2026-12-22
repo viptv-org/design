@@ -337,11 +337,12 @@ The shipped order is this list without keys 1, 2, 5 and 8, which are proposed
 ([core#32](https://github.com/viptv-org/core/issues/32),
 [design#142](https://github.com/viptv-org/design/issues/142)).
 
-1. **Decode class:** supported, unknown, risky. *Risky* is a Dolby Vision
+1. **Can be followed** (below): a release known to have neither audio nor
+   subtitles the profile understands ranks after every other one that passes the
+   hard filters.
+2. **Decode class:** supported, unknown, risky. *Risky* is a Dolby Vision
    release without an HDR10/SDR base layer on a device without a Dolby Vision
    decoder, or a codec the device decodes only in software at this resolution.
-2. **Can be followed** (below): a release known to have neither audio nor
-   subtitles the profile understands ranks last in its decode class.
 3. **Language tier** (below).
 4. **Quality cap class:** within cap, unknown height, over cap. With no profile
    cap the device's maximum decodable height is the cap.
@@ -409,9 +410,10 @@ with **Subtitles** set to `Always`, where the viewer reads along with it. With
 An unnamed subtitle language is unknown, never missing: a plain release stays
 above one marked with Chinese subtitles only. The key sits above series memory
 and the remembered source skips failing rows, so a release picked once cannot
-keep winning. A failing row stays in the list, can be picked by hand, and is the
-best match only when nothing else is left; it never counts as meeting the
-preferences.
+keep winning. A failing row stays in the list under **All sources** and can be
+picked by hand. It joins **Best matches** only when no other row passes the hard
+filters, starts by itself only after every other row, and never counts as meeting
+the preferences.
 
 After the source opens, the player selects the audio track in the preferred
 language when the file has one (existing behaviour). If the file's actual
