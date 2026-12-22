@@ -24,18 +24,24 @@ preview](#details-preview-seed). Shipped in core `b580b43`, backend `679368c`
 app's `edge` branch, `7ade6d8f`
 ([app#1790](https://github.com/viptv-org/app/issues/1790)): the [original
 language](#original-language) in ranking on the server and on the device.
-Proposed, not implemented: decode-class ranking, series memory and device capability
-reporting ([core#32](https://github.com/viptv-org/core/issues/32)), and the
-owner's 2026-11-06 decisions — [provider affinity](#provider-affinity-proposed)
-and [racing starts](#racing-starts-proposed-not-authorised) — recorded in
-[design#142](https://github.com/viptv-org/design/issues/142). The player's
-opening screen and its progress art are [components.md
-§9](../../viptv-design-system/components.md#9-feedback). No device evidence is
-recorded for the shipped parts.
+Shipped in core `e9f9d3e`, backend `d3940db` and app `676ffdf46`
+([core#32](https://github.com/viptv-org/core/issues/32)): decode-class ranking,
+series memory and [device capability](#device-capability) reporting. Shipped in
+core `104971b`, backend `8efc8c7` and app `0c8a5c251`
+([design#142](https://github.com/viptv-org/design/issues/142)): [provider
+affinity](#provider-affinity). Shipped in core `b81839d`
+([app#1755](https://github.com/viptv-org/app/issues/1755)): the [can be
+followed](#can-be-followed) key. tv-web sends no device capability, series
+memory or provider affinity. Proposed, not implemented: [racing
+starts](#racing-starts-proposed-not-authorised), from the same owner decision
+of 2026-11-06. The player's opening screen and its progress art are
+[components.md §9](../../viptv-design-system/components.md#9-feedback). No
+device evidence is recorded for the shipped parts.
 
 Source revisions: design `05c6078`; app `62e0c949`, `805b7c0f`, `f19e0dc6`,
-`9e236f52`, `5e4ebbc7`, `e8483653` and `7ade6d8f`; backend `e1ec02d` and
-`679368c`; core `985a23f` and `b580b43`.
+`9e236f52`, `5e4ebbc7`, `676ffdf46`, `0c8a5c251`, `e8483653` and `7ade6d8f`;
+backend `e1ec02d`, `d3940db`, `8efc8c7` and `679368c`; core `985a23f`,
+`e9f9d3e`, `104971b`, `577d20d`, `023313a`, `b81839d` and `b580b43`.
 Prior art and citations: [workspace research
 note](https://github.com/viptv-org/workspace/blob/main/docs/research/source-autoplay.md).
 
@@ -198,7 +204,7 @@ For a start whose target is a torrent, or whose provider's recent startup
 failure rate on this device is high, the app may open the next ranked row in
 parallel — muted and unseen — and keep whichever reaches a first frame first,
 cancelling and releasing the other. Only the winner's provider reaches
-[provider affinity](#provider-affinity-proposed), and the loser is never
+[provider affinity](#provider-affinity), and the loser is never
 announced.
 
 It ships only behind the measurement in
@@ -211,9 +217,8 @@ it, a discovery starts exactly one source.
 
 Shipped in app `5e4ebbc7` ([app#419](https://github.com/viptv-org/app/issues/419))
 on both **Default source** values. It stores a choice; it does not rank. The
-ranking order never reads it, and the proposed [series
-memory](#order-each-key-breaks-ties-of-the-previous-one) stays a separate
-[core#32](https://github.com/viptv-org/core/issues/32) item.
+ranking order never reads it, and the [series
+memory](#order-each-key-breaks-ties-of-the-previous-one) stays separate from it.
 
 **Stored:** the add-on's `provider_id` and the source's audio languages, never
 the source id or URL, because both expire and are resolved again from a fresh
@@ -246,10 +251,11 @@ ranked rows and end on the picker with the `Didn’t start` labels.
 **Choose source** always opens the picker, and so does any title without an
 entry. Another profile never inherits one.
 
-## Provider affinity (proposed)
+## Provider affinity
 
-Owner decision 2026-11-06 ([design#142](https://github.com/viptv-org/design/issues/142)),
-not implemented.
+Owner decision 2026-11-06 ([design#142](https://github.com/viptv-org/design/issues/142)).
+Shipped in core `104971b`, backend `8efc8c7` and app `0c8a5c251`, for add-ons:
+the entry holds the add-on's `provider_id`, never the debrid service.
 
 **Stored:** the provider of the last start on this profile that reached a
 presented frame — the add-on's `provider_id` or, for a debrid source, the debrid
@@ -333,14 +339,16 @@ other row:
 - Torrents reporting fewer than 5 seeders. Torrents with an unknown seeder
   count are not filtered.
 - Decode class *unsupported* (device reports it cannot decode the video codec,
-  profile or resolution). Proposed: no ranking reads decode class
-  ([core#32](https://github.com/viptv-org/core/issues/32)).
+  profile or resolution). Shipped for the codec; a resolution above the
+  device's maximum ranks as *risky*, and the profile is not reported.
 
 ### Order (each key breaks ties of the previous one)
 
-The shipped order is this list without keys 1, 2, 5 and 8, which are proposed
-([core#32](https://github.com/viptv-org/core/issues/32),
-[design#142](https://github.com/viptv-org/design/issues/142)).
+The shipped order is this list, except that delivery (key 10) ranks before
+provider affinity (key 8) and release type (key 9) since core `577d20d`. For a
+device that reports its codecs, delivery is the predicted one since core
+`023313a`: direct, proxied, remuxed, audio transcode, then video transcode or
+torrent.
 
 1. **Can be followed** (below): a release known to have neither audio nor
    subtitles the profile understands ranks after every other one that passes the
@@ -360,7 +368,7 @@ The shipped order is this list without keys 1, 2, 5 and 8, which are proposed
    Vision first; *Avoid* ranks SDR first.
 8. **Provider affinity:** rows from the provider, add-on or debrid service, of
    the last start on this profile that reached a presented frame rank first
-   within their tier (see [Provider affinity](#provider-affinity-proposed)).
+   within their tier (see [Provider affinity](#provider-affinity)).
 9. **Release type:** WEB-DL and BluRay encodes; WEBRip; unknown; BluRay remux;
    HDTV, DVD and other rips. Remux sits below because its size makes starts
    slow; it is not filtered.
@@ -371,8 +379,7 @@ The shipped order is this list without keys 1, 2, 5 and 8, which are proposed
 Owner decision 2026-11-06 ([design#142](https://github.com/viptv-org/design/issues/142))
 puts affinity after the quality, audio and HDR keys and before release type:
 HDR/Dolby Vision preference therefore outranks release type from key 7 on,
-where it used to sit below it. Affinity and that move are proposed, not
-implemented.
+where it used to sit below it.
 
 ### Language tiers
 
@@ -580,13 +587,13 @@ fixture tests drawn from real add-on responses:
 | `release_type` | `web_dl`, `webrip`, `bluray`, `remux`, `hdtv`, `dvd`, `other_rip`, `cam`, `unknown` |
 | `three_d` | boolean |
 | `dynamic_range` | list of `dv`, `hdr10_plus`, `hdr10`, `hdr`, `hlg`; empty means unknown, not SDR |
-| `dv_base_layer` (proposed) | `hdr10`, `sdr`, `none`, `unknown` |
+| `dv_base_layer` | `hdr10`, `sdr`, `none`, `unknown` |
 | `audio_languages` | BCP-47 tags (existing field), audio evidence only |
 | `audio_flags` | any of `dual`, `multi`, `dubbed` |
 | `subtitle_languages` | BCP-47 tags when the release names every subtitle language it has; empty means unknown |
 | `seeders` | integer or absent |
 | `delivery` | `direct` or `torrent` (from the stream's transport, not text) |
-| `binge_group` (proposed) | the add-on's `behaviorHints.bingeGroup`, add-on scoped |
+| `binge_group` | the add-on's `behaviorHints.bingeGroup`, add-on scoped |
 
 Rules: `Dual Audio`, `Dual`, `Multi`, `Multi Audio`, `Tri Audio`, `Dubbed`,
 `Dub`, `Dubs`, `Dublado` and Torrentio's `Dubbed`/`Dual Audio`/`Multi Audio`
@@ -610,10 +617,9 @@ longer prints.
 
 ## Device capability
 
-Proposed ([core#32](https://github.com/viptv-org/core/issues/32)): the client
-sends its capabilities with every ranking request and the server never guesses
-them. The request carries only the device's display height
-(`device_max_height`) today. Android would derive the rest from
+Shipped in the app ([core#32](https://github.com/viptv-org/core/issues/32)) on
+Android, desktop, iOS and web: the client sends its capabilities with every
+ranking request and the server never guesses them. Android derives them from
 `MediaCodecList` and Media3 decoder queries plus the display's HDR types: per
 codec (AVC, HEVC Main/Main10, AV1, VP9) maximum hardware-decodable height,
 Dolby Vision decoder presence, display HDR types, and audio decode/passthrough
@@ -732,7 +738,7 @@ preparation has its own timers in
     banner and `Didn’t start` labels; focus is on the first unfailed row.
 12. A manually activated row that fails shows the existing failure screen and
     never auto-advances.
-13. (proposed) Next episode of a series started from binge group G: a G row
+13. Next episode of a series started from binge group G: a G row
     ranks first within its language tier and decode class, unless it is known
     to have neither audio nor subtitles the profile understands: with English
     audio and subtitles, a remembered `简日双语` release ranks below an unmarked
@@ -839,13 +845,12 @@ preparation has its own timers in
   app ships them; the canvas does not pin them, like the group headers, the
   tag chips (SRC-ROW-TEXT-001) and the Best match marker.
 - Racing starts await the measurement in
-  [app#955](https://github.com/viptv-org/app/issues/955). Provider affinity has
-  no implementation issue yet.
+  [app#955](https://github.com/viptv-org/app/issues/955).
 - A prepared successor can hand off a source outside the remembered audio while
   the same next episode taken without a preparation opens the picker
   ([app#475](https://github.com/viptv-org/app/issues/475)).
-- Series memory storage (proposed): server-side per profile and series, reset by
-  a manual pick of a different source, or per device.
-- Web and desktop capability reporting (proposed).
+- Series memory storage: the app keeps it in memory, so closing the app forgets
+  it. Undecided: server-side per profile and series, reset by a manual pick of a
+  different source, or per device.
 - Whether the playback gateway can remux/convert an undecodable source instead
   of ranking it down (not investigated).
