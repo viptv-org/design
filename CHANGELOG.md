@@ -4,6 +4,14 @@
 
 [PLAY-TRACKS-001 § Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look), [components.md § Player](viptv-design-system/components.md) and [copy.md](viptv-design-system/copy.md): Background **None** is text with an even black outline, 5 % of the text size on each side, on every platform; **Box** is a box and no outline. The TV Settings page offers **None** and **Box** only, and the Settings previews draw what the player draws. Refs [app#1754](https://github.com/viptv-org/app/issues/1754).
 
+## 2026-12-22 — Sources and downloads the profile can follow
+
+[Best match § Can be followed](specs/behavior/source-best-match.md#can-be-followed), [Downloads § Language check](specs/behavior/downloads.md#language-check) and [copy.md § Downloads](viptv-design-system/copy.md#downloads): a source known to have neither audio nor subtitles the profile understands ranks after every other one, also when its release group is remembered. A saved file is checked the same way: one chosen by Best match is replaced by the next source while it stays playable, and a file that stays shows **No [English] subtitles**. A picked source and earlier downloads are never replaced. Anything unnamed is unknown and passes. Refs [app#1755](https://github.com/viptv-org/app/issues/1755).
+
+## 2026-12-22 — A clip served instead of the title
+
+[SRC-STAND-IN-001](specs/behavior/stand-in-clip.md), [copy.md § Errors](viptv-design-system/copy.md#errors), [components.md § Player controls](viptv-design-system/components.md#10-player-controls), [Best match § Fallback](specs/behavior/source-best-match.md#fallback) and [Downloads § Failure](specs/behavior/downloads.md#failure): a "torrent is being prepared" clip never counts as the title. An automatic start moves on to the next source; a picked source shows **This source isn't ready yet** with **Try again** and **Choose another source**, at the viewer's own position. Refs [app#1756](https://github.com/viptv-org/app/issues/1756).
+
 ## 2026-12-21 — Desktop in-app updates
 
 [AND-APP-UPDATE-001 § Desktop](specs/behavior/app-updates.md#desktop) and [copy.md](viptv-design-system/copy.md): the desktop app checks `<server origin>/updates/desktop/<os>-<arch>/update.json`, offers the update with the same prompt and About row, and installs with no permission step. The Updating screen's body, restart line and failure line follow the install (Linux user install, `.deb`, Windows MSI, macOS app), a Linux build that doesn't start is rolled back with its own notice, and **Update required** opens the updater on desktop. Refs [app#1579](https://github.com/viptv-org/app/issues/1579).
