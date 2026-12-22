@@ -209,6 +209,22 @@ TV adds `Opening stream…`. Source revision: app `9ddb5a0` (the merge of
 [app#452](https://github.com/viptv-org/app/pull/452)),
 `features/sources/TvSourcesScreen.kt`.
 
+## The list belongs to one title
+
+Status: **proposed**, owner report 2026-12-22
+([app#1757](https://github.com/viptv-org/app/issues/1757)). Applies to every
+layout, to play and download mode, and to the picker over the player.
+
+- The line under the heading names the title the list is for, before the
+  discovery status or summary. An episode carries its season and episode:
+  `Severance · S1 E11 · Finding sources`. Until Details load, the title is the
+  one on the card that was opened.
+- The rows are always that title's. When the title changes (another episode
+  row, the next episode, a downloaded copy, **Play here** after Cast), the rows
+  of the previous one are dropped, never shown or started, and opening the list
+  searches for the new title.
+- Progress is saved only on the episode whose source is playing.
+
 ## Download mode and downloaded sources
 
 Status: **proposed**, shipped at app `d217c817`
@@ -383,6 +399,11 @@ No board shows the drawer over the web Details dialog.
     Cast.
 21. **SRC-DRAWER-21 (grace cancelled):** in SRC-DRAWER-19, Back during the
     grace closes the picker onto Details and nothing plays.
+22. **SRC-DRAWER-22 (one title):** phone 390×844, desktop 1440×900 and TV
+    1920×1080. Episode 11 is downloaded. Open episode 10's list, play a source
+    and start episode 11 from the player. Back shows Details; a tap on episode
+    11 opens a list named `S1 E11` with episode 11's sources only, and a pick
+    plays episode 11.
 
 ## Unknowns
 
