@@ -67,6 +67,39 @@ no Continue Watching or viewing side effects. An expired provider URL is
 recovered by re-discovering the same release (fingerprint, then label and
 size) and resuming with an HTTP `Range` request.
 
+## Language check
+
+When the file is saved, its tracks and the add-on subtitles fetched with it are
+checked against the profile. The download passes with audio or full-dialogue
+subtitles the profile
+[understands](source-best-match.md#can-be-followed). Signs and songs tracks do
+not count as dialogue. A track without a language, or a file whose tracks can't
+be read, is unknown and passes.
+
+- **Chosen by Best match:** a failing download is replaced by the next source,
+  at most twice and with at most 5 GB of replacements in total. The first file
+  stays playable until a replacement passes, and is not swapped while it plays;
+  a replacement that also fails is deleted. When none passes, the first file
+  stays. A replacement never removes another download to make room; without
+  space it is given up.
+- **Picked by the viewer:** never replaced. Further episodes downloaded from a
+  release the viewer picked count as picked while that release serves them.
+- **Saved before this check:** never replaced or deleted.
+
+A failing file that stays shows `No [English] subtitles` in danger, under the
+source line on its Downloads page row and under the title in **Download
+details**. While a replacement is on its way, both read
+`No [English] subtitles. Trying another source.` The file plays as before, and
+**Change source** offers another. The line goes once the file passes, for
+example when add-on subtitles arrive.
+
+A release that failed is not remembered for later episodes and is not picked
+again for the same title. For other episodes of the series, Best match downloads
+from its release group only when no other source is left.
+
+Where the format allows it, the tracks are read from the start of the remote
+file first, so a failing source is skipped before it is downloaded.
+
 ## Download-mode source list
 
 The source picker serves downloads in the same drawer, sheet and panel geometry
@@ -364,3 +397,9 @@ A failed row offers **Try again** and **Remove**.
     selectable.
 17. Settings › Downloads shows **Download subtitles** (on by default); turning
     it off stops downloading add-on subtitles.
+18. English wanted, Best match saves a Japanese file with only Chinese
+    subtitles and no add-on has English ones: the next source downloads while
+    the first stays playable, then takes its place. With no better source, the
+    first stays with `No English subtitles`.
+19. The same file picked by hand stays, with `No English subtitles`. A file
+    whose subtitle track has no language shows no message.

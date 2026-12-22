@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — Sources and downloads the profile can follow
+
+[Best match § Can be followed](specs/behavior/source-best-match.md#can-be-followed), [Downloads § Language check](specs/behavior/downloads.md#language-check) and [copy.md § Downloads](viptv-design-system/copy.md#downloads): a source known to have neither audio nor subtitles the profile understands ranks after every other one, also when its release group is remembered. A saved file is checked the same way: one chosen by Best match is replaced by the next source while it stays playable, and a file that stays shows **No [English] subtitles**. A picked source and earlier downloads are never replaced. Anything unnamed is unknown and passes. Refs [app#1755](https://github.com/viptv-org/app/issues/1755).
+
 ## 2026-12-22 — A clip served instead of the title
 
 [SRC-STAND-IN-001](specs/behavior/stand-in-clip.md), [copy.md § Errors](viptv-design-system/copy.md#errors), [components.md § Player controls](viptv-design-system/components.md#10-player-controls), [Best match § Fallback](specs/behavior/source-best-match.md#fallback) and [Downloads § Failure](specs/behavior/downloads.md#failure): a "torrent is being prepared" clip never counts as the title. An automatic start moves on to the next source; a picked source shows **This source isn't ready yet** with **Try again** and **Choose another source**, at the viewer's own position. Refs [app#1756](https://github.com/viptv-org/app/issues/1756).
