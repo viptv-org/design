@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-22 — Title logos are always readable
+
+[components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles): title logo art too dark to read on `bg` is drawn in `text.primary` when it is one colour, and becomes the text title when it has several colours and the dark part carries the name. Every other logo is drawn exactly as supplied. Refs [app#1830](https://github.com/viptv-org/app/issues/1830).
+
 ## 2026-12-22 — Subtitles without a box always have a black outline
 
 [PLAY-TRACKS-001 § Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look), [components.md § Player](viptv-design-system/components.md) and [copy.md](viptv-design-system/copy.md): Background **None** is text with an even black outline, 5 % of the text size on each side, on every platform; **Box** is a box and no outline. The TV Settings page offers **None** and **Box** only, and the Settings previews draw what the player draws. Refs [app#1754](https://github.com/viptv-org/app/issues/1754).
