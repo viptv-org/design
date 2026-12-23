@@ -39,6 +39,7 @@ Continue Watching card, caught up (a series the profile has finished as far as i
 - Phone, tablet, desktop, web: **`S3 E4 · Watched`** under the title, then **`S3 E5 · Nov 4`** on its own line; **`S3 E5 coming soon`** while the next episode has no air date. With nothing announced: **`S3 E4 · Watched`** alone.
 - TV: **`S3 E4`** then **`S3 E5 · Nov 4`** (or **`S3 E5 coming soon`**) on the card's one meta line, the corner check saying watched. With nothing announced: **`S3 E4`** and the check.
 - An episode with no season reads **`E4`**. The air date is the month and day, in the device's locale and never the year (**`4 nov.`** in French).
+- Pressed, when the server can't say which episode is next: Details opens with the notice **"Couldn't find the next episode."** (proposed). Offline without a downloaded next episode, the notice is the app's offline line. A show with nothing left to watch, or a next episode that isn't out yet, opens Details without a notice.
 - Spoken as drawn: "Show, S3 E4 · Watched, S3 E5 · Nov 4" on phone, tablet, desktop and web; "Show, S3 E4, Watched, S3 E5 · Nov 4" on TV.
 
 Details episode selector, air date and upcoming (EPISODE-AIR-DATE-001):
