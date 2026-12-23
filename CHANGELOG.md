@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — The AirPlay button and the system bars in the iPhone and iPad player
+
+[PLAY-CAST-001 § AirPlay](specs/behavior/cast-to-tv.md#airplay-iphone-and-ipad) and [components.md § Player controls](viptv-design-system/components.md#10-player-controls) (proposed): the system AirPlay button sits at the end of the header, shows once iOS finds a receiver and stays while a TV plays. The status bar and Home indicator hide while the player is open, which has no Fullscreen button. Refs [app#1675](https://github.com/viptv-org/app/issues/1675).
+
 ## 2026-12-23 — Subtitles and the phone's player while AirPlay plays on a TV
 
 [PLAY-CAST-001 § Direct AirPlay](specs/behavior/cast-to-tv.md#direct-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls), [copy.md § Casting](viptv-design-system/copy.md) and [PLAY-TRACKS-001 § Track rows](specs/behavior/player-audio-subtitles-panel.md#track-rows) (proposed): the TV draws the subtitles inside the file and the phone draws none; the phone says **Playing on [device]** instead of showing a black picture; provider subtitles, which can't reach the TV, say so next to the label and in the track panel. Next, Previous, autoplay and the background keep the TV. Refs [app#1871](https://github.com/viptv-org/app/issues/1871).
