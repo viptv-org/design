@@ -163,6 +163,8 @@ preview:
 - the picker shows the preview's rows in the same call; a settled preview is
   treated as a finished discovery, so playback starts at once without waiting
   for a start timer or a second discovery;
+- a settled preview whose ranking failed is ranked again on Play from its own
+  rows, and searched again only when its search broke off;
 - the grace window and start cap carry over from the preview's first full
   match and first eligible row, so a preview past either deadline starts
   playback at once, and Play's discovery adds any new rows beside the
