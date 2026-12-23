@@ -447,6 +447,15 @@ Every duration and easing above is read through the app's `motionSpec()`, which 
   icon, the page's **Couldn’t load [page]** headline, the message the request
   read and **Try again**. A failed action never becomes a page state: the page
   keeps its content and the failure stays on the control that acted (§9 rule 5).
+- **A message that doesn't fit (P, and W in a phone's short window; proposed,
+  PAGE-MESSAGE-001):** a page that only says something (an empty or failed
+  page, Live's set-up page, a title that couldn't load, startup) rests where
+  its layout puts it while it is clear of the docked bars. When its place is
+  covered, it moves to the middle of the free room above them. When it is
+  taller than that room, the page scrolls, and the title, chips and dates above
+  the message scroll away with it. At every text size every line and button can
+  be reached above the docked bars, and no line or label is cut. Nothing
+  changes at text size 1.0 on 390 × 844 while no bar covers the message.
 
 **States**
 
