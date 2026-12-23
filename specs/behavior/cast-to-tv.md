@@ -208,10 +208,11 @@ channel name. No notice covers the bar
 
 At text size 1.0 each line is one row, with an ellipsis when it is too long.
 At a larger text size (proposed, DOCK-TEXT-001) a line that doesn't fit takes a
-second row and the bar grows. If two rows don't hold it, its text shrinks, to no
-less than its size at text size 1.0, and only then ends in an ellipsis. A line
-that is whole at text size 1.0 is therefore whole at every size. The page's last
-row still scrolls clear of the taller bar.
+second row and the bar grows. If two rows don't hold it, or the window has no
+height for them, both lines shrink together until they are whole, to no less than
+their size at text size 1.0. A title that is too long even then stays large and
+ends in an ellipsis. A line that is whole at text size 1.0 is therefore whole at
+every size. The page's last row still scrolls clear of the taller bar.
 
 ### Expanded controller
 
@@ -407,7 +408,7 @@ For a TV that runs VIPTV but has no Cast receiver, such as the owner's Fire TV
 13. **PLAY-CAST-13 (direct AirPlay):** **Next**, **Previous** and the countdown
     to the next episode keep the TV and its subtitles; locking the phone keeps
     the TV playing.
-14. **PLAY-CAST-14:** at text sizes 1.0, 1.3, 1.5 and 2.0 on a 390 × 844,
+14. **PLAY-CAST-14:** at text sizes 1.3, 1.5 and 2.0 on a 390 × 844,
     360 × 640 and 640 × 360 phone, the mini controller shows **Casting to
     Living Room TV** and **Disconnected from Living Room TV** whole, and the
     page's last row scrolls clear of the bar.

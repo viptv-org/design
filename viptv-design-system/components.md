@@ -212,7 +212,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
   3. If not even one line fits anywhere, it covers a docked bar rather than a prompt, because the answer to a press is always shown.
   4. A prompt with buttons is never cut. It takes any free stretch that holds it; with none, it covers the offline banner first, and the bottom bars last.
 - **Docked bars and text size (proposed, DOCK-TEXT-001):** on a phone, at every text size, no label, button or line of a docked bar is cut. At text size 1.0 nothing changes.
-  - The offline banner and the cast mini player grow with their text.
+  - The offline banner and the cast mini player grow with their text, and never cover each other.
   - The bottom nav keeps its height, and its labels stop growing instead (see Phone bottom nav).
   - Page content ends above the bars' real height, and notices are placed from it (NOTICE-DOCK-001).
 - **Player notice pill:** 4 s, for example "The stream could not seek there."
