@@ -83,7 +83,8 @@ Back closes the player, and the window with it.
 | **Exit picture in picture** | Back in the player | Unchanged |
 | The window's close button | Window gone | Paused, position saved |
 | AirPlay starts | On the TV | Unchanged |
-| Another app takes the window | Window gone | Paused, position saved |
+| Another app opens its own window | Window gone | Paused, position saved |
+| A FaceTime call takes the window | iOS hides it for the call and brings it back | As for any call: paused, and on again after it |
 | Back, sign-out, an expired session, another profile (Kids and PIN profiles included) | Window gone | Stopped, position saved |
 
 The window belongs to the profile that opened it. It never outlives that
