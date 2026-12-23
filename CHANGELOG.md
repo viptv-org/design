@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — The bottom nav's fade covers page content only
+
+[components.md § Feedback, DOCK-TEXT-001](viptv-design-system/components.md#9-feedback), [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) and [live-native-tv.md](specs/behavior/live-native-tv.md) (proposed): on a phone the cast mini player is one solid colour down to the bottom nav, at every text size, and **Jump to now** floats above the nav's fade. Refs [app#1937](https://github.com/viptv-org/app/issues/1937).
+
 ## 2026-12-23 — Docked bars at larger text sizes
 
 [components.md § Feedback, DOCK-TEXT-001](viptv-design-system/components.md#9-feedback), with [§ Navigation](viptv-design-system/components.md#7-navigation), [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) and [offline.md](specs/behavior/offline.md#what-the-viewer-sees) (proposed): on a phone no label, button or line of a docked bar is cut at any text size. The cast mini player is at least 64 tall and grows with its text, the offline banner's buttons take their own row when they don't fit beside its icon, and the bottom nav's labels stop growing when the longest one fills its tab. Nothing changes at text size 1.0. Refs [app#1919](https://github.com/viptv-org/app/issues/1919).
