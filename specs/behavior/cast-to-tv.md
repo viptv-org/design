@@ -296,6 +296,33 @@ Drawn at 1920×1080 by the VIPTV receiver, in the TV design system.
   up/down works the same way (a new admission and a new `AVPlayerItem`).
 - Ships after Google Cast live and VOD.
 
+### Direct AirPlay
+
+Until playback is re-admitted for the receiver, iOS can already move the
+player's video to a TV, from Control Center or the system picker. The TV then
+plays the phone's own source, and the phone keeps its player:
+
+- **Picture:** the phone draws `color.bg` instead of the video, with the label
+  **Playing on [device]** above the play button. It reads **Playing on TV**
+  when iOS gives no AirPlay name. Geometry is in
+  [components §10](../../viptv-design-system/components.md#10-player-controls).
+  The controls, their hiding and every gesture stay the same.
+- **Subtitles inside the file:** the TV draws them; the profile's size and
+  background don't reach it. The phone draws none. The panel's **Size** and
+  **Background** still save, and apply once the picture is back.
+- **Provider subtitles:** the app draws these itself and can't hand them to the
+  TV. While one is selected the label adds **These subtitles can’t show on the
+  TV**. In the track panel their rows are disabled with **Not available on the
+  TV**; the selected one keeps its check, and **Off** and the file's own
+  subtitles stay available.
+- **Back on the phone:** the picture and the selected subtitles return, with the
+  cue of that moment and the profile's size and background.
+- **Next, Previous and autoplay** keep the picture on the TV. The opening screen
+  of the next title replaces the label while it shows.
+- **Background and lock:** the TV keeps playing. If the picture comes back while
+  the app is in the background, the sound continues as it does without AirPlay.
+- Every change shows in the frame iOS reports it. Nothing polls.
+
 ## VIPTV to VIPTV (later)
 
 For a TV that runs VIPTV but has no Cast receiver, such as the owner's Fire TV
@@ -354,14 +381,23 @@ For a TV that runs VIPTV but has no Cast receiver, such as the owner's Fire TV
    header (network log of the receiver).
 10. **PLAY-CAST-10:** from Chrome on desktop, the web app's title bar Cast
     button casts a live channel with the same controller in its bottom bar.
+11. **PLAY-CAST-11 (direct AirPlay):** an episode playing its own English
+    subtitles moves to **Living Room**: the TV shows them, the phone shows
+    **Playing on Living Room** and no subtitles. Back on the phone, the current
+    line shows again at the size chosen meanwhile.
+12. **PLAY-CAST-12 (direct AirPlay):** with a provider subtitle selected, the
+    frame that shows **Playing on Living Room** also shows **These subtitles
+    can’t show on the TV**, and the panel lists that subtitle disabled with its
+    check. Choosing a subtitle inside the file removes the note.
+13. **PLAY-CAST-13 (direct AirPlay):** **Next**, **Previous** and the countdown
+    to the next episode keep the TV and its subtitles; locking the phone keeps
+    the TV playing.
 
 ## Open questions
 
 - Registering the Cast App ID and publishing the receiver need the owner's
   Google account and the $5 developer fee; which origin hosts the receiver.
   Until then casting uses the Default Media Receiver (above).
-- Whether the iOS player can use `AVPlayer` for AirPlay external playback, or
-  needs a separate AVPlayer path next to its current engine.
 - Whether a cast lease should count against the account's concurrent stream
   limit when the phone holds none (proposed: yes, as one stream).
 - Encoder capacity for video transcodes to older Chromecasts; the gateway may
