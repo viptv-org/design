@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — Passkeys and saved passwords in the Android app
+
+[Account & security § Sign in with a passkey](specs/behavior/account-and-profile-settings.md#sign-in-with-a-passkey), [§ Saved passwords and codes on Android](specs/behavior/account-and-profile-settings.md#saved-passwords-and-codes-on-android) and [copy.md § Two-factor code and passkeys](viptv-design-system/copy.md): Android phones and tablets sign in, add and confirm with passkeys through the system sheet, on the first sign-in page and the password panel. Account fields work with the password manager, a filled code waits for **Verify**, and the system offers to save a password only after the server accepted it. A TV keeps its code and QR sign-in with no system sheet. Refs [app#1653](https://github.com/viptv-org/app/issues/1653).
+
 ## 2026-12-23 — The AirPlay button and the system bars in the iPhone and iPad player
 
 [PLAY-CAST-001 § AirPlay](specs/behavior/cast-to-tv.md#airplay-iphone-and-ipad) and [components.md § Player controls](viptv-design-system/components.md#10-player-controls) (proposed): the system AirPlay button sits at the end of the header, shows once iOS finds a receiver and stays while a TV plays. The status bar and Home indicator hide while the player is open, which has no Fullscreen button. Refs [app#1675](https://github.com/viptv-org/app/issues/1675).
