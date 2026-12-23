@@ -133,7 +133,8 @@ screens.
 - A feed `notes` value that is not blank follows the body on a second line.
 - **Phone and tablet:** a banner at the bottom centre. It is a raised surface,
   radius 16, at most 560 wide, 16 from the side edges and 88 above the bottom
-  edge so it clears the bottom bar, with the title, the body and, right-aligned
+  edge, or 8 above the cast mini player
+  ([NOTICE-DOCK-001](../../viptv-design-system/components.md#9-feedback)), with the title, the body and, right-aligned
   under them, the secondary action then the primary. The page behind stays
   live; only the banner's own buttons take a tap. The downloading bar is 6
   tall, `color.accent.default` on `color.surface.3`, 8 under the body, with a
@@ -408,8 +409,8 @@ side in the background colour, ExtraBold. The Material type styles it names
 need mapping onto the design-system type ramp and spacing on the board.
 
 **After the update:** **`Updated to {version}`** is a bar at the bottom centre
-(16 from the edges, radius 12, `color.surface.2`, 20 × 12 padding, semibold
-`bodyMedium`). It has no action, never blocks the page, and the TV layout keeps
+(16 from the edges or 8 above a docked bar, radius 12, `color.surface.2`,
+20 × 12 padding, semibold `bodyMedium`). It has no action, never blocks the page, and the TV layout keeps
 the same density-pixel sizes instead of scaling them — a board has to set the
 TV size.
 

@@ -61,13 +61,12 @@ with **Retry**. Android TV does not run the download engine.
   goes back to the page.
 - **Notices and the banner:** a notice and the banner never overlap, on any
   layout, at any text size and whatever the notice says. The notice is placed
-  from the banner's bottom edge: on TV it sits 20 × scale below the banner. On
-  the other layouts it keeps its place at the bottom; when the window is too
-  short for that, it moves to 4 below the banner and stays above the bottom bar
-  and the system bar. If it still doesn't fit, its vertical padding shrinks from
-  14 to 2 and it shows only the lines that fit, ending in an ellipsis. The cast
-  toast, which sits at the top, moves to 8 below the banner. When the banner
-  leaves, a notice goes back to its own place.
+  from the banner's edges: on TV it sits 20 × scale below the banner. On the other
+  layouts it keeps its place at the bottom while there is room; in a short
+  window it follows
+  [NOTICE-DOCK-001](../../viptv-design-system/components.md#9-feedback). The
+  cast toast, which sits at the top, moves to 8 below the banner. When the
+  banner leaves, a notice goes back to its own place.
 - **No repeated line:** a notice never repeats the offline message, because the
   banner, the Downloads line or the page state already shows it. Playing a title
   without a download opens nothing, so the press answers in the same frame with
