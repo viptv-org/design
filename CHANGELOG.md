@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — The cast mini player and the bottom nav move as one
+
+[components.md § Feedback, DOCK-TEXT-001](viptv-design-system/components.md#9-feedback) and [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) (proposed): on a phone the cast mini player's bottom edge stays on the bottom nav's top edge at every frame of the nav's slide. Refs [app#1942](https://github.com/viptv-org/app/issues/1942).
+
 ## 2026-12-23 — The bottom nav's fade covers page content only
 
 [components.md § Feedback, DOCK-TEXT-001](viptv-design-system/components.md#9-feedback), [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) and [live-native-tv.md](specs/behavior/live-native-tv.md) (proposed): on a phone the cast mini player is one solid colour down to the bottom nav, at every text size, and **Jump to now** floats above the nav's fade. Refs [app#1937](https://github.com/viptv-org/app/issues/1937).

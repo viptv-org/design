@@ -215,6 +215,8 @@ ellipsis and shows at least as much as at text size 1.0. A line that is whole at
 every size. The page's last row still scrolls clear of the taller bar.
 
 The bar is one solid colour down to the bottom nav: the nav's fade never covers it.
+The two move as one: when the nav slides away or comes back, no page shows between
+them and neither covers the other.
 
 ### Expanded controller
 
