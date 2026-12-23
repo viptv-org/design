@@ -167,8 +167,10 @@ preview:
   rows, and searched again only when its search broke off;
 - the grace window and start cap carry over from the preview's first full
   match and first eligible row, so a preview past either deadline starts
-  playback at once, and Play's discovery adds any new rows beside the
-  preview's;
+  playback at once;
+- while the preview is still searching, Play follows that search and shows its
+  new rows as they arrive; only when Play has to run a fresh search are the new
+  rows added beside the preview's;
 - a remembered-source start ignores the seed, and on **Always ask** the picker
   opens with the preview's rows and nothing starts on its own.
 
