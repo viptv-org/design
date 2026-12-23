@@ -332,7 +332,9 @@ watched (`watchedAtMillis`) when playback reaches 90 % or its credits; its
 expiry (`expiresAtMillis`) counts from when the player is left. The row reads
 `Watched · deletes in [23 h]` (`[45 min]`, `[6 d]`; **Right after watching**
 deletes on leaving the player and shows no line). A movie follows the same
-rule.
+rule. A watched download opened again stays watched, with the same expiry,
+below 5 % of its length
+([WATCH-REOPEN-001](reopen-finished-title.md)).
 
 ## Keep
 
