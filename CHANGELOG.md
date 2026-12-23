@@ -4,6 +4,10 @@
 
 [components.md § Feedback, NOTICE-DOCK-001](viptv-design-system/components.md#9-feedback), linked from [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [app-updates.md](specs/behavior/app-updates.md#update-prompt) and [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) (proposed): one rule places every notice clear of the bottom nav, the rail, the cast mini player, the offline banner and the other notices, on every layout and text size. In a short window a toast's text shrinks before it is cut. Toasts on a phone wider than 390 use the page less 16 each side, as on 390. Refs [app#1903](https://github.com/viptv-org/app/issues/1903).
 
+## 2026-12-23 — TV end-of-episode actions size to their label
+
+[PLAY-NEXT-AUTOPLAY-001 § Panel layout and copy](specs/behavior/next-episode-autoplay.md#panel-layout-and-copy): every TV action in the panel is at least 72 high with 28 side padding and sizes to its label on one line; the glass action is at least 340 wide and grows with **Keep watching credits**; the primary action keeps the width of its widest label while the countdown runs, so the actions and the column hold still; and the column takes the row's width when the padded row is wider than 784, keeping its right edge at 1824. Refs [app#1891](https://github.com/viptv-org/app/issues/1891).
+
 ## 2026-12-23 — A notice stays clear of the offline banner and doesn't repeat it
 
 [OFFLINE-001 § What the viewer sees](specs/behavior/offline.md#what-the-viewer-sees), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md) (proposed): a notice is placed from the banner's bottom edge, so the two never overlap on any layout or text size. Offline, playing a title without a download says **Needs a connection** instead of the banner's own line, and a press that opens Details shows no offline notice. Refs [app#1898](https://github.com/viptv-org/app/issues/1898).
@@ -1775,8 +1779,6 @@ titlebar retention with fullscreen toggle, 2.5s player controls timeout, grey
 buffered seekbar progress, live TV mute toggle semantic, sleek anchored audio and
 subtitle popup cards with active track indicators, fixed 44x44 action buttons, and
 compact 60px live TV channel rows.
-
-
 
 ## 2026-09-21 — Proposed local addon mode contract
 
