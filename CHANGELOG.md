@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — Phone Live keeps a channel row in reach at every text size
+
+[live-native-tv.md § Phone grid guide](specs/behavior/live-native-tv.md#phone-grid-guide) (proposed): when two channel rows don't fit under the search field, the chips and the panel, those scroll away with the list, so a whole row can be reached and no button ends behind a docked bar. At the end of the list the last row scrolls clear of **Jump to now**. Nothing else changes at text size 1.0 on 390 × 844. Refs [app#1945](https://github.com/viptv-org/app/issues/1945).
+
 ## 2026-12-23 — The cast mini player and the bottom nav move as one
 
 [components.md § Feedback, DOCK-TEXT-001](viptv-design-system/components.md#9-feedback) and [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) (proposed): on a phone the cast mini player's bottom edge stays on the bottom nav's top edge at every frame of the nav's slide. Refs [app#1942](https://github.com/viptv-org/app/issues/1942).
