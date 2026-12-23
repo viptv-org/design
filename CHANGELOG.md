@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — TV end-of-episode actions size to their label
+
+[PLAY-NEXT-AUTOPLAY-001 § Panel layout and copy](specs/behavior/next-episode-autoplay.md#panel-layout-and-copy): every TV action in the panel is at least 72 high with 28 side padding and sizes to its label on one line; the glass action is at least 340 wide and grows with **Keep watching credits**; the primary action keeps the width of its widest label while the countdown runs, so the actions and the column hold still; and the column takes the row's width when the padded row is wider than 784, keeping its right edge at 1824. Refs [app#1891](https://github.com/viptv-org/app/issues/1891).
+
 ## 2026-12-23 — A notice stays clear of the offline banner and doesn't repeat it
 
 [OFFLINE-001 § What the viewer sees](specs/behavior/offline.md#what-the-viewer-sees), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md) (proposed): a notice is placed from the banner's bottom edge, so the two never overlap on any layout or text size. Offline, playing a title without a download says **Needs a connection** instead of the banner's own line, and a press that opens Details shows no offline notice. Refs [app#1898](https://github.com/viptv-org/app/issues/1898).
