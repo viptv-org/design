@@ -210,8 +210,8 @@ At text size 1.0 each line is one row, with an ellipsis when it is too long.
 At a larger text size (proposed, DOCK-TEXT-001) a line that doesn't fit takes a
 second row and the bar grows. If two rows don't hold it, or the window has no
 height for them, both lines shrink together until they are whole, to no less than
-their size at text size 1.0. A title that is too long even then stays large and
-ends in an ellipsis. A line that is whole at text size 1.0 is therefore whole at
+their size at text size 1.0. A title that is too long even then ends in an
+ellipsis and shows at least as much as at text size 1.0. A line that is whole at text size 1.0 is therefore whole at
 every size. The page's last row still scrolls clear of the taller bar.
 
 ### Expanded controller
