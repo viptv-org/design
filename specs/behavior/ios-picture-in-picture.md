@@ -87,6 +87,11 @@ Back closes the player, and the window with it.
 | A FaceTime call takes the window | iOS hides it for the call and brings it back | As for any call: paused, and on again after it |
 | Back, sign-out, an expired session, another profile (Kids and PIN profiles included) | Window gone | Stopped, position saved |
 
+A window closed outside the app stays silent. Closing it during the Up Next
+countdown, or while the next episode or another source opens, stops the
+countdown and leaves what opens paused, until the viewer opens the app or
+presses play.
+
 The window belongs to the profile that opened it. It never outlives that
 profile's player, so it never shows on **Who's watching?**, a PIN page or
 another profile.
@@ -117,7 +122,7 @@ another profile.
 3. **PLAY-PIP-3:** restoring, opening the app and **Exit picture in picture**
    each bring the picture back without a pause or a jump.
 4. **PLAY-PIP-4:** closing the window pauses and saves the position. Continue
-   Watching resumes there.
+   Watching resumes there. Closed between two episodes, nothing starts by itself.
 5. **PLAY-PIP-5:** with the window open, AirPlay moves the picture to the TV,
    the window ends and playback goes on. While a TV plays, neither the button
    nor leaving the app opens a window.
