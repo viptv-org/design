@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — A notice covers nothing that is docked
+
+[components.md § Feedback, NOTICE-DOCK-001](viptv-design-system/components.md#9-feedback), linked from [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [app-updates.md](specs/behavior/app-updates.md#update-prompt) and [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) (proposed): one rule places every notice clear of the bottom nav, the rail, the cast mini player, the offline banner and the other notices, on every layout and text size. In a short window a toast's text shrinks before it is cut. Toasts on a phone wider than 390 use the page less 16 each side, as on 390. Refs [app#1903](https://github.com/viptv-org/app/issues/1903).
+
 ## 2026-12-23 — A notice stays clear of the offline banner and doesn't repeat it
 
 [OFFLINE-001 § What the viewer sees](specs/behavior/offline.md#what-the-viewer-sees), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md) (proposed): a notice is placed from the banner's bottom edge, so the two never overlap on any layout or text size. Offline, playing a title without a download says **Needs a connection** instead of the banner's own line, and a press that opens Details shows no offline notice. Refs [app#1898](https://github.com/viptv-org/app/issues/1898).

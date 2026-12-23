@@ -203,7 +203,8 @@ play/pause for VOD, **Stop** (square) for live. A 2 accent progress line runs
 along its top edge for VOD. Tapping the bar opens the expanded controller.
 It is hidden inside the expanded controller and the player. While a channel
 plays on the TV, its Live row carries **On TV** (12/700, accent) after the
-channel name.
+channel name. No notice covers the bar
+([NOTICE-DOCK-001](../../viptv-design-system/components.md#9-feedback)).
 
 ### Expanded controller
 
