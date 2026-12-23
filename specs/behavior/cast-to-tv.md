@@ -214,6 +214,8 @@ their size at text size 1.0. A title that is too long even then ends in an
 ellipsis and shows at least as much as at text size 1.0. A line that is whole at text size 1.0 is therefore whole at
 every size. The page's last row still scrolls clear of the taller bar.
 
+The bar is one solid colour down to the bottom nav: the nav's fade never covers it.
+
 ### Expanded controller
 
 A full-screen page (phone portrait shown; landscape and tablet keep the same

@@ -188,8 +188,8 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   row in `text`. A later programme shows in the panel with **Starts at
   [time]**. A second tap on the selected row's tile or strip, or on its
   block on now, plays it; **Watch** plays the selected channel.
-- **Jump to now** floats at the bottom while the now line is out of view and
-  scrolls back to the current half hour.
+- **Jump to now** floats at the bottom, above the bottom nav's fade, while the
+  now line is out of view and scrolls back to the current half hour.
 
 ## Acceptance
 
