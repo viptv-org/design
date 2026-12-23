@@ -41,9 +41,10 @@ with **Retry**. Android TV does not run the download engine.
 
 | Where | No network | Server unreachable |
 |---|---|---|
-| Banner above the page, and a played title without a download | **You're offline. Downloads still play.** | **Can't reach your server. Downloads still play.** |
+| Banner above the page | **You're offline. Downloads still play.** | **Can't reach your server. Downloads still play.** |
 | Banner on a layout without Downloads (TV, desktop, browser) | **You're offline.** | **Can't reach your server.** |
 | Downloads page line | the same line | the same line |
+| Notice for a played title without a download | **Needs a connection** | **Needs a connection** |
 | Page state for a page that needs the server | **You're offline** | **Can't reach your server** |
 
 - **Banner:** under the header on every page except Downloads, Player and the
@@ -58,6 +59,18 @@ with **Retry**. Android TV does not run the download engine.
   never takes focus by itself; Up from the topmost control of the page reaches
   **Retry** and Down returns to the page. When it leaves while focused, focus
   goes back to the page.
+- **Notices and the banner:** a notice and the banner never overlap, on any
+  layout, at any text size and whatever the notice says. The notice is placed
+  from the banner's bottom edge: on TV it sits 20 × scale below the banner. On
+  the other layouts it keeps its place at the bottom; when the window is too
+  short for that, it moves to 8 below the banner, stays above the bottom bar
+  and shows only the lines that fit, ending in an ellipsis. When the banner
+  leaves, the notice goes back to its own place.
+- **No repeated line:** a notice never repeats the offline message, because the
+  banner, the Downloads line or the page state already shows it. Playing a title
+  without a download opens nothing, so the press answers in the same frame with
+  the notice **Needs a connection**. A press that opens a page shows no notice
+  for being offline.
 - **Downloads line:** the icon and message at body colour, with **Retry** at the
   end of the line. Network-only actions on rows stay disabled with **Needs a
   connection**.
@@ -106,3 +119,10 @@ with **Retry**. Android TV does not run the download engine.
 7. **OFFLINE-07:** on TV the banner never takes focus; Up from the top of a
    page reaches **Retry**, Down returns to the page, and when the server answers
    the banner leaves and focus returns to the page.
+8. **OFFLINE-08:** with the banner up, a one-line and a two-line notice, with and
+   without **Undo**, stay clear of the banner and the bottom bar on phone, tablet,
+   desktop, browser and TV, on Home and on Details, at every text size. When the
+   banner leaves, the notice returns to its own place.
+9. **OFFLINE-09:** offline, playing a title without a download shows **Needs a
+   connection** in the frame of the press, and opening Details from a finished
+   Continue Watching card shows no offline notice.

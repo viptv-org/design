@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — A notice stays clear of the offline banner and doesn't repeat it
+
+[OFFLINE-001 § What the viewer sees](specs/behavior/offline.md#what-the-viewer-sees), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md) (proposed): a notice is placed from the banner's bottom edge, so the two never overlap on any layout or text size. Offline, playing a title without a download says **Needs a connection** instead of the banner's own line, and a press that opens Details shows no offline notice. Refs [app#1898](https://github.com/viptv-org/app/issues/1898).
+
 ## 2026-12-23 — An expired session ends picture in picture without a save
 
 [PLAY-PIP-001 § Leaving the window](specs/behavior/ios-picture-in-picture.md#leaving-the-window): when the session expires, the last regular save is what remains, because the server has rejected the session and the app can't save again. Sign-out and another profile still save the position. The spec is accepted. Refs [design#383](https://github.com/viptv-org/design/issues/383).
