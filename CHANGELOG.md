@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — A finished Continue Watching card plays the next episode
+
+[components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles) and [copy.md](viptv-design-system/copy.md) (proposed): pressing the card of a finished episode continues with the next one, downloaded copy included, with the card pending meanwhile. Details opens on the finished episode when there is no next one, and says **Couldn't find the next episode.** when the server couldn't tell. Refs [app#1894](https://github.com/viptv-org/app/issues/1894).
+
 ## 2026-12-23 — The AirPlay button and the system bars in the iPhone and iPad player
 
 [PLAY-CAST-001 § AirPlay](specs/behavior/cast-to-tv.md#airplay-iphone-and-ipad) and [components.md § Player controls](viptv-design-system/components.md#10-player-controls) (proposed): the system AirPlay button sits at the end of the header, shows once iOS finds a receiver and stays while a TV plays. The status bar and Home indicator hide while the player is open, which has no Fullscreen button. Refs [app#1675](https://github.com/viptv-org/app/issues/1675).
