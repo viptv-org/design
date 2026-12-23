@@ -599,6 +599,7 @@ The label is the visible status and is also included in the add-on row's accessi
 - Profile mismatch: **[Device] is playing for [profile]** · **Take over** · **Leave**.
 - Failures: **[Channel] didn't start on [device].** · **Try again** · **Next channel**. **This source can't play on [device].** · **Choose another source** · **Play here**.
 - Track panel while casting: **Not available while casting** under an image subtitle track.
+- Direct AirPlay from the phone's player: **Playing on [device]** (**Playing on TV** without a name), with **These subtitles can’t show on the TV** while a provider subtitle is selected. Track panel: **Not available on the TV** under a provider subtitle, and **Size and background don’t change subtitles on the TV.** under the inline settings.
 - Receiver (TV): **Ready to cast from [device]** · **[Profile] · Cast from [device]**.
 - VIPTV to VIPTV (later): picker group **VIPTV apps** · **[TV] can't use [profile]** · TV notification **[Profile] wants to play [title]** with **Open**.
 

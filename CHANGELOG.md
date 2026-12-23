@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — Subtitles and the phone's player while AirPlay plays on a TV
+
+[PLAY-CAST-001 § Direct AirPlay](specs/behavior/cast-to-tv.md#direct-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls), [copy.md § Casting](viptv-design-system/copy.md) and [PLAY-TRACKS-001 § Track rows](specs/behavior/player-audio-subtitles-panel.md#track-rows) (proposed): the TV draws the subtitles inside the file and the phone draws none; the phone says **Playing on [device]** instead of showing a black picture; provider subtitles, which can't reach the TV, say so next to the label and in the track panel. Next, Previous, autoplay and the background keep the TV. Refs [app#1871](https://github.com/viptv-org/app/issues/1871).
+
 ## 2026-12-22 — Title logos are always readable
 
 [components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles): title logo art too dark to read on `bg` is drawn in `text.primary` when it is one colour, and becomes the text title when it has several colours and the dark part carries the name. Every other logo is drawn exactly as supplied. Refs [app#1830](https://github.com/viptv-org/app/issues/1830).
