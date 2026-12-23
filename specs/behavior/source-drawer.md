@@ -267,7 +267,10 @@ Back from the player walks, in order:
    nothing on its own. When that list was not fully searched, the page
    searches on arrival with the rows it kept in place, keeping the scroll
    position and focus while new rows arrive; offline the kept rows stay and
-   no failure is shown. A fully searched list opens without a new search.
+   no failure is shown. A fully searched list opens without a new search. A
+   row found again keeps its place and focus under its fresh grant; rows not
+   found again leave when the search finishes, except the one that was
+   played.
 2. **That title's Details** with its episode list (season of the playing
    episode), so another episode can be picked without playing this one. When
    the picker was never shown, Back from the player lands here first. Details
