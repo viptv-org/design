@@ -1,6 +1,6 @@
 # PLAY-PIP-001 — Picture in picture on iPhone and iPad
 
-Status: **proposed** for [app#1887](https://github.com/viptv-org/app/issues/1887).
+Status: **accepted** for [app#1887](https://github.com/viptv-org/app/issues/1887).
 
 The video keeps playing in the iOS picture in picture window: when the viewer
 leaves the app, or from a button in the player. The window is drawn by iOS. It
@@ -85,7 +85,8 @@ Back closes the player, and the window with it.
 | AirPlay starts | On the TV | Unchanged |
 | Another app opens its own window | Window gone | Paused, position saved |
 | A FaceTime call takes the window | iOS hides it for the call and brings it back | As for any call: paused, and on again after it |
-| Back, sign-out, an expired session, another profile (Kids and PIN profiles included) | Window gone | Stopped, position saved |
+| Back, sign-out, another profile (Kids and PIN profiles included) | Window gone | Stopped, position saved |
+| The session expires | Window gone | Stopped. The last regular save is what remains: the server has rejected the session, so the app can't save again |
 
 A window closed outside the app stays silent. Closing it during the Up Next
 countdown, or while the next episode or another source opens, stops the
@@ -127,8 +128,9 @@ another profile.
    the window ends and playback goes on. While a TV plays, neither the button
    nor leaving the app opens a window.
 6. **PLAY-PIP-6:** Next, Previous and autoplay keep the window.
-7. **PLAY-PIP-7:** sign-out, an expired session and choosing another profile end
-   the window and save the position under the profile that was watching.
+7. **PLAY-PIP-7:** sign-out and choosing another profile end the window and save
+   the position under the profile that was watching. An expired session ends the
+   window too, and the last regular save remains.
 8. **PLAY-PIP-8:** play and pause in the window, or on the remote of an AirPlay
    TV, show in the app and on the lock screen, and a pause saves the position.
 9. **PLAY-PIP-9:** the placeholder's second line shows only while a provider
