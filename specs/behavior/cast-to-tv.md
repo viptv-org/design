@@ -302,6 +302,9 @@ Drawn at 1920×1080 by the VIPTV receiver, in the TV design system.
 
 ### Direct AirPlay
 
+The picture is on the TV or in the
+[picture in picture window](ios-picture-in-picture.md), never both.
+
 Until playback is re-admitted for the receiver, iOS can already move the
 player's video to a TV, from Control Center or the system picker. The TV then
 plays the phone's own source, and the phone keeps its player:

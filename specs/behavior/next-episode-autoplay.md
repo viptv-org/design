@@ -313,6 +313,8 @@ The owner, 2026-12-15 ([app#1491](https://github.com/viptv-org/app/issues/1491))
 "also when picturing picture it does not automatically go to the next episode
 i feel like it should".
 
+The iPhone and iPad window is in [PLAY-PIP-001](ios-picture-in-picture.md).
+
 The Android picture-in-picture window follows the full-screen rules. The panel
 opens at the credits or the end as above, but the window shows only the video:
 no panel, ring or prompt is drawn in it.

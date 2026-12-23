@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — Picture in picture on iPhone and iPad
+
+[PLAY-PIP-001](specs/behavior/ios-picture-in-picture.md), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): the player gets the web player's **Picture in picture** button, and leaving the app while playing opens the window too. The app says **Playing in picture in picture** where the picture was, and names a provider subtitle that can't reach the window. Restoring, opening the app and AirPlay go on playing; closing the window pauses and saves; signing out or changing profile ends it. Refs [app#1887](https://github.com/viptv-org/app/issues/1887).
+
 ## 2026-12-23 — The AirPlay button and the system bars in the iPhone and iPad player
 
 [PLAY-CAST-001 § AirPlay](specs/behavior/cast-to-tv.md#airplay-iphone-and-ipad) and [components.md § Player controls](viptv-design-system/components.md#10-player-controls) (proposed): the system AirPlay button sits at the end of the header, shows once iOS finds a receiver and stays while a TV plays. The status bar and Home indicator hide while the player is open, which has no Fullscreen button. Refs [app#1675](https://github.com/viptv-org/app/issues/1675).

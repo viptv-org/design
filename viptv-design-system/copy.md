@@ -66,6 +66,7 @@ Next-episode end panel (PLAY-NEXT-AUTOPLAY-001):
 - TV: eyebrow **"Next episode"**; primary **"Next episode in [N]"** while counting, otherwise **"Play next episode"**; secondary **"Keep watching credits"**; caption **"[Series] · Credits"**.
 - No footnote on TV or phone: the countdown shows on the primary action only.
 - Phone, desktop and web: eyebrow **"Up next"**; primary **"Next episode in [N]"** while counting, otherwise **"Next episode"**; secondary **"Watch credits"**. No footnote.
+- Picture in picture on iPhone and iPad ([PLAY-PIP-001](../specs/behavior/ios-picture-in-picture.md)): button **"Enter picture in picture"** / **"Exit picture in picture"** (accessible names, as on the web); in the player while the window shows **"Playing in picture in picture"**, with **"These subtitles can’t show in the window"** while a provider subtitle is selected.
 - Android picture-in-picture window action: **"Next episode"**, while a next episode is known. On a device that allows only 3 actions it shows while up next is open, in place of **"Forward 10 seconds"**.
 - Still watching: **"Are you still watching [Series]?"** (**"Are you still watching?"** without a series name), the next episode as **"Up next · S[s] E[e] · [Episode title]"**, actions **"Continue watching"** and **"Back to the show"**.
 - Settings › Playback: **"Ask if I’m still watching"**, described as **"Stops autoplay after this many episodes or 90 minutes without input."**, values **"Off"**, **"After 2 episodes"**, **"After 3 episodes"** (default), **"After 5 episodes"**.
