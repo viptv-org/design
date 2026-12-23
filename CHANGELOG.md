@@ -1,5 +1,8 @@
 # Design changes
 
+## 2026-12-23 — Picture in picture on iPhone and iPad
+
+[PLAY-PIP-001](specs/behavior/ios-picture-in-picture.md), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): the player gets the web player's **Picture in picture** button, and leaving the app while playing opens the window too. The app says **Playing in picture in picture** where the picture was, and names a provider subtitle that can't reach the window. Restoring, opening the app and AirPlay go on playing; closing the window pauses and saves; signing out or changing profile ends it. Refs [app#1887](https://github.com/viptv-org/app/issues/1887).
 ## 2026-12-23 — Passkeys and saved passwords in the Android app
 
 [Account & security § Sign in with a passkey](specs/behavior/account-and-profile-settings.md#sign-in-with-a-passkey), [§ Saved passwords and codes on Android](specs/behavior/account-and-profile-settings.md#saved-passwords-and-codes-on-android) and [copy.md § Two-factor code and passkeys](viptv-design-system/copy.md): Android phones and tablets sign in, add and confirm with passkeys through the system sheet, on the first sign-in page and the password panel. Account fields work with the password manager, a filled code waits for **Verify**, and the system offers to save a password only after the server accepted it. A TV keeps its code and QR sign-in with no system sheet. Refs [app#1653](https://github.com/viptv-org/app/issues/1653).
