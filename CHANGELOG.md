@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — Docked bars at larger text sizes
+
+[components.md § Feedback, DOCK-TEXT-001](viptv-design-system/components.md#9-feedback), with [§ Navigation](viptv-design-system/components.md#7-navigation), [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) and [offline.md](specs/behavior/offline.md#what-the-viewer-sees) (proposed): on a phone no label, button or line of a docked bar is cut at any text size. The cast mini player is at least 64 tall and grows with its text, the offline banner's buttons take their own row when they don't fit beside its icon, and the bottom nav's labels stop growing when the longest one fills its tab. Nothing changes at text size 1.0. Refs [app#1919](https://github.com/viptv-org/app/issues/1919).
+
 ## 2026-12-23 — A notice covers nothing that is docked
 
 [components.md § Feedback, NOTICE-DOCK-001](viptv-design-system/components.md#9-feedback), linked from [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [app-updates.md](specs/behavior/app-updates.md#update-prompt) and [cast-to-tv.md § Mini controller](specs/behavior/cast-to-tv.md#mini-controller) (proposed): one rule places every notice clear of the bottom nav, the rail, the cast mini player, the offline banner and the other notices, on every layout and text size. In a short window a toast's text shrinks before it is cut. Toasts on a phone wider than 390 use the page less 16 each side, as on 390. Refs [app#1903](https://github.com/viptv-org/app/issues/1903).

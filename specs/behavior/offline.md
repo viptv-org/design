@@ -52,6 +52,13 @@ with **Retry**. Android TV does not run the download engine.
   the server), the message, and under it **Retry** and, where the layout has
   Downloads, **Downloads** pills. Max width 520, radius 20, surface colour. It
   stays until the server answers; there is no Dismiss.
+- **Banner at larger text sizes (proposed,
+  [DOCK-TEXT-001](../../viptv-design-system/components.md#9-feedback)):** the
+  pills sit beside the icon, under the message. When they don't fit there they
+  take their own row across the banner, below the icon and the message; when they
+  don't fit that either, **Downloads** goes under **Retry**. The room is worked
+  out with **Checking…**, the longer label, so nothing moves when **Retry** is
+  pressed. The banner grows with its text and the page starts below it.
 - **TV banner:** the same message and **Retry** in the TV outage card centred
   at the top (96 × scale from the top edge, 980 × scale wide, radius
   28 × scale): a 72 × scale round cause icon, the message bold 44 × scale /
@@ -127,3 +134,7 @@ with **Retry**. Android TV does not run the download engine.
 9. **OFFLINE-09:** offline, playing a title without a download shows **Needs a
    connection** in the frame of the press, and opening Details from a finished
    Continue Watching card shows no offline notice.
+10. **OFFLINE-10:** at text sizes 1.0, 1.3, 1.5 and 2.0 on a 390 × 844,
+    360 × 640 and 640 × 360 phone, the banner shows its whole message and whole
+    **Retry**, **Checking…** and **Downloads** labels, and keeps its size when
+    **Retry** is pressed.
