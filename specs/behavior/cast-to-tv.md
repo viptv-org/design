@@ -285,6 +285,10 @@ Drawn at 1920×1080 by the VIPTV receiver, in the TV design system.
 - The system **AirPlay** route button (`AVRoutePickerView`) in the player's
   top bar and the expanded controller's top bar; the system picker lists the
   receivers.
+- In the player the button shows once iOS finds a receiver, and stays while a TV
+  plays so the picture can come back. iOS is asked only while the controls are
+  on screen and the app is in the foreground. The controls don't hide while the
+  system picker is open. The source drawer covers the button.
 - Picking a receiver re-admits playback for the AirPlay facts (HLS fMP4 or
   MPEG-TS, H.264, HEVC where the receiver is a 4K Apple TV or an AirPlay 2 TV
   that reports it, AAC and AC-3, WebVTT renditions) through the gateway, and
