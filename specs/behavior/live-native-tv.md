@@ -194,10 +194,11 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   panel scroll away with the list as one page, and come back when the list
   is at its top. The ruler then stays at the top of the page; it scrolls
   away too only when no whole row fits under it. While the keyboard is up,
-  one row is enough. A tap on a row never moves the page: with the panel
-  away, the ring alone shows the selection. At every text size a whole
-  channel row can be reached and no button ends behind a docked bar; where
-  a row is taller than the page, it can fill the page.
+  or once the list is scrolled under the panel, one row is enough. With the
+  panel away, a tap on a row leaves the page where it is and the ring alone
+  shows the selection. At every text size a whole channel row can be
+  reached and no button ends behind a docked bar; where a row is taller
+  than the page, it can fill the page.
 - **Jump to now** floats at the bottom, above the bottom nav's fade, while the
   now line is out of view and scrolls back to the current half hour. The
   last row scrolls clear of it.
