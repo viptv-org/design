@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — A notice stays clear of the offline banner and doesn't repeat it
+
+[OFFLINE-001 § What the viewer sees](specs/behavior/offline.md#what-the-viewer-sees), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md) (proposed): a notice is placed from the banner's bottom edge, so the two never overlap on any layout or text size. Offline, playing a title without a download says **Needs a connection** instead of the banner's own line, and a press that opens Details shows no offline notice. Refs [app#1898](https://github.com/viptv-org/app/issues/1898).
+
 ## 2026-12-23 — A finished title opened for a moment stays finished
 
 [WATCH-REOPEN-001](specs/behavior/reopen-finished-title.md), linked from [Downloads § Watched downloads expire](specs/behavior/downloads.md#watched-downloads-expire) and [components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles) (proposed): opening a finished episode or movie again changes nothing until 5 % of its length: not the Watched badge, Continue Watching, a download's expiry or what trackers are told. From 5 % on it is a rewatch and resumes where it was left. Refs [backend#587](https://github.com/viptv-org/backend/issues/587), [app#1899](https://github.com/viptv-org/app/issues/1899).
