@@ -603,7 +603,7 @@ app never show these senders' controls.
   (radius 8), title 15/600 and **Casting to [device]** 13 `text.secondary`, one
   44 control (play/pause for VOD, Stop for live). VOD adds a 2 accent progress
   line on its top edge. Above text size 1.0 each line may take two rows and the
-  bar grows with them ([Mini controller](../specs/behavior/cast-to-tv.md#mini-controller)).
+  bar grows with them, keeping 12 clear above and below the text ([Mini controller](../specs/behavior/cast-to-tv.md#mini-controller)).
   Tap opens the expanded controller. The Live row of the
   channel on the TV carries **On TV** (12/700, `color.accent`) after its name.
 - **Expanded controller:** full-screen over the art blurred 40 and dimmed to
