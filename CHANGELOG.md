@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — A finished title opened for a moment stays finished
+
+[WATCH-REOPEN-001](specs/behavior/reopen-finished-title.md), linked from [Downloads § Watched downloads expire](specs/behavior/downloads.md#watched-downloads-expire) and [components.md § Cards and tiles](viptv-design-system/components.md#6-cards-and-tiles) (proposed): opening a finished episode or movie again changes nothing until 5 % of its length: not the Watched badge, Continue Watching, a download's expiry or what trackers are told. From 5 % on it is a rewatch and resumes where it was left. Refs [backend#587](https://github.com/viptv-org/backend/issues/587), [app#1899](https://github.com/viptv-org/app/issues/1899).
+
 ## 2026-12-23 — An expired session ends picture in picture without a save
 
 [PLAY-PIP-001 § Leaving the window](specs/behavior/ios-picture-in-picture.md#leaving-the-window): when the session expires, the last regular save is what remains, because the server has rejected the session and the app can't save again. Sign-out and another profile still save the position. The spec is accepted. Refs [design#383](https://github.com/viptv-org/design/issues/383).
