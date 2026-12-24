@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — TV: the offline banner takes its own room
+
+[offline.md § What the viewer sees, TV-BANNER-ROOM-001](specs/behavior/offline.md#what-the-viewer-sees), [app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) and [components.md § Feedback](viptv-design-system/components.md#9-feedback) (proposed): on TV the banner is one row above the page and its header instead of a card over them, so it no longer hides the page title and the focused row. The crash card, the update card and notices move down with the page. Up goes from the page to the crash card, the header and then **Retry**. No new copy. Refs [app#2070](https://github.com/viptv-org/app/issues/2070).
+
 ## 2026-12-24 — Change server, from every screen and without losing the old one
 
 [CHANGE-SERVER-001](specs/behavior/change-server.md) (proposed), with [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [startup-recovery.md](specs/behavior/startup-recovery.md), [Settings](specs/behavior/account-and-profile-settings.md), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): **Change server** is on the startup screen (it replaces **Change connection** there), the offline banner, Downloads line and page state, in Settings above **Sign out**, on **Who's watching?** and on the PIN, **Edit profile** and account setup pages, on every client except the browser. The old session ends only when another server has signed the viewer in; until then **Back to [server]** returns to where they were. Downloads are never deleted. A kids profile gets no **Create account** and no **Use without an account** there. Refs [app#2031](https://github.com/viptv-org/app/issues/2031).

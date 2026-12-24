@@ -184,9 +184,10 @@ screens.
     page.
   - Settings has no header, so Up from the card stays on the card unless an
     offline banner is up.
-  - An offline banner keeps its place. On Home its **Retry** lies between the
-    featured title and the card, so Up goes to **Retry**, then **Send report**,
-    then the header. In Settings Up from the card goes to **Retry**.
+  - An offline banner sits above the page, and the cards move down with the
+    page ([TV-BANNER-ROOM-001](offline.md#what-the-viewer-sees)). On Home Up goes
+    to **Send report**, then the header, then **Retry**. In Settings Up from the
+    card goes to **Retry**. Down takes the same steps back.
   - Left and Right move between **Send report** and **No** and never enter or
     leave the card.
   - Down from the card, and closing it with Back, **No** or **Send report**, go
