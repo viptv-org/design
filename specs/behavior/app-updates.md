@@ -134,7 +134,7 @@ screens.
 | The same, with `min_supported_version_code` above the installed build | **`Update required`** | `VIPTV {version} is available. The download is {size}. This version is no longer supported.` | **`Update`** · **`Later`** |
 | Downloading after **Update** | **`Downloading update`** | `VIPTV {version}`, then a determinate bar, `{done} of {size}` at the start and **`{N}%`** at the end of one line under it | **`Hide`** · **`Cancel`** |
 | The download failed or was damaged | **`Couldn't download the update`** | the failure line from [Download](#download) | **`Try again`** · **`Later`** |
-| A hidden download finished, or a verified file was already on disk | **`Update ready`** (**`Update required`** when required) | `VIPTV {version} is ready to install.` (plus ` This version is no longer supported.` when required) | **`Install`** · **`Later`** |
+| A download finished while hidden or while a dialog, sheet, menu or text field was in use, or a verified file was already on disk | **`Update ready`** (**`Update required`** when required) | `VIPTV {version} is ready to install.` (plus ` This version is no longer supported.` when required) | **`Install`** · **`Later`** |
 | Android rejected the install | **`Couldn't update VIPTV`** | `Android didn't install the update.` | **`Try again`** · **`Later`** |
 
 - `{version}` is the feed's `version_name`, for example `0.1.1301+a1b2c3d`.
@@ -150,22 +150,56 @@ screens.
   tall, `color.accent.default` on `color.surface.3`, 8 under the body, with a
   13 sp line 8 under it: `{done} of {size}` in `color.text.secondary` and the
   semibold percent in `color.text.body`.
-- **TV:** a card in the top-right corner, 96 × scale from the top and right
-  edges (`scale` = width ÷ 1920), 760 × scale wide, radius 24, 44 × scale side
-  and 40 × scale vertical padding, with a 40 × scale bold title at a 48 × scale
-  line height, a 24 × scale body at a 34 × scale line height and 16 × scale
-  gaps. Buttons sit in one row, 16 × scale apart: the primary
-  (260 × 72 × scale) then the secondary (200 × 72 × scale), both 26 × scale
-  bold. The downloading bar is 8 × scale tall, 12 × scale under the body, with a
-  22 × scale line 12 × scale under it.
+- **TV:** the update card owns the top-right corner, 96 × scale from the top,
+  right and bottom edges (`scale` = width ÷ 1920), 760 × scale wide, radius 24,
+  44 × scale side and 40 × scale vertical padding, with a 40 × scale bold title
+  at a 48 × scale line height, a 24 × scale body at a 34 × scale line height
+  and 16 × scale gaps. Buttons keep 28 × scale side padding, grow with their
+  labels (at least 260 × 72 × scale for the primary and 200 × 72 × scale for
+  the secondary), are 26 × scale bold, and sit 16 × scale apart: the primary
+  then the secondary, moving to a second row when both do not fit. The
+  downloading bar is 8 × scale tall, 12 × scale under the body, with a 22 ×
+  scale line 12 × scale under it.
+- **TV crash card:** the crash report card stacks below the update card in the
+  same corner, 20 × scale below it. When the pair is taller than the space
+  between the top and bottom margins, the crash card waits until the update card
+  is gone.
 - **TV focus:** the primary takes focus 700 ms after the card first appears, so
   the OK press that was meant for the page cannot start a download. When the
   card changes form (Update → downloading, downloading → failed) the new
-  primary takes focus at once.
+  primary takes focus at once. Focus goes to the update card first; Down moves
+  to the crash card and Up returns. Left and Right move between the buttons of
+  the focused card without changing the page's focus. Back closes only the
+  focused card. Closing one card moves focus to the other, and closing the last
+  returns to the page control that had focus before.
+- **TV crash card alone (TV-CORNER-REACH-001):** the crash card never takes
+  focus when it arrives. On Home and Settings it sits between the header and
+  the page, and each Up or Down moves one step:
+  - Up from the top control of the page goes to **Send report**, and Up again to
+    the header's selected tab. The top control is any of the featured title's
+    buttons, the first shelf when Home has no featured title, or the top control
+    of the Settings list or section. A shelf under a featured title goes to the
+    featured title first.
+  - Down from any header item goes to **Send report**, and Down again to the
+    page.
+  - Settings has no header, so Up from the card stays on the card unless an
+    offline banner is up.
+  - An offline banner keeps its place. On Home its **Retry** lies between the
+    featured title and the card, so Up goes to **Retry**, then **Send report**,
+    then the header. In Settings Up from the card goes to **Retry**.
+  - Left and Right move between **Send report** and **No** and never enter or
+    leave the card.
+  - Down from the card, and closing it with Back, **No** or **Send report**, go
+    to the page control that last had focus. Back on the card closes only the
+    card.
+  - Without a card, Up and Down on the page and the header don't change.
 - **`Update`** / **`Try again`** (download failure) starts the download.
   When it finishes the [update flow](#update-flow) starts by itself, unless the
-  viewer chose **`Hide`** or the player is open; then the prompt comes back as
-  **`Update ready`**.
+  viewer chose **`Hide`**, the player is open, or the viewer is in the middle of
+  something on the page: a dialog, sheet or menu is open, the TV remote or the
+  expanded cast controller covers it, or a text field has the focus. Then the
+  prompt comes back as **`Update ready`**, the page stays as it was, and nothing
+  installs until **`Install`**, also after the dialog closes.
 - **`Hide`** (TV Back too) closes the prompt and the download continues;
   About shows its progress.
 - **`Cancel`** stops the download, keeps the partial file for a later resume
@@ -672,8 +706,9 @@ download, verification and Updating screen. What differs:
 18. **AND-APP-UPDATE-18:** **`Update`** shows **`Downloading update`** at `0%`
     in the next frame, then the bar, `{done} of {size}` and the percent move
     with the download, and About shows the same percent with a bar and
-    **`Cancel download`**. When it finishes with the prompt open, the Updating
-    screen takes over without another press.
+    **`Cancel download`**. When it finishes with the prompt open and the viewer
+    isn't in a dialog or a text field, the Updating screen takes over without
+    another press.
 19. **AND-APP-UPDATE-19:** **`Hide`** closes the prompt while the download goes
     on; when it finishes the prompt returns as **`Update ready`** with
     **`Install`** · **`Later`**. **`Cancel`** stops it, installs nothing and
@@ -705,3 +740,10 @@ download, verification and Updating screen. What differs:
     continues the install without another press and downloads nothing. A second
     start, a later one, one with the permission off and one with the player
     open don't: they offer **`Update ready`**.
+24. **AND-APP-UPDATE-24:** on phone, tablet and desktop, while the update prompt
+    (in every state) or **`Updated to {version}`** shows, a tap or click anywhere
+    outside it works as if it weren't there, and one on it never reaches the page.
+25. **AND-APP-UPDATE-25:** a download that finishes while a dialog, sheet or menu
+    is open, or while a text field has the focus, shows **`Update ready`** with
+    **`Install`** · **`Later`** and leaves the dialog and the text alone. Closing
+    the dialog or leaving the field installs nothing.

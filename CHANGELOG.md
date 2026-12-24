@@ -4,6 +4,14 @@
 
 [CHANGE-SERVER-001](specs/behavior/change-server.md) (proposed), with [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [startup-recovery.md](specs/behavior/startup-recovery.md), [Settings](specs/behavior/account-and-profile-settings.md), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): **Change server** is on the startup screen (it replaces **Change connection** there), the offline banner, Downloads line and page state, in Settings above **Sign out**, on **Who's watching?** and on the PIN, **Edit profile** and account setup pages, on every client except the browser. The old session ends only when another server has signed the viewer in; until then **Back to [server]** returns to where they were. Downloads are never deleted. A kids profile gets no **Create account** and no **Use without an account** there. Refs [app#2031](https://github.com/viptv-org/app/issues/2031).
 
+## 2026-12-24 — Downloads follow a kids profile's limits
+
+[DOWNLOADS-001 § Kids profile limits](specs/behavior/downloads.md#kids-profile-limits) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): once the device knows a title is over a kids profile's limit or blocked, the download is no longer listed or playable on that profile and a running download for it stops. The file stays, so allowing the title again brings it back without another download. Offline, the last known rules apply. Refs [app#2021](https://github.com/viptv-org/app/issues/2021).
+
+## 2026-12-24 — TV: the crash card stacks under the update card and Up reaches it
+
+[app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): on TV the crash report card stacks below the update card in the top-right corner instead of being covered by it, and the cards' buttons grow with their labels. The crash card still never takes focus when it arrives. On Home and Settings it sits between the header and the page: Up from the page's top control reaches **Send report** and Up again the header; Down goes header, card, page. Closing the card, or Down from it, returns to the page control that last had focus. Refs [app#1916](https://github.com/viptv-org/app/issues/1916).
+
 ## 2026-12-24 — A full-screen cover closes the keyboard
 
 [components.md § Overlays, COVER-KEYBOARD-001](viptv-design-system/components.md#8-overlays) and [app-updates.md § Focus and inputs](specs/behavior/app-updates.md#focus-and-inputs) (proposed): the Updating screen, the expanded cast controller, the TV remote and the iOS screen-sharing cover take focus from the page behind them and close its keyboard, which stays closed until the viewer picks a field again. The field keeps its text. When the cover goes away, focus is back on the control that had it on TV and for a hardware keyboard. No new copy. Refs [app#2004](https://github.com/viptv-org/app/issues/2004).
@@ -11,6 +19,10 @@
 ## 2026-12-24 — An update keeps its file and its screen until it ends
 
 [app-updates.md § When the app checks](specs/behavior/app-updates.md#when-the-app-checks) and [§ Update flow](specs/behavior/app-updates.md#update-flow) (proposed): a newer build found while an update installs, or while **Allow updates** or **Let VIPTV reopen after updates** waits, is offered when that install ended or was put off. On Android 11, which closes VIPTV when the install permission is turned on, the next start continues the install once from the file it already has. With a server every start checks for updates at once; the 10-minute limit is for a return to the running app. No new copy. Refs [app#1995](https://github.com/viptv-org/app/issues/1995), [app#1994](https://github.com/viptv-org/app/issues/1994).
+
+## 2026-12-24 — An update doesn't interrupt a dialog or a text field
+
+[app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): the page around an update card works while the card shows. A download that finishes while a dialog, sheet or menu is open, or while a text field has the focus, comes back as **Update ready** and waits for **Install** instead of starting the install. No new copy. Refs [app#2017](https://github.com/viptv-org/app/issues/2017).
 
 ## 2026-12-24 — The update's settings steps notice the setting
 
