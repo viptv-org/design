@@ -78,6 +78,14 @@ needs to say, including a request to update the server.
 
 - A check never runs while the player is open, a return to the player
   included; a due check runs when the player closes or the app next returns.
+- **An install keeps its file and its screen.** While the Updating screen is up,
+  the steps **`Allow updates`** and **`Let VIPTV reopen after updates`** included,
+  nothing is checked: a newer build, a feed that takes the build back or a
+  change of server neither replaces the screen nor deletes the file. A check
+  that came due meanwhile runs the moment the screen goes away (the install
+  failed, was cancelled or was put off), or when the updated app starts, and a
+  newer build is offered then, also after **`Later`** on the older one. A
+  failed install keeps its message unless there is a newer build.
 - Only a check that reached the feed starts the limits. A failed check is retried
   on the next return.
 - A check fetches only the feed. No check downloads an APK, the hourly and
@@ -108,7 +116,8 @@ are on a limited connection".
   again.`**
 - The download pauses while the player is open and continues when it closes.
 - Files for other versions are deleted when a new version is found, and all
-  files once the installed build is current.
+  files once the installed build is current or the server changes. A restart
+  of VIPTV keeps the file.
 - A verified file already on disk for the offered version (an earlier accepted
   download) skips the download: the prompt offers **`Update ready`**.
 
@@ -281,6 +290,14 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
      matter how the viewer got there: **`Open settings`**, the device's own
      settings or a side panel. If VIPTV is already in front, the install
      continues at once.
+   - **Android 11 closes VIPTV when its install permission changes.** The next
+     start continues that install from the verified file, once, without another
+     press: when the viewer left the **`Allow updates`** step at most 10 minutes
+     ago, the permission is on and the server is the same. Under a system
+     screen that is still open the page reads **`Turned on`** and waits for the
+     viewer as above. In every other case, and on any later start, the prompt
+     offers **`Update ready`**. It never continues over the player; the prompt
+     follows when the player closes.
 3. **Install.** The **Updating screen** covers the app while the APK goes into
    Android's installer session, and stays up behind Android's confirmation and
    the replacement of the process ([below](#updating-screen)). Then VIPTV
@@ -455,6 +472,8 @@ TV size.
 | The viewer chooses **`Later`** (or Back) on the permission step | The screen goes away and that version is not offered again until the app restarts. |
 | The reopen step's settings screen doesn't open | The install continues at once, as after **`Skip`**. |
 | The player opens while the reopen step is up | The step goes away without being remembered; the prompt offers **`Install`** again after playback. |
+| The player opens while the APK is being written | The install stops; the prompt offers **`Install`** again after playback. |
+| Android 11 closes VIPTV when the install permission is turned on | The next start shows the Updating screen and the install goes on. |
 
 ### Timing
 
@@ -666,3 +685,13 @@ download, verification and Updating screen. What differs:
     `Version {version}` under the title **VIPTV** and never repeat it in the
     update lines; a build with no version reads `Development build` there. TV
     draws the same value as the trailing value of its **Version** row.
+22. **AND-APP-UPDATE-22:** a newer build published while the APK is written,
+    while Android installs or asks for its confirmation, or while a settings
+    step is up changes nothing on screen, and the running install finishes with
+    its own file. The newer build is offered right after that install failed,
+    was cancelled or was put off, or when the updated app starts.
+23. **AND-APP-UPDATE-23:** on Android 11, turning the install permission on from
+    **`Allow updates`** closes VIPTV; opening it again within 10 minutes
+    continues the install without another press and downloads nothing. A second
+    start, a later one, one with the permission off and one with the player
+    open don't: they offer **`Update ready`**.
