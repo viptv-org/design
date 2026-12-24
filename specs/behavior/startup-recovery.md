@@ -32,7 +32,7 @@ is, and the app carries on by itself once the server answers.
   fresh connection, so no failed client is reused.
 - **Settle with a reason:** if every attempt fails, the startup screen stays. The
   reason takes the place of **Getting VIPTV ready…**, with **Try again** and
-  **Change connection** under it, and the saved session is kept
+  **Change server** under it, and the saved session is kept
   (`startupRetryable`). The browser has no such screen: its sign-in form shows
   the reason and **Try again**.
   - Transport failure shows **"Could not reach your server. Check the
@@ -61,7 +61,7 @@ to press. Shipped where the app has downloads; proposed elsewhere
 
 - One attempt after **2, 4, 8 and 15 s**, then every **30 s**, until the session
   is restored. A success opens the app exactly as a normal launch does.
-- An attempt is invisible: the reason, **Try again** and **Change connection**
+- An attempt is invisible: the reason, **Try again** and **Change server**
   stay in place and usable, focus does not move and the screen never flashes
   back to **Getting VIPTV ready…**. A later failure with another cause only
   changes the reason.
@@ -69,7 +69,7 @@ to press. Shipped where the app has downloads; proposed elsewhere
   attempt at once.
 - Nothing is tried while the app is in the background, or after an answer that
   needs the viewer: an expired session, or a saved address the app refuses.
-- **Try again** and **Change connection** end the waiting attempt; two restores
+- **Try again** and **Change server** end the waiting attempt; two restores
   never run at once.
 
 ## Try again
@@ -80,23 +80,25 @@ to press. Shipped where the app has downloads; proposed elsewhere
   startup screen to **Getting VIPTV ready…**; a success reaches Home without a
   sign-in and the action retires.
 - A press while a restore from **Try again** runs dispatches nothing.
-- **Any viewer action** (sign-in, local mode, choosing a connection) retires
-  **Try again**. One action never retries the saved session behind another.
+- **Any viewer action** (sign-in, local mode, changing the server) retires
+  **Try again**; the way back from **Change server** brings it back. One action never retries the saved session behind another.
 - **Return to the app:** the launch's own start is not a return and retries
   nothing. A genuine return, after the app was stopped with the saved session
   still retriable, retries it by itself on every client, the browser included.
 
-**Change connection** opens the entry screen. It is on the startup screen from
-the start, so a viewer whose server is gone for good never has to wait for the
+**Change server** opens the sign-in screen and keeps the saved session until
+another server has signed the viewer in
+([CHANGE-SERVER-001](change-server.md)). It is on the startup screen from the
+start, so a viewer whose server is gone for good never has to wait for the
 retries.
 
 ## Copy and placement
 
 | Layout | Reason | Actions |
 |---|---|---|
-| TV (`TvSplash`) | Centred at y = 664 × scale, 96 × scale side padding, danger, 26 × scale / 36 × scale, up to 3 lines | One centred row at y = 800 × scale: **Try again** (primary), then **Change connection**, each 360 × 72 × scale, 20 × scale apart. Without a reason **Change connection** stands alone at y = 736 × scale. |
-| Phone (`StartupScreen`) | Centred under the progress bar, at most 420 dp wide, danger, 15 sp / 20 sp | **Try again** 30 dp below the reason, **Change connection** (outlined) 12 dp below that. |
-| Tablet / desktop (`StartupScreen`) | As on the phone, 16 sp / 22 sp | **Try again** 38 dp below the reason, **Change connection** (outlined) 12 dp below that. |
+| TV (`TvSplash`) | Centred at y = 664 × scale, 96 × scale side padding, danger, 26 × scale / 36 × scale, up to 3 lines | One centred row at y = 800 × scale: **Try again** (primary), then **Change server**, each 360 × 72 × scale, 20 × scale apart. Without a reason **Change server** stands alone at y = 736 × scale. |
+| Phone (`StartupScreen`) | Centred under the progress bar, at most 420 dp wide, danger, 15 sp / 20 sp | **Try again** 30 dp below the reason, **Change server** (outlined) 12 dp below that. |
+| Tablet / desktop (`StartupScreen`) | As on the phone, 16 sp / 22 sp | **Try again** 38 dp below the reason, **Change server** (outlined) 12 dp below that. |
 | Browser (`ConnectScreen`) | The sign-in form's own error line | **Try again**, a full-width text button below the form, above **Create account** / **Use recovery code**. |
 
 `scale` = viewport width ÷ 1920 on TV; phones, tablets, desktop and web use the
@@ -106,12 +108,15 @@ offers no action.
 ## Focus, inputs and cancellation
 
 - **TV:** when the reason first appears, **Try again** takes focus; Right moves
-  to **Change connection**. Background attempts leave focus where the viewer put
+  to **Change server**. Background attempts leave focus where the viewer put
   it.
-- **Phone / tablet / desktop / web:** **Try again** and **Change connection** are
+- **Phone / tablet / desktop / web:** **Try again** and **Change server** are
   normal buttons, reachable by keyboard in that order.
-- Back on the startup screen does what **Change connection** does; it never retries
-  the saved session.
+- Back on the startup screen is the system's: on Android it leaves the app. It
+  never retries the saved session. The sign-in screen that **Change server** opens
+  has its own way back to the startup screen.
+- The browser's startup screen has **Change connection** instead, which opens its
+  sign-in form, and Back does the same.
 - No long-press, repeat or hold does anything new here.
 
 ## Acceptance
@@ -122,7 +127,7 @@ offers no action.
 2. **STARTUP-RECOVERY-02:** if every attempt fails, the startup screen stays and
    shows **"Could not reach your server. Check the connection and try again."**
    on a transport failure, or the server's own message on a 5xx, in place of
-   **Getting VIPTV ready…**, with **Try again** and **Change connection**; on TV
+   **Getting VIPTV ready…**, with **Try again** and **Change server**; on TV
    **Try again** has focus. The browser shows the reason and **Try again** on its
    sign-in form. The sign-in screen never opens by itself on the other clients.
 3. **STARTUP-RECOVERY-03:** choosing **Try again** returns the startup screen to
@@ -134,8 +139,8 @@ offers no action.
 5. **STARTUP-RECOVERY-05:** returning to the app while the session is in the
    retriable state retries it by itself at once; the first launch's own start
    retries nothing.
-6. **STARTUP-RECOVERY-06:** a viewer action (sign-in, local mode, choosing a
-   connection) retires **Try again**, and repeated presses while a retry runs
+6. **STARTUP-RECOVERY-06:** a viewer action (sign-in, local mode, changing
+   the server) retires **Try again**, and repeated presses while a retry runs
    dispatch one restore.
 7. **STARTUP-RECOVERY-07:** an unparseable answer (a non-JSON 200 from a proxy or
    captive portal) retries quietly like a transport failure, then shows the
@@ -143,7 +148,7 @@ offers no action.
 8. **STARTUP-RECOVERY-08:** the server comes back a minute after the reason
    appeared, and nobody touches the phone, TV or computer: the app reaches Home by
    itself within 30 s. Until then the screen does not change and, on TV, focus
-   stays on **Change connection** if the viewer moved it there.
+   stays on **Change server** if the viewer moved it there.
 9. **STARTUP-RECOVERY-09:** with the reason showing, the network comes back after
    the device was offline: an attempt starts at once, not at the next interval.
    With the app in the background nothing is tried until the viewer returns.

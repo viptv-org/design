@@ -2,7 +2,11 @@
 
 ## 2026-12-24 — Downloads belong to one server and one profile
 
-[DOWNLOADS-001 § Whose downloads the page shows](specs/behavior/downloads.md#whose-downloads-the-page-shows), [§ One server, one profile](specs/behavior/downloads.md#one-server-one-profile) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): an adult profile sees every profile's downloads on this server, its own first, and can delete any one or all of them after a confirmation. A kids profile sees and deletes only its own, with no hint of others. A download, its unsent progress and its waiting next episode belong to one server; another server's downloads show as one line with their size and a **Delete**, on adult profiles only. Refs [app#2033](https://github.com/viptv-org/app/issues/2033), [app#2044](https://github.com/viptv-org/app/issues/2044).
+[DOWNLOADS-001 § Whose downloads the page shows](specs/behavior/downloads.md#whose-downloads-the-page-shows), [§ One server, one profile](specs/behavior/downloads.md#one-server-one-profile) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): an adult profile sees every profile's downloads on this server, its own first, and can delete any one or all of them after a confirmation. A kids profile sees and deletes only its own, with no hint of others. A download, its unsent progress and its waiting next episode belong to one server; another server's downloads show as one line with their size and a **Delete**, on adult profiles only. After **Change server** the sign-in screen says "Your downloads stay on this device for when you come back." Refs [app#2033](https://github.com/viptv-org/app/issues/2033), [app#2044](https://github.com/viptv-org/app/issues/2044).
+
+## 2026-12-24 — Change server, from every screen and without losing the old one
+
+[CHANGE-SERVER-001](specs/behavior/change-server.md) (proposed), with [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [startup-recovery.md](specs/behavior/startup-recovery.md), [Settings](specs/behavior/account-and-profile-settings.md), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): **Change server** is on the startup screen (it replaces **Change connection** there), the offline banner, Downloads line and page state, in Settings above **Sign out**, on **Who's watching?** and on the PIN, **Edit profile** and account setup pages, on every client except the browser. The old session ends only when another server has signed the viewer in; until then **Back to [server]** returns to where they were. Downloads are never deleted. A kids profile gets no **Create account** and no **Use without an account** there. Refs [app#2031](https://github.com/viptv-org/app/issues/2031).
 
 ## 2026-12-24 — Downloads follow a kids profile's limits
 
@@ -19,6 +23,10 @@
 ## 2026-12-24 — An update keeps its file and its screen until it ends
 
 [app-updates.md § When the app checks](specs/behavior/app-updates.md#when-the-app-checks) and [§ Update flow](specs/behavior/app-updates.md#update-flow) (proposed): a newer build found while an update installs, or while **Allow updates** or **Let VIPTV reopen after updates** waits, is offered when that install ended or was put off. On Android 11, which closes VIPTV when the install permission is turned on, the next start continues the install once from the file it already has. With a server every start checks for updates at once; the 10-minute limit is for a return to the running app. No new copy. Refs [app#1995](https://github.com/viptv-org/app/issues/1995), [app#1994](https://github.com/viptv-org/app/issues/1994).
+
+## 2026-12-24 — An update doesn't interrupt a dialog or a text field
+
+[app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): the page around an update card works while the card shows. A download that finishes while a dialog, sheet or menu is open, or while a text field has the focus, comes back as **Update ready** and waits for **Install** instead of starting the install. No new copy. Refs [app#2017](https://github.com/viptv-org/app/issues/2017).
 
 ## 2026-12-24 — The update's settings steps notice the setting
 
