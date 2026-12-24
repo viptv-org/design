@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — The kids rule also covers Sign out and an expired session
+
+[change-server.md § Kids profiles, KIDS-SIGN-IN-001](specs/behavior/change-server.md#kids-profiles) (proposed), with [Settings](specs/behavior/account-and-profile-settings.md) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): after **Sign out** or an expired session that started from a kids profile, the sign-in screen has no **Create account** and no **Use without an account** until somebody has signed in, also after a restart. No new copy. Refs [app#2073](https://github.com/viptv-org/app/issues/2073).
+
 ## 2026-12-24 — TV: the offline banner takes its own room
 
 [offline.md § What the viewer sees, TV-BANNER-ROOM-001](specs/behavior/offline.md#what-the-viewer-sees), [app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) and [components.md § Feedback](viptv-design-system/components.md#9-feedback) (proposed): on TV the banner is one row above the page and its header instead of a card over them, so it no longer hides the page title and the focused row. The crash card, the update card and notices move down with the page. Up goes from the page to the crash card, the header and then **Retry**. No new copy. Refs [app#2070](https://github.com/viptv-org/app/issues/2070).

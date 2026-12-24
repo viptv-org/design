@@ -69,12 +69,19 @@ lose anything by trying.
 
 ## Kids profiles
 
-Changing servers never opens anything the kids profile couldn't open before.
+The sign-in screen never opens anything the kids profile couldn't open before,
+whichever way it was reached: **Change server**, **Sign out** or an expired
+session (KIDS-SIGN-IN-001, proposed).
 
 - While a kids profile is selected, or was the last one on this device, or the app
   can't tell, the sign-in screen offers neither **Use without an account** nor
   **Create account**: both would open a library without limits and without a
-  password. Another server needs a sign-in of its own.
+  password. Every way to sign in stays.
+- The rule ends when somebody has signed in or the viewer has gone back to a
+  profile that isn't a kids profile. Closing and opening the app doesn't end it,
+  and neither does what the app forgets at the end of a session.
+- A new install, and a device whose last profile wasn't a kids profile, offer
+  everything. The browser client is not part of the rule.
 - The way back returns to the same kids profile, never to **Who's watching?**.
 - The household PIN isn't asked: only the server can check it, and it is the
   server that is gone.
@@ -97,6 +104,11 @@ Changing servers never opens anything the kids profile couldn't open before.
 5. **CHANGE-SERVER-05:** from a kids profile, the sign-in screen has no **Use
    without an account** and no **Create account**, and the way back opens the
    same kids profile.
-6. **CHANGE-SERVER-06:** on TV every screen on the way has a focused control, and
+6. **KIDS-SIGN-IN-01:** after **Sign out** from a kids profile, after a session
+   that expired while one was open and after one that expired while the app was
+   closed, the sign-in screen has neither button on phone, tablet, TV and
+   desktop, also after a restart. After somebody signed in, and from any other
+   profile, both are there.
+7. **CHANGE-SERVER-06:** on TV every screen on the way has a focused control, and
    when the banner leaves while **Change server** has focus, focus returns to the
    page.
