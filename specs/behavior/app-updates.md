@@ -277,10 +277,10 @@ version and the update part are:
   from the server you are signed in to. VIPTV checks when you open the app or
   come back to it, never while you watch. When a new build is out it asks first
   and downloads it only after you choose Update.` A build with a built-in address
-  adds after the first sentence: `Without one, or when it has no update to give,
-  they come from an address built into this app.` Its Privacy panel ends with `An
-  update check can also go to the address built into this app, and says nothing
-  about what you watch.`
+  adds after the first sentence: `Without a server, or when it can’t be reached or
+  publishes no updates, they come from an address built into this app.` Its Privacy
+  panel ends with `An update check can also go to the address built into this app,
+  and says nothing about what you watch.`
 - A build with updates off (the QA torrent build) shows no update line and no
   action but keeps the version line; its Build panel reads `Experimental native
   build. There is no update check in this build: updates are installed with a
