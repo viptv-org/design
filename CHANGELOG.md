@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — The update's settings steps notice the setting
+
+[app-updates.md § Updating screen](specs/behavior/app-updates.md#updating-screen), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): **Allow updates** and **Let VIPTV reopen after updates** notice the setting the moment it is turned on. Behind the system screen the page reads **Turned on** · **Go back to continue the update.**, and the install starts once, when the viewer is back, however they got to the setting. Coming back without the install permission reads **Updates aren't allowed yet**. Refs [app#1989](https://github.com/viptv-org/app/issues/1989).
+
 ## 2026-12-24 — Every catalog row on Home ends in a See all card
 
 [copy.md § Home](viptv-design-system/copy.md#home) (proposed): Continue Watching, My List and every Home row that comes from a catalog end in a **See all** card. A catalog row loads up to 60 titles, then the card; a shorter list shows it after its last title unless the row already holds everything. Its caption on a catalog row is **Browse and filter**, with no count because the total isn't known, and its accessible name is **See all [row]**. It opens Browse on that row's list with that list's filters, and Back returns to the card. Phone, tablet, desktop and web keep the **See all** link at the end of the heading; TV draws the card only. Refs [design#405](https://github.com/viptv-org/design/issues/405).
