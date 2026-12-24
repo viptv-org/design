@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — TV: the crash card stacks under the update card and Up reaches it
+
+[app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): on TV the crash report card stacks below the update card in the top-right corner instead of being covered by it, and the cards' buttons grow with their labels. The crash card still never takes focus when it arrives. On Home and Settings it sits between the header and the page: Up from the page's top control reaches **Send report** and Up again the header; Down goes header, card, page. Closing the card, or Down from it, returns to the page control that last had focus. Refs [app#1916](https://github.com/viptv-org/app/issues/1916).
+
 ## 2026-12-24 — The update's settings steps notice the setting
 
 [app-updates.md § Updating screen](specs/behavior/app-updates.md#updating-screen), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): **Allow updates** and **Let VIPTV reopen after updates** notice the setting the moment it is turned on. Behind the system screen the page reads **Turned on** · **Go back to continue the update.**, and the install starts once, when the viewer is back, however they got to the setting. Coming back without the install permission reads **Updates aren't allowed yet**. Refs [app#1989](https://github.com/viptv-org/app/issues/1989).

@@ -162,6 +162,27 @@ screens.
   the focused card without changing the page's focus. Back closes only the
   focused card. Closing one card moves focus to the other, and closing the last
   returns to the page control that had focus before.
+- **TV crash card alone (TV-CORNER-REACH-001):** the crash card never takes
+  focus when it arrives. On Home and Settings it sits between the header and
+  the page, and each Up or Down moves one step:
+  - Up from the top control of the page goes to **Send report**, and Up again to
+    the header's selected tab. The top control is any of the featured title's
+    buttons, the first shelf when Home has no featured title, or the top control
+    of the Settings list or section. A shelf under a featured title goes to the
+    featured title first.
+  - Down from any header item goes to **Send report**, and Down again to the
+    page.
+  - Settings has no header, so Up from the card stays on the card unless an
+    offline banner is up.
+  - An offline banner keeps its place. On Home its **Retry** lies between the
+    featured title and the card, so Up goes to **Retry**, then **Send report**,
+    then the header. In Settings Up from the card goes to **Retry**.
+  - Left and Right move between **Send report** and **No** and never enter or
+    leave the card.
+  - Down from the card, and closing it with Back, **No** or **Send report**, go
+    to the page control that last had focus. Back on the card closes only the
+    card.
+  - Without a card, Up and Down on the page and the header don't change.
 - **`Update`** / **`Try again`** (download failure) starts the download.
   When it finishes the [update flow](#update-flow) starts by itself, unless the
   viewer chose **`Hide`** or the player is open; then the prompt comes back as
