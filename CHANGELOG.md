@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — Downloads follow a kids profile's limits
+
+[DOWNLOADS-001 § Kids profile limits](specs/behavior/downloads.md#kids-profile-limits) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): once the device knows a title is over a kids profile's limit or blocked, the download is no longer listed or playable on that profile and a running download for it stops. The file stays, so allowing the title again brings it back without another download. Offline, the last known rules apply. Refs [app#2021](https://github.com/viptv-org/app/issues/2021).
+
 ## 2026-12-24 — TV: the crash card stacks under the update card and Up reaches it
 
 [app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): on TV the crash report card stacks below the update card in the top-right corner instead of being covered by it, and the cards' buttons grow with their labels. The crash card still never takes focus when it arrives. On Home and Settings it sits between the header and the page: Up from the page's top control reaches **Send report** and Up again the header; Down goes header, card, page. Closing the card, or Down from it, returns to the page control that last had focus. Refs [app#1916](https://github.com/viptv-org/app/issues/1916).
