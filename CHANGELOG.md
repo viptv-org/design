@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — Every catalog row on Home ends in a See all card
+
+[copy.md § Home](viptv-design-system/copy.md#home) (proposed): Continue Watching, My List and every Home row that comes from a catalog end in a **See all** card. A catalog row loads up to 60 titles, then the card; a shorter list shows it after its last title unless the row already holds everything. Its caption on a catalog row is **Browse and filter**, with no count because the total isn't known, and its accessible name is **See all [row]**. It opens Browse on that row's list with that list's filters, and Back returns to the card. Phone, tablet, desktop and web keep the **See all** link at the end of the heading; TV draws the card only. Refs [design#405](https://github.com/viptv-org/design/issues/405).
+
 ## 2026-12-24 — TV: a title on screen stays until its logo is drawn
 
 [TV-PRESENTATION-133 § Branding layout and readiness](docs/platforms/TV_PRESENTATION_REFINEMENT.md#branding-layout-and-readiness), [copy.md](viptv-design-system/copy.md#tv-presentation-and-experimental-subtitle-timing) and [decisions.md](viptv-design-system/decisions.md) (proposed): when a card names no logo and a later answer brings one, the title stays until that logo is drawn, then they swap in place in one frame; if the logo fails, the title stays. It applies to Details, Home's featured title and the preview of a focused card on Home. A card that names its logo still reserves the slot and shows no title first. Refs [tv-web#344](https://github.com/viptv-org/tv-web/issues/344).
