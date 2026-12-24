@@ -187,13 +187,20 @@ plays the hovered title.
   runs. Tablet, desktop, web and TV draw it icon-only: an accessible
   **Add to My List**, or **Remove from My List** once the title is saved. The
   spinner a write swaps in carries no name.
-- **Shelf headings:** a row's heading is the title its provider sent. A row that
-  ends in a **See all** card keeps a **See all** link at the end of its heading on
-  phone, tablet, desktop and web. The card reads the arrow, **See all**, the row's
-  title and a caption — **“[N] titles in progress”** on Continue Watching or
+- **Shelf headings:** a row's heading is the title its provider sent. Continue
+  Watching, My List and every Home row that comes from a catalog end in a **See
+  all** card (proposed,
+  [design#405](https://github.com/viptv-org/design/issues/405)): a catalog row
+  loads up to 60 titles, then the card; a shorter list shows it after its last
+  title, unless the row already holds everything. A row that ends in the card
+  keeps a **See all** link at the end of its heading on phone, tablet, desktop and
+  web; TV draws the card only. The card reads the arrow, **See all**, the row's
+  title and a caption — **“[N] titles in progress”** on Continue Watching,
   **“[N] titles saved”** on My List, **“Everything in progress”** while a later
-  page is still unsent. Its accessible name is **See all [row]**, with **, [N]
-  titles** appended when the row knows the count. A shelf's arrows are named
+  page is still unsent, and **“Browse and filter”** on a catalog row, which never
+  shows a count. Its accessible name is **See all [row]**, with **, [N] titles**
+  appended when the row knows the count. The card opens Browse on that row's list
+  with that list's filters, and Back returns to it. A shelf's arrows are named
   **Next items** and **Previous items** and are drawn on tablet, desktop and web.
 - **Card preview** (the pointer's hover on desktop and web): its three circles are
   named **Resume** or **Play** (Resume when the title has a position),
