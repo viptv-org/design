@@ -2,7 +2,7 @@
 
 Status: **proposed** for the design contract; every state, string and rule
 below is what viptv-org/app ships at `62e0c949` (`origin/edge`, 2026-11-01),
-except the planned future feed source noted under [Availability](#availability).
+except the sections marked proposed.
 Source revision:
 app `62e0c949`, `updates/AppUpdatePrompt.kt` (prompt banner and TV card, About
 status and action labels), `updates/AppUpdater.kt` (check, download and install
