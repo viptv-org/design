@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — Change server, from every screen and without losing the old one
+
+[CHANGE-SERVER-001](specs/behavior/change-server.md) (proposed), with [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [startup-recovery.md](specs/behavior/startup-recovery.md), [Settings](specs/behavior/account-and-profile-settings.md), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): **Change server** is on the startup screen (it replaces **Change connection** there), the offline banner, Downloads line and page state, in Settings above **Sign out** and on **Who's watching?**, on every client except the browser. The old session ends only when another server has signed the viewer in; until then **Back to [server]** returns to where they were. Downloads are never deleted. A kids profile gets no **Create account** and no **Use without an account** there. Refs [app#2031](https://github.com/viptv-org/app/issues/2031).
+
 ## 2026-12-24 — A full-screen cover closes the keyboard
 
 [components.md § Overlays, COVER-KEYBOARD-001](viptv-design-system/components.md#8-overlays) and [app-updates.md § Focus and inputs](specs/behavior/app-updates.md#focus-and-inputs) (proposed): the Updating screen, the expanded cast controller, the TV remote and the iOS screen-sharing cover take focus from the page behind them and close its keyboard, which stays closed until the viewer picks a field again. The field keeps its text. When the cover goes away, focus is back on the control that had it on TV and for a hardware keyboard. No new copy. Refs [app#2004](https://github.com/viptv-org/app/issues/2004).
