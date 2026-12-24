@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — TV pages make room for larger text
+
+[components.md § Feedback, TV-TEXT-001](viptv-design-system/components.md#9-feedback) and [startup-recovery.md § Copy and placement](specs/behavior/startup-recovery.md#copy-and-placement) (proposed): on TV a block that grows with the text size pushes what follows down, a page that then doesn't fit scrolls, and the guide's rows grow so both lines of a cell fit. The player's times and still preview keep clear of the seek bar's ring. At text size 1.0 only those times move, 14 × scale down. Refs [app#2062](https://github.com/viptv-org/app/issues/2062), [app#2063](https://github.com/viptv-org/app/issues/2063), [app#2064](https://github.com/viptv-org/app/issues/2064).
+
 ## 2026-12-24 — The app can update without its server
 
 [app-updates.md § Where updates come from](specs/behavior/app-updates.md#where-updates-come-from) and [§ Sign-in and startup screens](specs/behavior/app-updates.md#sign-in-and-startup-screens), [startup-recovery.md](specs/behavior/startup-recovery.md), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): when the server gives no usable feed, or there is no server, an update comes from the address built into the app. The first sign-in step and the startup screen with its reason get **Check for updates**. **Update** on **Update required** keeps the notice open and says what it finds: **Checking for updates…**, **No newer version of VIPTV is available yet. Try again later.** or why the check failed. A device without a network reads **You're offline. Connect to the internet to check for updates.** Refs [app#2030](https://github.com/viptv-org/app/issues/2030).
