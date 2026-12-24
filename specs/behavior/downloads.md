@@ -360,9 +360,10 @@ title, and the device keeps the answer.
   title the expiry starts again at that moment.
 - A file held back this way is never deleted by expiry or to make space. It
   counts in the storage bar.
-- A download that is playing when its title stops being allowed closes as Back
-  does, with the position saved and the notice **This title is no longer
-  available on this profile.**
+- A download that is playing when its title stops being allowed closes, with the
+  position saved and the notice **This title is no longer available on this
+  profile.** It returns to the page the title was opened from, never to the
+  title's own page or its source list.
 - Without an answer the last one applies, also offline and after a restart. A
   title the server never answered for on a kids profile is held back until it
   does.
