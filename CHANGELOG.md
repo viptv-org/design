@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — TV pages make room for larger text
+
+[components.md § Feedback, TV-TEXT-001](viptv-design-system/components.md#9-feedback) and [startup-recovery.md § Copy and placement](specs/behavior/startup-recovery.md#copy-and-placement) (proposed): on TV a block that grows with the text size pushes what follows down, a page that then doesn't fit scrolls, and the guide's rows grow so both lines of a cell fit. The player's times and still preview keep clear of the seek bar's ring. At text size 1.0 only those times move, 14 × scale down. Refs [app#2062](https://github.com/viptv-org/app/issues/2062), [app#2063](https://github.com/viptv-org/app/issues/2063), [app#2064](https://github.com/viptv-org/app/issues/2064).
+
 ## 2026-12-24 — Change server, from every screen and without losing the old one
 
 [CHANGE-SERVER-001](specs/behavior/change-server.md) (proposed), with [offline.md](specs/behavior/offline.md#what-the-viewer-sees), [startup-recovery.md](specs/behavior/startup-recovery.md), [Settings](specs/behavior/account-and-profile-settings.md), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): **Change server** is on the startup screen (it replaces **Change connection** there), the offline banner, Downloads line and page state, in Settings above **Sign out**, on **Who's watching?** and on the PIN, **Edit profile** and account setup pages, on every client except the browser. The old session ends only when another server has signed the viewer in; until then **Back to [server]** returns to where they were. Downloads are never deleted. A kids profile gets no **Create account** and no **Use without an account** there. Refs [app#2031](https://github.com/viptv-org/app/issues/2031).
