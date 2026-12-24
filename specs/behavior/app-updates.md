@@ -68,16 +68,25 @@ needs to say, including a request to update the server.
 
 ## When the app checks
 
-1. **Automatically:** on launch and on every return to the app once 10 minutes
-   have passed since the last check, and at most once an hour while the app
-   stays open, when the connected server changes and when the player closes.
-   The last check is remembered across restarts. The check is quiet: no
-   spinner and no error dialog.
+1. **Automatically:** with a server, at every start of the app, at once, however
+   recent the last check was; that is what brings **`Update ready`** back after
+   a restart. While the app runs, on every return to it once 10 minutes have
+   passed since the last check, at once when the connected server changes, and
+   otherwise at most once an hour, while it stays open and when the player
+   closes. The check is quiet: no spinner and no error dialog.
 2. **On demand:** from **Settings › About VIPTV**, any time; it skips both
    limits.
 
 - A check never runs while the player is open, a return to the player
   included; a due check runs when the player closes or the app next returns.
+- **An install keeps its file and its screen.** While the Updating screen is up,
+  the steps **`Allow updates`** and **`Let VIPTV reopen after updates`** included,
+  nothing is checked: a newer build, a feed that takes the build back or a
+  change of server neither replaces the screen nor deletes the file. A check
+  that came due meanwhile runs the moment the screen goes away (the install
+  failed, was cancelled or was put off), or when the updated app starts, and a
+  newer build is offered then, also after **`Later`** on the older one. A
+  failed install keeps its message unless there is a newer build.
 - Only a check that reached the feed starts the limits. A failed check is retried
   on the next return.
 - A check fetches only the feed. No check downloads an APK, the hourly and
@@ -108,7 +117,8 @@ are on a limited connection".
   again.`**
 - The download pauses while the player is open and continues when it closes.
 - Files for other versions are deleted when a new version is found, and all
-  files once the installed build is current.
+  files once the installed build is current or the server changes. A restart
+  of VIPTV keeps the file.
 - A verified file already on disk for the offered version (an earlier accepted
   download) skips the download: the prompt offers **`Update ready`**.
 
@@ -312,6 +322,16 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
      matter how the viewer got there: **`Open settings`**, the device's own
      settings or a side panel. If VIPTV is already in front, the install
      continues at once.
+   - **Android 11 closes VIPTV when its install permission changes.** The next
+     start continues that install from the verified file, once, without another
+     press: when the viewer left the **`Allow updates`** step at most 10 minutes
+     ago, the permission is on and the server is the same. On a phone Back starts
+     VIPTV again; on Android TV Back leads to the TV's home screen, and the
+     install continues when the viewer opens VIPTV. If VIPTV starts under a
+     system screen that is still open, the page reads **`Turned on`** and waits
+     for the viewer as above. In every other case, and on any later start, the prompt
+     offers **`Update ready`**. It never continues over the player; the prompt
+     follows when the player closes.
 3. **Install.** The **Updating screen** covers the app while the APK goes into
    Android's installer session, and stays up behind Android's confirmation and
    the replacement of the process ([below](#updating-screen)). Then VIPTV
@@ -459,6 +479,9 @@ TV size.
 
 - **Phone and tablet:** the cover takes every touch; nothing behind it reacts,
   and there is no tap-outside or swipe to dismiss.
+- **Keyboard:** the cover closes it and keeps it closed, also after a return from
+  the system screen; a field behind keeps its text
+  ([COVER-KEYBOARD-001](../../viptv-design-system/components.md#8-overlays)).
 - **TV:** the screen itself takes focus while it offers nothing to choose, so a
   D-pad press cannot reach the page behind it. On the permission step the
   primary action (**`Open settings`**, or **`Try again`** on Fire TV) takes
@@ -466,7 +489,10 @@ TV size.
   cannot also open the system screen; **`Later`** is one step away. The
   reopen step does the same with **`Open settings`** and **`Skip`**, and
   focus moves to it again 700 ms after the permission step hands over. Back
-  from the system screen, a button of the step has focus.
+  from the system screen, a button of the step has focus. After **`Later`**,
+  **`Skip`** or a cancelled install, focus is back on the control of the page
+  that had it before the update prompt, without a key press
+  ([COVER-KEYBOARD-001](../../viptv-design-system/components.md#8-overlays)).
 - **Back:** while the APK is being written and once the session is committed,
   Back does nothing — Android cannot cancel the install at that point. On the
   permission step Back is **`Later`**: it leaves the screen, puts that version
@@ -486,6 +512,8 @@ TV size.
 | The viewer chooses **`Later`** (or Back) on the permission step | The screen goes away and that version is not offered again until the app restarts. |
 | The reopen step's settings screen doesn't open | The install continues at once, as after **`Skip`**. |
 | The player opens while the reopen step is up | The step goes away without being remembered; the prompt offers **`Install`** again after playback. |
+| The player opens while the APK is being written | The install stops; the prompt offers **`Install`** again after playback. |
+| Android 11 closes VIPTV when the install permission is turned on | The next start shows the Updating screen and the install goes on. |
 
 ### Timing
 
@@ -661,10 +689,11 @@ download, verification and Updating screen. What differs:
     downloads nothing before **`Update`**; `Later` dismisses it and
     the app stays usable, every return to the app shows it again, and a later
     check that finds no newer build clears it.
-16. **AND-APP-UPDATE-16:** launch and a return to the app check when 10 minutes
-    have passed since the last check, the app checks again each hour it stays
-    open outside the player, and the other automatic checks run at most once
-    an hour; the last check survives a restart; a return while the player
+16. **AND-APP-UPDATE-16:** with a server every start checks at once, also a
+    minute after the last check; a return to the running app checks when 10
+    minutes have passed since the last check, a change of server checks at once,
+    the app checks again each hour it stays open outside the player, and the
+    other automatic checks run at most once an hour; a return while the player
     is open does not check; `Check for updates` always checks; a failed check
     does not start either limit, is retried on the next return, and leaves an
     offered, downloading or downloaded build in place without showing an error.
@@ -697,3 +726,13 @@ download, verification and Updating screen. What differs:
     `Version {version}` under the title **VIPTV** and never repeat it in the
     update lines; a build with no version reads `Development build` there. TV
     draws the same value as the trailing value of its **Version** row.
+22. **AND-APP-UPDATE-22:** a newer build published while the APK is written,
+    while Android installs or asks for its confirmation, or while a settings
+    step is up changes nothing on screen, and the running install finishes with
+    its own file. The newer build is offered right after that install failed,
+    was cancelled or was put off, or when the updated app starts.
+23. **AND-APP-UPDATE-23:** on Android 11, turning the install permission on from
+    **`Allow updates`** closes VIPTV; opening it again within 10 minutes
+    continues the install without another press and downloads nothing. A second
+    start, a later one, one with the permission off and one with the player
+    open don't: they offer **`Update ready`**.
