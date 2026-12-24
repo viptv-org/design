@@ -448,6 +448,9 @@ TV size.
 
 - **Phone and tablet:** the cover takes every touch; nothing behind it reacts,
   and there is no tap-outside or swipe to dismiss.
+- **Keyboard:** the cover closes it and keeps it closed, also after a return from
+  the system screen; a field behind keeps its text
+  ([COVER-KEYBOARD-001](../../viptv-design-system/components.md#8-overlays)).
 - **TV:** the screen itself takes focus while it offers nothing to choose, so a
   D-pad press cannot reach the page behind it. On the permission step the
   primary action (**`Open settings`**, or **`Try again`** on Fire TV) takes
