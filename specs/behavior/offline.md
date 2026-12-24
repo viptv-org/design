@@ -66,17 +66,26 @@ the download engine.
   is pressed. The banner grows with its text and the page starts below it. In a
   window less than 600 tall the message stays on one row and stops growing when
   it fills it, which leaves room for the page and the cast mini player.
-- **TV banner:** the same message and **Retry** in the TV outage card centred
-  at the top (96 × scale from the top edge, 980 × scale wide, radius
-  28 × scale): a 72 × scale round cause icon, the message bold 44 × scale /
-  52 × scale, then **Retry** and **Change server** as 72 × scale `TvAction`s at
-  its bottom left. It never takes focus by itself; Up from the topmost control of
-  the page reaches **Retry**, Right moves to **Change server** and Down returns to
-  the page. When it leaves while focused, focus
-  goes back to the page.
+- **TV banner (proposed, TV-BANNER-ROOM-001):** the same message, **Retry** and
+  **Change server** in one row above the page and its header. The banner takes
+  its own room: every page starts below it and nothing is drawn under it. Only
+  the player, the source sheet and the pages without a banner keep the full
+  screen.
+  - The card is centred, 32 × scale from the top edge and at least 96 × scale
+    from the sides, radius 28 × scale, surface colour: a 56 × scale round cause
+    icon, the message bold 32 × scale / 40 × scale, then the actions as
+    72 × scale `TvAction`s. At larger text sizes the message takes a second
+    line, then stops growing.
+  - It never takes focus by itself. Up from the page goes to the header, and Up
+    from the header, or from the topmost control of a page without one, reaches
+    **Retry**. Right moves to **Change server**. Down returns to the header's
+    selected tab, or to the page when it has no header.
+  - When it comes or goes, the focus stays on the same item and that item stays
+    fully visible. When it leaves while focused, focus goes back to the page.
 - **Notices and the banner:** a notice and the banner never overlap, on any
   layout, at any text size and whatever the notice says. The notice is placed
-  from the banner's edges: on TV it sits 20 × scale below the banner. On the other
+  from the banner's edges: on TV it keeps its place in the page, which starts below
+  the banner. On the other
   layouts it keeps its place at the bottom while there is room; in a short
   window it follows
   [NOTICE-DOCK-001](../../viptv-design-system/components.md#9-feedback). The
@@ -134,9 +143,12 @@ the download engine.
    banner **Can't reach your server.** with **Retry** and no Dismiss, and on TV
    and desktop with **Change server**; Play
    reports the server failure, never a Downloads message.
-7. **OFFLINE-07:** on TV the banner never takes focus; Up from the top of a
-   page reaches **Retry**, Right **Change server**, Down returns to the page, and
-   when the server answers the banner leaves and focus returns to the page.
+7. **OFFLINE-07:** on TV the banner never takes focus; Up from the header, or
+   from the top of a page without one, reaches **Retry**, Right **Change server**,
+   Down returns to the page, and when the server answers the banner leaves and
+   focus returns to the page. On every TV page, at text sizes 1 and 2, no focused
+   item and no title lies under the banner, and the focused item stays the same
+   and fully visible when the banner comes and goes.
 8. **OFFLINE-08:** with the banner up, a one-line and a two-line notice, with and
    without **Undo**, stay clear of the banner and the bottom bar on phone, tablet,
    desktop, browser and TV, on Home and on Details, at every text size. When the

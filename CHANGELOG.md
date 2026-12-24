@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — TV: the offline banner takes its own room
+
+[offline.md § What the viewer sees, TV-BANNER-ROOM-001](specs/behavior/offline.md#what-the-viewer-sees), [app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) and [components.md § Feedback](viptv-design-system/components.md#9-feedback) (proposed): on TV the banner is one row above the page and its header instead of a card over them, so it no longer hides the page title and the focused row. The crash card, the update card and notices move down with the page. Up goes from the page to the crash card, the header and then **Retry**. No new copy. Refs [app#2070](https://github.com/viptv-org/app/issues/2070).
+
 ## 2026-12-24 — TV pages make room for larger text
 
 [components.md § Feedback, TV-TEXT-001](viptv-design-system/components.md#9-feedback) and [startup-recovery.md § Copy and placement](specs/behavior/startup-recovery.md#copy-and-placement) (proposed): on TV a block that grows with the text size pushes what follows down, a page that then doesn't fit scrolls, and the guide's rows grow so both lines of a cell fit. The player's times and still preview keep clear of the seek bar's ring. At text size 1.0 only those times move, 14 × scale down. Refs [app#2062](https://github.com/viptv-org/app/issues/2062), [app#2063](https://github.com/viptv-org/app/issues/2063), [app#2064](https://github.com/viptv-org/app/issues/2064).
