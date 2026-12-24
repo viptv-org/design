@@ -4,6 +4,10 @@
 
 [app-updates.md § When the app checks](specs/behavior/app-updates.md#when-the-app-checks) and [§ Update flow](specs/behavior/app-updates.md#update-flow) (proposed): a newer build found while an update installs, or while **Allow updates** or **Let VIPTV reopen after updates** waits, is offered when that install ended or was put off. On Android 11, which closes VIPTV when the install permission is turned on, the next start continues the install once from the file it already has. With a server every start checks for updates at once; the 10-minute limit is for a return to the running app. No new copy. Refs [app#1995](https://github.com/viptv-org/app/issues/1995), [app#1994](https://github.com/viptv-org/app/issues/1994).
 
+## 2026-12-24 — An update doesn't interrupt a dialog or a text field
+
+[app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): the page around an update card works while the card shows. A download that finishes while a dialog, sheet or menu is open, or while a text field has the focus, comes back as **Update ready** and waits for **Install** instead of starting the install. No new copy. Refs [app#2017](https://github.com/viptv-org/app/issues/2017).
+
 ## 2026-12-24 — The update's settings steps notice the setting
 
 [app-updates.md § Updating screen](specs/behavior/app-updates.md#updating-screen), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): **Allow updates** and **Let VIPTV reopen after updates** notice the setting the moment it is turned on. Behind the system screen the page reads **Turned on** · **Go back to continue the update.**, and the install starts once, when the viewer is back, however they got to the setting. Coming back without the install permission reads **Updates aren't allowed yet**. Refs [app#1989](https://github.com/viptv-org/app/issues/1989).
