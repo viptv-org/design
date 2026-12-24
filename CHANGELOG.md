@@ -3,6 +3,7 @@
 ## 2026-12-24 — TV: the crash card stacks under the update card and Up reaches it
 
 [app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): on TV the crash report card stacks below the update card in the top-right corner instead of being covered by it, and the cards' buttons grow with their labels. The crash card still never takes focus when it arrives. On Home and Settings it sits between the header and the page: Up from the page's top control reaches **Send report** and Up again the header; Down goes header, card, page. Closing the card, or Down from it, returns to the page control that last had focus. Refs [app#1916](https://github.com/viptv-org/app/issues/1916).
+
 ## 2026-12-24 — A full-screen cover closes the keyboard
 
 [components.md § Overlays, COVER-KEYBOARD-001](viptv-design-system/components.md#8-overlays) and [app-updates.md § Focus and inputs](specs/behavior/app-updates.md#focus-and-inputs) (proposed): the Updating screen, the expanded cast controller, the TV remote and the iOS screen-sharing cover take focus from the page behind them and close its keyboard, which stays closed until the viewer picks a field again. The field keeps its text. When the cover goes away, focus is back on the control that had it on TV and for a hardware keyboard. No new copy. Refs [app#2004](https://github.com/viptv-org/app/issues/2004).
