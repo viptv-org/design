@@ -448,6 +448,9 @@ TV size.
 
 - **Phone and tablet:** the cover takes every touch; nothing behind it reacts,
   and there is no tap-outside or swipe to dismiss.
+- **Keyboard:** the cover closes it and keeps it closed, also after a return from
+  the system screen; a field behind keeps its text
+  ([COVER-KEYBOARD-001](../../viptv-design-system/components.md#8-overlays)).
 - **TV:** the screen itself takes focus while it offers nothing to choose, so a
   D-pad press cannot reach the page behind it. On the permission step the
   primary action (**`Open settings`**, or **`Try again`** on Fire TV) takes
@@ -455,7 +458,10 @@ TV size.
   cannot also open the system screen; **`Later`** is one step away. The
   reopen step does the same with **`Open settings`** and **`Skip`**, and
   focus moves to it again 700 ms after the permission step hands over. Back
-  from the system screen, a button of the step has focus.
+  from the system screen, a button of the step has focus. After **`Later`**,
+  **`Skip`** or a cancelled install, focus is back on the control of the page
+  that had it before the update prompt, without a key press
+  ([COVER-KEYBOARD-001](../../viptv-design-system/components.md#8-overlays)).
 - **Back:** while the APK is being written and once the session is committed,
   Back does nothing — Android cannot cancel the install at that point. On the
   permission step Back is **`Later`**: it leaves the screen, puts that version
