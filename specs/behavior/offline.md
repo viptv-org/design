@@ -29,8 +29,12 @@ the download engine.
     health check). A request that connected but timed out waiting for its
     answer is a slow server, not an unreachable one: it shows its own
     "took too long" message with a retry and leaves this state alone.
-- **Cold start with downloads.** With no network the app opens Downloads at
-  once. With a network it restores the saved session; if the restore has not
+- **Cold start with downloads.** This is for the last open profile's downloads
+  on the server whose session is saved
+  ([DOWNLOADS-001](downloads.md#one-server-one-profile)). The app reads both
+  from the device first; when either is missing it starts as it does without
+  downloads. With no network the app then opens Downloads without asking the
+  server. With a network it restores the saved session; if the restore has not
   answered within the start limit (4 s), the app asks the server's health
   endpoint. A server that answers keeps the app on the startup screen until the
   restore finishes, so a slow start never flashes the offline state. A failed

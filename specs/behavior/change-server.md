@@ -47,7 +47,7 @@ lose anything by trying.
   - local mode: **"Your profiles and progress stay on this device. Nothing changes
     until another server has signed you in."**;
   - where the app has downloads, followed by **"Your downloads stay on this
-    device."**
+    device for when you come back."**
   - on TV "this TV" takes the place of "this device".
 - The last row is the way back: **Back to [server]**, **Back to this device** (TV:
   **Back to this TV**) in local mode, **Back to your server** when the address isn't known. Back on the
@@ -63,7 +63,9 @@ lose anything by trying.
   server.
 - When the new server has signed the viewer in, the app forgets the old
   session, its last profile, recent searches and the page to reopen. Downloads
-  are never deleted.
+  are never deleted. They [belong to the old server](downloads.md#one-server-one-profile):
+  on the new one an adult profile sees only how much space they use, and they are
+  listed again back on the old one.
 - Local mode chosen on the sign-in screen (**Use without an account**) replaces a
   server session the same way.
 
@@ -99,8 +101,8 @@ session (KIDS-SIGN-IN-001, proposed).
 3. **CHANGE-SERVER-03:** the app is closed on the sign-in screen after **Change
    server** and started again: it restores the old server.
 4. **CHANGE-SERVER-04:** another server signs the viewer in: the old session is
-   gone from the device, downloads are still there, and the old server can be
-   signed in to again.
+   gone from the device and the old server can be signed in to again. Its downloads
+   are still on the device: not listed on the new server, listed again on the old one.
 5. **CHANGE-SERVER-05:** from a kids profile, the sign-in screen has no **Use
    without an account** and no **Create account**, and the way back opens the
    same kids profile.
