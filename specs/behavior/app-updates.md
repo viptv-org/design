@@ -165,10 +165,10 @@ screens.
 - **`Update`** / **`Try again`** (download failure) starts the download.
   When it finishes the [update flow](#update-flow) starts by itself, unless the
   viewer chose **`Hide`**, the player is open, or the viewer is in the middle of
-  something on the page: a dialog, sheet or menu is open, or a text field has
-  the focus. Then the prompt comes back as **`Update ready`**, the dialog or the
-  text stays as it was, and nothing installs until **`Install`**, also after the
-  dialog closes.
+  something on the page: a dialog, sheet or menu is open, the TV remote or the
+  expanded cast controller covers it, or a text field has the focus. Then the
+  prompt comes back as **`Update ready`**, the page stays as it was, and nothing
+  installs until **`Install`**, also after the dialog closes.
 - **`Hide`** (TV Back too) closes the prompt and the download continues;
   About shows its progress.
 - **`Cancel`** stops the download, keeps the partial file for a later resume
