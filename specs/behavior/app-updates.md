@@ -217,16 +217,16 @@ can't get past these screens still has a way to update.
   don't have it; a build without any address to ask doesn't show it.
 - **One action** with the labels of [About](#settings--about-viptv): **`Check for
   updates`**, **`Download update`**, **`Cancel download`** or **`Install update`**.
-- **One line** with About's status text. It shows only once the viewer checked here,
-  or while an update waits; a normal launch shows the action alone. It never reads
-  `Not checked yet` and has no last-check line.
+- **One line** with About's status text, under the action. It shows only once the
+  viewer checked here, or while an update waits; a normal launch shows the action
+  alone. Its place is kept, so the action doesn't move when an answer arrives. It
+  never reads `Not checked yet` and has no last-check line.
 - **An update that a quiet check finds** changes the action to **`Download update`**
   and shows `VIPTV {version} is available · {size}`; no prompt covers the screen.
 - **Phone, tablet and desktop:** a text button, centred under the last choice (8 under
-  it on phones and tablets, 12 on desktop and on the startup screen), in
+  it on phones, 12 on tablets, desktop and the startup screen), in
   `color.text.secondary`, or `color.accent.default` for **`Download update`** and
-  **`Install update`**. The line sits above it, centred, 13 sp / 18 sp,
-  `color.text.secondary`.
+  **`Install update`**. The line is centred, 13 sp / 18 sp, `color.text.secondary`.
 - **TV:** the last button in the row under the message, 360 × 72 × scale like the
   others: after **Try again** on the welcome screen, after **Change connection** on
   the startup screen. The line sits 12 × scale under the row, centred, 24 × scale at a
@@ -245,9 +245,10 @@ this server's current catalog and playback APIs.`, **`Update`** · **`Not now`**
 | The check failed | the failure line from [About](#settings--about-viptv) | **`Try again`** · **`Not now`** |
 | An update was found | the notice goes; the download starts and the prompt shows it | |
 
-**`Not now`** while it checks downloads nothing; an update that is found after that
-is offered with the ordinary prompt. This holds on every screen that shows the
-notice.
+The answer shows in the notice alone: the line under the screen's own action stays
+empty. **`Not now`** while it checks downloads nothing. An update that is found after
+that is the quiet **`Download update`** on these screens, and the ordinary prompt
+everywhere else the notice shows.
 
 ## Settings › About VIPTV
 
