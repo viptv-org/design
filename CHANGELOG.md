@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-23 — A phone page that only says something scrolls when it doesn't fit
+
+[components.md § Empty states and artwork, PAGE-MESSAGE-001](viptv-design-system/components.md#13-empty-states-and-artwork) and [live-empty-state.md](specs/behavior/live-empty-state.md) (proposed): on a phone, at every text size, every line and button of an empty page, a failed page, Live's set-up page, startup, the update page or a message in the player can be reached above the docked bars, and none of its text is cut. When it doesn't fit, it scrolls together with the controls above it. Refs [app#1953](https://github.com/viptv-org/app/issues/1953).
+
 ## 2026-12-23 — Phone Live keeps a channel row in reach at every text size
 
 [live-native-tv.md § Phone grid guide](specs/behavior/live-native-tv.md#phone-grid-guide) (proposed): when two channel rows don't fit under the search field, the chips and the panel, those scroll away with the list, so a whole row can be reached and no button ends behind a docked bar. At the end of the list the last row scrolls clear of **Jump to now**. Nothing else changes at text size 1.0 on 390 × 844. Refs [app#1945](https://github.com/viptv-org/app/issues/1945).
