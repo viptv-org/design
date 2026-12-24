@@ -346,6 +346,32 @@ row reads `Watched · kept`, any other kept row ends `· Kept`. **Don't keep**
 clears it: a watched item's expiry restarts from now, and the item is again
 evictable in its turn.
 
+## Kids profile limits
+
+A kids profile's downloads follow its age limit, its approved and blocked
+titles and its setting for titles without a rating. The server decides per
+title, and the device keeps the answer.
+
+- Once the device knows a title is no longer allowed, that title leaves the
+  profile's Downloads page and doesn't play from the device. A download still
+  running for it stops.
+- The file stays. When the title is allowed again it is listed again without a
+  new download, and a stopped download goes on where it was. For a watched
+  title the expiry starts again at that moment.
+- A file held back this way is never deleted by expiry or to make space. It
+  counts in the storage bar.
+- A download that is playing when its title stops being allowed closes as Back
+  does, with the position saved and the notice **This title is no longer
+  available on this profile.**
+- Without an answer the last one applies, also offline and after a restart. A
+  title the server never answered for on a kids profile is held back until it
+  does.
+- Only the refused episodes of a series leave.
+- A profile without a limit sees every row as before.
+
+The device asks when the profile opens, when its limits changed, and every 30
+seconds while a download plays or transfers.
+
 ## Settings › Downloads
 
 Under **This device** ([ACCT-SPLIT-001](account-and-profile-settings.md)),
