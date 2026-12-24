@@ -175,7 +175,7 @@ it, and a group with no rows on a platform is left out together with its label.
 |---|---|---|
 | 1 | **Profile** | Profile · Switch profile (TV only) · Linked services · Parental controls · Import from Stremio |
 | 2 | **Playback** | Playback · Subtitles & audio |
-| 3 | **Account** | Account & security · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Sign out · Delete account |
+| 3 | **Account** | Account & security · Household PIN · Devices & sessions · Add a device · Add-ons · Source integrations · VOD matches · Playback gateways · Change server (not in the browser) · Sign out · Delete account |
 | 4 | **This device** | Display · Downloads (where the platform has downloads) · Watch on TV (Android phone and tablet) · Notifications (only where implemented) |
 | 5 | **About & Help** | About · Help |
 
@@ -186,7 +186,8 @@ it, and a group with no rows on a platform is left out together with its label.
   in that order, on every platform where they exist, so they sit above This
   device and About & Help. They are never pinned to the bottom of a rail or
   list, and never moved below About & Help. On TV, where Delete account is
-  absent, Sign out is the Account group's last row.
+  absent, Sign out is the Account group's last row. **Change server** is the row
+  above Sign out on every client except the browser app.
 - Every platform shows **This device** with at least **Display**, so Settings
   always has five groups. No **This device** label is drawn over an empty group.
 
@@ -481,7 +482,12 @@ Title **Account**. Rows, in order, each its own page or dialog:
 8. **Playback gateways** — the account's own gateways, gateways shared with it,
    and their access grants; see
    [Playback gateways](#playback-gateways-baseline).
-9. **Sign out** — danger, last but one, with the existing confirmation. Title
+9. **Change server** — the row above Sign out, not in the browser app. It opens
+   the sign-in screen in the frame of the press and keeps this session until
+   another server has signed the viewer in, so it asks nothing first
+   ([CHANGE-SERVER-001](change-server.md)). It stays while the server can't be
+   reached. In local mode the last row covers it.
+10. **Sign out** — danger, last but one, with the existing confirmation. Title
     **Sign out of VIPTV on this phone?** on phone, **Sign out of VIPTV on this
     device?** on tablet, desktop and web, **Sign out of this TV?** on TV, with
     **"Your profiles and progress stay on your account."** · Cancel · Sign out
@@ -490,7 +496,7 @@ Title **Account**. Rows, in order, each its own page or dialog:
     device. You'll choose a server or local mode next."** (TV: **"Your local
     library and progress stay on this TV. You'll choose a server or local mode
     next."**) · Cancel · Change connection (danger).
-10. **Delete account** — danger, last, the page in
+11. **Delete account** — danger, last, the page in
     [Delete account](#delete-account).
 
 A paired session has the same rows as a password sign-in. The TV does not
@@ -1627,6 +1633,7 @@ empty and the PIN is well formed), secondary **Cancel**.
 |---|---|---|---|
 | Switch profile | Profile card → **Switch profile** | Rail profile card → **Switch profile** | **Switch profile** rail row → Who's watching? |
 | Delete profile | Dialog over the Profile page | Dialog over the Profile page | Full-page dialog, Cancel focused |
+| Change server | Row → sign-in screen | Desktop: row → sign-in screen; not in the browser | Rail row → sign-in choice |
 | Sign out | Danger row → confirmation | Danger row → confirmation | Danger row → confirmation (`Tv3SignOut`) |
 | Household PIN | Own page with 4–8 digit fields | Own page | Last row of Parental controls |
 | Devices | Own page; row actions in a **More** sheet | Own page; inline **Rename** and **Sign out** | Own page; OK opens the row's panel; no **Sign out of all devices** |
@@ -1655,8 +1662,8 @@ web** only when the server refuses the list, and the pages that need a browser s
    **This device** label is drawn and About & Help follows Account directly.
 2. **ACCT-SPLIT-02** The Account group shows Account & security, Household PIN,
    Devices & sessions, Add a device, Add-ons, Source integrations, VOD matches,
-   Playback gateways, Sign out and Delete account (no standalone Xtream
-   connections row), with Sign out and Delete account its last two rows; no row
+   Playback gateways, Change server (not in the browser), Sign out and Delete
+   account (no standalone Xtream connections row), with Sign out and Delete account its last two rows; no row
    in it changes a single profile's playback.
 3. **ACCT-SPLIT-03** The Playback group holds Playback and Subtitles & audio; on
    desktop and web the sidebar is no longer titled Account, and neither page is

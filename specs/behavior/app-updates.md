@@ -72,8 +72,10 @@ asked in this order. When the first gives a usable feed, the second isn't asked.
 1. **The server's feed**, `<server origin>/updates/android/update.json`. The server is
    the one the viewer is signed in to; without a session, the one they last tried:
    the saved server a start could not reach, the server of an expired session, or
-   the address of the last sign-in, a pairing code included. Signing out,
-   **Change connection**, deleting the account and local mode forget it.
+   the address of the last sign-in, a pairing code included. After **Change server**
+   it stays the old server until the viewer tries another one, and going back
+   ([CHANGE-SERVER-001](change-server.md)) makes it the old server again. Signing
+   out, deleting the account and local mode forget it.
 2. **The address built into the app.** Whoever builds the app passes it; it is in no
    repository. It serves builds signed with the same key as the app it is built
    into, so development and release builds have different addresses.
@@ -244,8 +246,8 @@ there, with **`Check for updates`**, **`Download update`** or **`Update`** on th
 Proposed ([app#2030](https://github.com/viptv-org/app/issues/2030)). A viewer who
 can't get past these screens still has a way to update.
 
-- **Where:** the first step of sign-in (TV: the welcome screen), and the startup
-  screen once it shows why it is stuck
+- **Where:** the first step of sign-in (TV: the welcome screen, or after **Change
+  server** the sign-in choice), and the startup screen once it shows why it is stuck
   ([STARTUP-RECOVERY-001](startup-recovery.md#copy-and-placement)). Not on the later
   sign-in steps, and not while the app is starting normally. The browser and iOS
   don't have it; a build without any address to ask doesn't show it.
@@ -262,8 +264,9 @@ can't get past these screens still has a way to update.
   `color.text.secondary`, or `color.accent.default` for **`Download update`** and
   **`Install update`**. The line is centred, 13 sp / 18 sp, `color.text.secondary`.
 - **TV:** the last button in the row under the message, 360 × 72 × scale like the
-  others: after **Try again** on the welcome screen, after **Change connection** on
-  the startup screen. The line sits 12 × scale under the row, centred, 24 × scale at a
+  others: after **Try again** on the welcome screen, after **Change server** on
+  the startup screen. After **Change server** it stands on the sign-in choice, under
+  the text beside the artwork. The line sits 12 × scale under the row, centred, 24 × scale at a
   32 × scale line height, `color.text.body`. It never takes focus by itself.
 
 ### Update required on these screens
@@ -838,8 +841,8 @@ download, verification and Updating screen. What differs:
     local mode, it asks the built-in address and offers the newer build from there.
 27. **AND-APP-UPDATE-27:** the server goes away while its update is downloading or
     downloaded, and comes back: the file is kept, nothing older is offered, and
-    **`Install`** installs it. After **Change connection**, signing out or local mode
-    the update is gone.
+    **`Install`** installs it. After signing in to another server, signing out or
+    local mode the update is gone.
 28. **AND-APP-UPDATE-28:** the sign-in screen, the startup screen with its reason and
     About each lead to an installed update without a signed-in server, on phone,
     tablet, TV and desktop. A normal launch shows **`Check for updates`** on sign-in

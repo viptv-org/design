@@ -11,11 +11,14 @@ Source: `state/ControllerConnectivity.kt`, `state/ControllerSession.kt`
 ## Scope
 
 Every layout shows the same server-down banner with the same copy and
-**Retry**; it has no Dismiss. Only layouts that have Downloads (Android phone
+**Retry**, and with **Change server** when the server can't be reached; it has no
+Dismiss. Only layouts that have Downloads (Android phone
 and tablet) also start offline, show the page state and add
 "Downloads still play." to the message. TV, desktop and the browser have no
 Downloads: their banner reads the cause alone (**Can't reach your server.**)
-with **Retry**. Android TV does not run the download engine.
+with **Retry** and **Change server**, except in the browser, which has no
+**Change server** ([CHANGE-SERVER-001](change-server.md)). Android TV does not run
+the download engine.
 
 ## When the app is offline
 
@@ -49,14 +52,16 @@ with **Retry**. Android TV does not run the download engine.
 
 - **Banner:** under the header on every page except Downloads, Player and the
   entry/profile screens. A 36 round icon (wifi-off for no network, cloud-off for
-  the server), the message, and under it **Retry** and, where the layout has
-  Downloads, **Downloads** pills. Max width 520, radius 20, surface colour. It
+  the server), the message, and under it **Retry**, **Change server** (server
+  unreachable only) and, where the layout has Downloads, **Downloads** pills. Pills
+  that don't fit one row wrap onto the next. Max width 520, radius 20, surface colour. It
   stays until the server answers; there is no Dismiss.
 - **Banner at larger text sizes (proposed,
   [DOCK-TEXT-001](../../viptv-design-system/components.md#9-feedback)):** the
   pills sit beside the icon, under the message. When they don't fit there they
-  take their own row across the banner, below the icon and the message, and their
-  labels stop growing at the size where both pills still fit that row. The room is
+  take their own rows across the banner, below the icon and the message, and their
+  labels stop growing at the size where **Retry** and **Downloads** still fit one
+  row. The room is
   worked out with **Checking…**, the longer label, so nothing moves when **Retry**
   is pressed. The banner grows with its text and the page starts below it. In a
   window less than 600 tall the message stays on one row and stops growing when
@@ -64,9 +69,10 @@ with **Retry**. Android TV does not run the download engine.
 - **TV banner:** the same message and **Retry** in the TV outage card centred
   at the top (96 × scale from the top edge, 980 × scale wide, radius
   28 × scale): a 72 × scale round cause icon, the message bold 44 × scale /
-  52 × scale, then **Retry** as a 72 × scale `TvAction` at its bottom left. It
-  never takes focus by itself; Up from the topmost control of the page reaches
-  **Retry** and Down returns to the page. When it leaves while focused, focus
+  52 × scale, then **Retry** and **Change server** as 72 × scale `TvAction`s at
+  its bottom left. It never takes focus by itself; Up from the topmost control of
+  the page reaches **Retry**, Right moves to **Change server** and Down returns to
+  the page. When it leaves while focused, focus
   goes back to the page.
 - **Notices and the banner:** a notice and the banner never overlap, on any
   layout, at any text size and whatever the notice says. The notice is placed
@@ -81,13 +87,14 @@ with **Retry**. Android TV does not run the download engine.
   without a download opens nothing, so the press answers in the same frame with
   the notice **Needs a connection**. A press that opens a page shows no notice
   for being offline.
-- **Downloads line:** the icon and message at body colour, with **Retry** at the
-  end of the line. Network-only actions on rows stay disabled with **Needs a
+- **Downloads line:** the icon and message at body colour, with **Retry** and
+  **Change server** at the end of the line, or under the message when the line is
+  narrower than 560. Network-only actions on rows stay disabled with **Needs a
   connection**.
 - **Page state (started offline only).** Until the server answers, every page
   except Downloads and Settings (which keeps **Sign out** reachable) draws the shared page state instead of its content: the
   cause icon, the cause title, **This page needs your server. Your downloads
-  still play.**, then **Retry** (primary) and **Downloads**. It replaces the
+  still play.**, then **Retry** (primary), **Downloads** and **Change server**. It replaces the
   banner on that page. No request is sent for the page and no request error is
   shown.
 
@@ -124,11 +131,12 @@ with **Retry**. Android TV does not run the download engine.
 5. **OFFLINE-05:** when the server answers, a viewer still on the Downloads
    landing goes Home; a viewer on another page stays there and it loads.
 6. **OFFLINE-06:** on TV, desktop and the browser a server outage shows the
-   banner **Can't reach your server.** with **Retry** and no Dismiss; Play
+   banner **Can't reach your server.** with **Retry** and no Dismiss, and on TV
+   and desktop with **Change server**; Play
    reports the server failure, never a Downloads message.
 7. **OFFLINE-07:** on TV the banner never takes focus; Up from the top of a
-   page reaches **Retry**, Down returns to the page, and when the server answers
-   the banner leaves and focus returns to the page.
+   page reaches **Retry**, Right **Change server**, Down returns to the page, and
+   when the server answers the banner leaves and focus returns to the page.
 8. **OFFLINE-08:** with the banner up, a one-line and a two-line notice, with and
    without **Undo**, stay clear of the banner and the bottom bar on phone, tablet,
    desktop, browser and TV, on Home and on Details, at every text size. When the
@@ -138,5 +146,5 @@ with **Retry**. Android TV does not run the download engine.
    Continue Watching card shows no offline notice.
 10. **OFFLINE-10:** at text sizes 1.0, 1.3, 1.5 and 2.0 on a 390 × 844,
     360 × 640 and 640 × 360 phone, the banner shows its whole message and whole
-    **Retry**, **Checking…** and **Downloads** labels, and keeps its size when
+    **Retry**, **Checking…**, **Change server** and **Downloads** labels, and keeps its size when
     **Retry** is pressed.

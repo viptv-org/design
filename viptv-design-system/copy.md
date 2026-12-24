@@ -290,7 +290,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Paging footer: a finished list reads **"You’ve reached the end."**; a later page that fails reads **"Couldn’t load more"** with a **Retry** button.
 - Still checking [2] addons
 - Partial add-on failure (ADDON-FAILURE-001): a Browse/Discover page that loaded shows this above the grid and a Details page near the metadata, only when some results loaded — **`[Add-on] didn't respond`** (two add-ons: **`[Add-on] and [Add-on] didn't respond`**; more: **`[Add-on] and [N] more didn't respond`**) with the action **Manage add-ons** opening Settings › Add-ons. It never replaces or hides the results that loaded.
-- Offline ([OFFLINE-001](../specs/behavior/offline.md)): **You're offline. Downloads still play.** (no network) · **Can't reach your server. Downloads still play.** (network up, server down); on layouts without Downloads the banner reads **You're offline.** / **Can't reach your server.** · page state **You're offline** / **Can't reach your server** with "This page needs your server. Your downloads still play." · **Retry** (pending **Checking…**) · **Downloads** · notice for a played title without a download **Needs a connection**.
+- Offline ([OFFLINE-001](../specs/behavior/offline.md)): **You're offline. Downloads still play.** (no network) · **Can't reach your server. Downloads still play.** (network up, server down); on layouts without Downloads the banner reads **You're offline.** / **Can't reach your server.** · page state **You're offline** / **Can't reach your server** with "This page needs your server. Your downloads still play." · **Retry** (pending **Checking…**) · **Downloads** · **Change server** (server down only, not in the browser) · notice for a played title without a download **Needs a connection**.
 - Pending labels (on the acted element, never a toast; §1 button state): **Saving…** · **Removing…** · **Installing…** · **Connecting…** · **Checking…** · **Signing in…** · the play-trigger **Starting playback** (accessible name). The failure line that follows a revert is the existing inline error with **Retry**, not a toast.
 
 ## Errors
@@ -408,6 +408,8 @@ The shared account lockout line, on every `429` from the shared account lockout 
 - TV welcome (`TvWelcome`): the wordmark over "Your shows, channels and progress. All in one place.", **Sign in** and, on local builds, **Use without an account**, with **Check for updates** (proposed) under them; local builds read "Your addons and playback stay on this device. No account, profiles, or sync." under the actions.
 - TV choice (`TvSignInChoice`): heading **Sign in to VIPTV**, **Use your phone** · "Scan a QR code — quickest", **Use a browser** · "Go to a web address and type a code", **Use a password**, local builds **Use without an account** · "Everything stays on this TV", and beside the artwork "All of these reach the same VIPTV account. You can add more ways to sign in later from your phone or computer.".
 
+- After **Change server** ([CHANGE-SERVER-001](../specs/behavior/change-server.md), proposed), on phone, tablet, desktop and TV: heading **Sign in to another server** over "You stay signed in to [server] until another server has signed you in." ("your server" when its address isn't known; from local mode "Your profiles and progress stay on this device. Nothing changes until another server has signed you in."), followed by "Your downloads stay on this device." where the app has downloads. The last row is **Back to [server]**, **Back to this device** or **Back to your server**. TV reads "this TV" for "this device". From a kids profile **Create account** and **Use without an account** are absent. Where the app updates itself, **Check for updates** (proposed) follows the last row; on TV it is under the text beside the artwork.
+
 ### Create account and recovery
 
 The browser's sign-up and recovery forms state each field's rule as a hint under the field while the value follows it, and replace that hint with an inline error line (components.md §4) once it breaks:
@@ -424,7 +426,7 @@ The browser's sign-up and recovery forms state each field's rule as a hint under
 ### Account setup ([SETUP-001](../specs/behavior/account-setup.md), proposed)
 
 - **Create account** on phone, tablet, desktop and web opens the Create account form above in the app. On TV it offers **Use your phone** ("Scan this code with your phone to create your account. This TV signs in when you're done.", the address in text) and **Use the remote**.
-- **Save your recovery code**: "You need this code to get back into your account if you forget your password. It's shown only once." · the code · **Copy** · **I saved my recovery code** · **Continue**.
+- **Save your recovery code**: "You need this code to get back into your account if you forget your password. It's shown only once." · the code · **Copy** · **I saved my recovery code** · **Continue**. When the app can't go on: the reason, **Retry sign-in** · **Change server** (session over, or in the browser: **Return to sign in**).
 - **Name your profile**: "This is the name on your profile in Who's watching?" · **Name** · **Next**. Name errors "Enter a name." and "Use at most 80 characters.".
 - **Choose an avatar** (setup and Add a profile): the picker with **Done** and **Skip**. **Skip** keeps the default avatar.
 - A taken username reads "That username is unavailable. Choose another." on the Username field.
@@ -468,8 +470,8 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 
 ### Startup screen
 
-- The wordmark over the startup progress and **Getting VIPTV ready…**, with **Change connection**; the screen's accessible name is **Starting VIPTV**. Every layout that shares the entry screen draws it while the saved session restores ([STARTUP-RECOVERY-001](../specs/behavior/startup-recovery.md)).
-- Startup recovery ([STARTUP-RECOVERY-001](../specs/behavior/startup-recovery.md)): when the saved session can't reach the server, the reason replaces **Getting VIPTV ready…** on this screen — **"Could not reach your server. Check the connection and try again."** for a transport failure, the server's own message on a 5xx — with **Try again**, **Change connection** and, where the app updates itself, **Check for updates** (proposed) under it. The browser shows the same reason and **Try again** on its sign-in form. An expired session goes to sign-in with the existing **"Session expired. Sign in again."** and offers no action.
+- The wordmark over the startup progress and **Getting VIPTV ready…**, with **Change server** (browser: **Change connection**); the screen's accessible name is **Starting VIPTV**. Every layout that shares the entry screen draws it while the saved session restores ([STARTUP-RECOVERY-001](../specs/behavior/startup-recovery.md)).
+- Startup recovery ([STARTUP-RECOVERY-001](../specs/behavior/startup-recovery.md)): when the saved session can't reach the server, the reason replaces **Getting VIPTV ready…** on this screen — **"Could not reach your server. Check the connection and try again."** for a transport failure, the server's own message on a 5xx — with **Try again**, **Change server** and, where the app updates itself, **Check for updates** (proposed) under it. The browser shows the same reason and **Try again** on its sign-in form. An expired session goes to sign-in with the existing **"Session expired. Sign in again."** and offers no action.
 
 ### Server address
 
@@ -477,7 +479,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 
 ### Profile picker
 
-- **Who's watching?** · **Manage profiles** · **Done** while managing · **Add a profile** (runs the profile steps of [SETUP-001](../specs/behavior/account-setup.md): **Name your profile**, then **Choose an avatar**) · the per-profile action **Edit profile**.
+- **Who's watching?** · **Manage profiles** · **Change server** (nobody selected) · **Done** while managing · **Add a profile** (runs the profile steps of [SETUP-001](../specs/behavior/account-setup.md): **Name your profile**, then **Choose an avatar**) · the per-profile action **Edit profile**.
 - Offline (the server can't be reached and downloads still play), the picker reads **Who's watching?** with "Switching profiles needs a connection." under it. It lists the open profile, or the last one opened on a cold start, at full strength; every other profile is dimmed, and **Manage profiles** and **Add a profile** are hidden. Choosing the open profile opens Downloads; choosing a dimmed one brightens the connection line for a moment and stays on the picker; Back returns to the previous screen, or Downloads.
 - A PIN-protected profile draws the lock glyph; its accessible name is **Locked**. "A space for their favorites, shows, and discoveries." · **Choose an avatar** · "[N] avatars. Pick a world, then pick your character.", N counted from the catalog
 
