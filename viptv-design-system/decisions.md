@@ -7,9 +7,10 @@ The 2026-11-12 owner correction in
 backgrounds for non-Continue poster previews. Those previews restore proxy blur
 8 and their separate sharp poster. Single-image artwork grows by 4/3 inside its
 existing clipped right viewport and black copy mask. Home and movie/series
-Details share coherent branding motion; known pending logos reserve their slot
-without a title flash. Existing skeleton/shimmer and input meanings are preserved.
-Geometry, decode bounds, failure states and acceptance are specified in
+Details share coherent branding motion; logos the card names reserve their slot
+without a title flash, and a title already shown stays until a later logo is drawn.
+Existing skeleton/shimmer and input meanings are preserved. Geometry, decode
+bounds, failure states and acceptance are specified in
 [the scoped amendment](../docs/platforms/TV_PRESENTATION_REFINEMENT.md#tv-presentation-133--coherent-branding-and-preview-composition).
 This is approved direction pending implementation qualification, not a physical
 TV or unrelated-client adoption claim.

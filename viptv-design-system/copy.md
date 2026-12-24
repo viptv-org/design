@@ -12,8 +12,9 @@ Proposed scope and availability are defined by
   preparation uses the title/clearlogo and progress, with **Press Back to cancel**
   under the status line until the first frame (TV only; see the player opening screen).
   Actual failures retain the existing error/retry copy.
-- TV-web Home/Details reserve a supplied logo's slot while its pixels load;
-  the ordinary title fallback appears only when that logo is absent or fails.
+- TV-web Home/Details reserve the slot of a logo the card names while its pixels
+  load; the ordinary title fallback appears only when that logo is absent or fails.
+  A title already shown stays until a logo that arrives later is drawn (proposed).
   [TV-PRESENTATION-133](../docs/platforms/TV_PRESENTATION_REFINEMENT.md#tv-presentation-133--coherent-branding-and-preview-composition)
   changes no visible strings or skeleton/shimmer copy.
 - **Find provider subtitles**, **Off**, **Subtitle timing ([signed delay] s)**.
