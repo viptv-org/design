@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — Downloads belong to one server and one profile
+
+[DOWNLOADS-001 § Whose downloads the page shows](specs/behavior/downloads.md#whose-downloads-the-page-shows), [§ One server, one profile](specs/behavior/downloads.md#one-server-one-profile) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): an adult profile sees every profile's downloads on this server, its own first, and can delete any one or all of them after a confirmation. A kids profile sees and deletes only its own, with no hint of others. A download, its unsent progress and its waiting next episode belong to one server; another server's downloads show as one line with their size and a **Delete**, on adult profiles only. Refs [app#2033](https://github.com/viptv-org/app/issues/2033), [app#2044](https://github.com/viptv-org/app/issues/2044).
+
 ## 2026-12-24 — Downloads follow a kids profile's limits
 
 [DOWNLOADS-001 § Kids profile limits](specs/behavior/downloads.md#kids-profile-limits) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): once the device knows a title is over a kids profile's limit or blocked, the download is no longer listed or playable on that profile and a running download for it stops. The file stays, so allowing the title again brings it back without another download. Offline, the last known rules apply. Refs [app#2021](https://github.com/viptv-org/app/issues/2021).
