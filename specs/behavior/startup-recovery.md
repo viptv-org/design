@@ -107,7 +107,8 @@ retries.
 | Browser (`ConnectScreen`) | The sign-in form's own error line | **Try again**, a full-width text button below the form, above **Create account** / **Use recovery code**. |
 
 `scale` = viewport width ÷ 1920 on TV; phones, tablets, desktop and web use the
-density-pixel figures. The expired-session line shows on the sign-in screen and
+density-pixel figures. The TV positions are those at text size 1.0; larger text
+moves the actions down ([TV-TEXT-001](../../viptv-design-system/components.md#9-feedback)). The expired-session line shows on the sign-in screen and
 offers no action.
 
 ## Focus, inputs and cancellation
