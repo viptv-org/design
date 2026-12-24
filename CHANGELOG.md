@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — TV: a title on screen stays until its logo is drawn
+
+[TV-PRESENTATION-133 § Branding layout and readiness](docs/platforms/TV_PRESENTATION_REFINEMENT.md#branding-layout-and-readiness), [copy.md](viptv-design-system/copy.md#tv-presentation-and-experimental-subtitle-timing) and [decisions.md](viptv-design-system/decisions.md) (proposed): when a card names no logo and a later answer brings one, the title stays until that logo is drawn, then they swap in place in one frame; if the logo fails, the title stays. It applies to Details, Home's featured title and the preview of a focused card on Home. A card that names its logo still reserves the slot and shows no title first. Refs [tv-web#344](https://github.com/viptv-org/tv-web/issues/344).
+
 ## 2026-12-23 — A phone page that only says something scrolls when it doesn't fit
 
 [components.md § Empty states and artwork, PAGE-MESSAGE-001](viptv-design-system/components.md#13-empty-states-and-artwork) and [live-empty-state.md](specs/behavior/live-empty-state.md) (proposed): on a phone, at every text size, every line and button of an empty page, a failed page, Live's set-up page, startup, the update page or a message in the player can be reached above the docked bars, and none of its text is cut. When it doesn't fit, it scrolls together with the controls above it. Refs [app#1953](https://github.com/viptv-org/app/issues/1953).
