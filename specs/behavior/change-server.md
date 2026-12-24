@@ -40,8 +40,9 @@ lose anything by trying.
     until another server has signed you in."**;
   - where the app has downloads, followed by **"Your downloads stay on this
     device."**
-- The last row is the way back: **Back to [server]**, **Back to this device** in
-  local mode, **Back to your server** when the address isn't known. Back on the
+  - on TV "this TV" takes the place of "this device".
+- The last row is the way back: **Back to [server]**, **Back to this device** (TV:
+  **Back to this TV**) in local mode, **Back to your server** when the address isn't known. Back on the
   sign-in choice does the same. On TV the screen opens on the sign-in choice, not
   on the welcome screen, with focus on its first row.
 - The way back returns to the page the viewer left, in the same frame, still
