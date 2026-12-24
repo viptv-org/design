@@ -293,9 +293,11 @@ A finished accepted download, `Install` (from the prompt) or `Install update`
    - **Android 11 closes VIPTV when its install permission changes.** The next
      start continues that install from the verified file, once, without another
      press: when the viewer left the **`Allow updates`** step at most 10 minutes
-     ago, the permission is on and the server is the same. Under a system
-     screen that is still open the page reads **`Turned on`** and waits for the
-     viewer as above. In every other case, and on any later start, the prompt
+     ago, the permission is on and the server is the same. On a phone Back starts
+     VIPTV again; on Android TV Back leads to the TV's home screen, and the
+     install continues when the viewer opens VIPTV. If VIPTV starts under a
+     system screen that is still open, the page reads **`Turned on`** and waits
+     for the viewer as above. In every other case, and on any later start, the prompt
      offers **`Update ready`**. It never continues over the player; the prompt
      follows when the player closes.
 3. **Install.** The **Updating screen** covers the app while the APK goes into
