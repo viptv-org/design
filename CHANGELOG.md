@@ -4,6 +4,10 @@
 
 [app-updates.md § Where updates come from](specs/behavior/app-updates.md#where-updates-come-from) and [§ Sign-in and startup screens](specs/behavior/app-updates.md#sign-in-and-startup-screens), [startup-recovery.md](specs/behavior/startup-recovery.md), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): when the server gives no usable feed, or there is no server, an update comes from the address built into the app. The first sign-in step and the startup screen with its reason get **Check for updates**. **Update** on **Update required** keeps the notice open and says what it finds: **Checking for updates…**, **No newer version of VIPTV is available yet. Try again later.** or why the check failed. A device without a network reads **You're offline. Connect to the internet to check for updates.** Refs [app#2030](https://github.com/viptv-org/app/issues/2030).
 
+## 2026-12-24 — Downloads follow a kids profile's limits
+
+[DOWNLOADS-001 § Kids profile limits](specs/behavior/downloads.md#kids-profile-limits) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): once the device knows a title is over a kids profile's limit or blocked, the download is no longer listed or playable on that profile and a running download for it stops. The file stays, so allowing the title again brings it back without another download. Offline, the last known rules apply. Refs [app#2021](https://github.com/viptv-org/app/issues/2021).
+
 ## 2026-12-24 — TV: the crash card stacks under the update card and Up reaches it
 
 [app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): on TV the crash report card stacks below the update card in the top-right corner instead of being covered by it, and the cards' buttons grow with their labels. The crash card still never takes focus when it arrives. On Home and Settings it sits between the header and the page: Up from the page's top control reaches **Send report** and Up again the header; Down goes header, card, page. Closing the card, or Down from it, returns to the page control that last had focus. Refs [app#1916](https://github.com/viptv-org/app/issues/1916).
@@ -15,6 +19,10 @@
 ## 2026-12-24 — An update keeps its file and its screen until it ends
 
 [app-updates.md § When the app checks](specs/behavior/app-updates.md#when-the-app-checks) and [§ Update flow](specs/behavior/app-updates.md#update-flow) (proposed): a newer build found while an update installs, or while **Allow updates** or **Let VIPTV reopen after updates** waits, is offered when that install ended or was put off. On Android 11, which closes VIPTV when the install permission is turned on, the next start continues the install once from the file it already has. With a server every start checks for updates at once; the 10-minute limit is for a return to the running app. No new copy. Refs [app#1995](https://github.com/viptv-org/app/issues/1995), [app#1994](https://github.com/viptv-org/app/issues/1994).
+
+## 2026-12-24 — An update doesn't interrupt a dialog or a text field
+
+[app-updates.md § Update prompt](specs/behavior/app-updates.md#update-prompt) (proposed): the page around an update card works while the card shows. A download that finishes while a dialog, sheet or menu is open, or while a text field has the focus, comes back as **Update ready** and waits for **Install** instead of starting the install. No new copy. Refs [app#2017](https://github.com/viptv-org/app/issues/2017).
 
 ## 2026-12-24 — The update's settings steps notice the setting
 

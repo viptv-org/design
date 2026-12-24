@@ -161,7 +161,7 @@ there, with **`Check for updates`**, **`Download update`** or **`Update`** on th
 | The same, with `min_supported_version_code` above the installed build | **`Update required`** | `VIPTV {version} is available. The download is {size}. This version is no longer supported.` | **`Update`** · **`Later`** |
 | Downloading after **Update** | **`Downloading update`** | `VIPTV {version}`, then a determinate bar, `{done} of {size}` at the start and **`{N}%`** at the end of one line under it | **`Hide`** · **`Cancel`** |
 | The download failed or was damaged | **`Couldn't download the update`** | the failure line from [Download](#download) | **`Try again`** · **`Later`** |
-| A hidden download finished, or a verified file was already on disk | **`Update ready`** (**`Update required`** when required) | `VIPTV {version} is ready to install.` (plus ` This version is no longer supported.` when required) | **`Install`** · **`Later`** |
+| A download finished while hidden or while a dialog, sheet, menu or text field was in use, or a verified file was already on disk | **`Update ready`** (**`Update required`** when required) | `VIPTV {version} is ready to install.` (plus ` This version is no longer supported.` when required) | **`Install`** · **`Later`** |
 | Android rejected the install | **`Couldn't update VIPTV`** | `Android didn't install the update.` | **`Try again`** · **`Later`** |
 
 - `{version}` is the feed's `version_name`, for example `0.1.1301+a1b2c3d`.
@@ -222,8 +222,11 @@ there, with **`Check for updates`**, **`Download update`** or **`Update`** on th
   - Without a card, Up and Down on the page and the header don't change.
 - **`Update`** / **`Try again`** (download failure) starts the download.
   When it finishes the [update flow](#update-flow) starts by itself, unless the
-  viewer chose **`Hide`** or the player is open; then the prompt comes back as
-  **`Update ready`**.
+  viewer chose **`Hide`**, the player is open, or the viewer is in the middle of
+  something on the page: a dialog, sheet or menu is open, the TV remote or the
+  expanded cast controller covers it, or a text field has the focus. Then the
+  prompt comes back as **`Update ready`**, the page stays as it was, and nothing
+  installs until **`Install`**, also after the dialog closes.
 - **`Hide`** (TV Back too) closes the prompt and the download continues;
   About shows its progress.
 - **`Cancel`** stops the download, keeps the partial file for a later resume
@@ -788,8 +791,9 @@ download, verification and Updating screen. What differs:
 18. **AND-APP-UPDATE-18:** **`Update`** shows **`Downloading update`** at `0%`
     in the next frame, then the bar, `{done} of {size}` and the percent move
     with the download, and About shows the same percent with a bar and
-    **`Cancel download`**. When it finishes with the prompt open, the Updating
-    screen takes over without another press.
+    **`Cancel download`**. When it finishes with the prompt open and the viewer
+    isn't in a dialog or a text field, the Updating screen takes over without
+    another press.
 19. **AND-APP-UPDATE-19:** **`Hide`** closes the prompt while the download goes
     on; when it finishes the prompt returns as **`Update ready`** with
     **`Install`** · **`Later`**. **`Cancel`** stops it, installs nothing and
@@ -821,6 +825,13 @@ download, verification and Updating screen. What differs:
     continues the install without another press and downloads nothing. A second
     start, a later one, one with the permission off and one with the player
     open don't: they offer **`Update ready`**.
+24. **AND-APP-UPDATE-24:** on phone, tablet and desktop, while the update prompt
+    (in every state) or **`Updated to {version}`** shows, a tap or click anywhere
+    outside it works as if it weren't there, and one on it never reaches the page.
+25. **AND-APP-UPDATE-25:** a download that finishes while a dialog, sheet or menu
+    is open, or while a text field has the focus, shows **`Update ready`** with
+    **`Install`** · **`Later`** and leaves the dialog and the text alone. Closing
+    the dialog or leaving the field installs nothing.
 26. **AND-APP-UPDATE-26:** in a build with a built-in address, `Check for updates`
     asks the server's feed first and nothing else when that is usable. With the
     server off, publishing no feed or publishing a broken one, with no session and in

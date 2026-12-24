@@ -500,6 +500,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 - Storage limit: **Storage limit reached** · "Raise the limit or delete downloads to continue." · **Raise limit** · **Manage**. Eviction notice **Removed [N] old downloads to make space** (one: **Removed 1 old download to make space**).
 - Empty: **No downloads yet** · "Download episodes from a title's page to watch them without a connection." · **Browse**.
 - Offline banner: "You're offline. Downloads still play." · **Downloads**.
+- A playing download whose title a kids profile may no longer watch closes with the notice "This title is no longer available on this profile."
 - Settings › Downloads (This device): **Download on Wi‑Fi only** ("Waits for Wi‑Fi before downloading.") · **Download quality** ("Highest quality to download.": **Best**, **1080p**, **720p**, **480p**) · **Storage limit** ("Old downloads are deleted to stay under it.": **10 GB**, **25 GB**, **50 GB**, **100 GB**, **No limit**) · **Delete watched downloads** (**Right after watching**, **After 1 hour**, **After 1 day**, **After 1 week**, **Never**) · **Smart downloads** ("Keeps the next episodes of a series you're watching downloaded.": **Off**, **1**, **3**, **5**) · **Download subtitles** ("Saves add-on subtitles in your language with each download.": on/off, default on) · footer `[12.4] GB used by downloads · [31] GB free`.
 
 ## Settings
