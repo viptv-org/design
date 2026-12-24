@@ -68,11 +68,12 @@ needs to say, including a request to update the server.
 
 ## When the app checks
 
-1. **Automatically:** on launch and on every return to the app once 10 minutes
-   have passed since the last check, and at most once an hour while the app
-   stays open, when the connected server changes and when the player closes.
-   The last check is remembered across restarts. The check is quiet: no
-   spinner and no error dialog.
+1. **Automatically:** with a server, at every start of the app, at once, however
+   recent the last check was; that is what brings **`Update ready`** back after
+   a restart. While the app runs, on every return to it once 10 minutes have
+   passed since the last check, at once when the connected server changes, and
+   otherwise at most once an hour, while it stays open and when the player
+   closes. The check is quiet: no spinner and no error dialog.
 2. **On demand:** from **Settings › About VIPTV**, any time; it skips both
    limits.
 
@@ -651,10 +652,11 @@ download, verification and Updating screen. What differs:
     downloads nothing before **`Update`**; `Later` dismisses it and
     the app stays usable, every return to the app shows it again, and a later
     check that finds no newer build clears it.
-16. **AND-APP-UPDATE-16:** launch and a return to the app check when 10 minutes
-    have passed since the last check, the app checks again each hour it stays
-    open outside the player, and the other automatic checks run at most once
-    an hour; the last check survives a restart; a return while the player
+16. **AND-APP-UPDATE-16:** with a server every start checks at once, also a
+    minute after the last check; a return to the running app checks when 10
+    minutes have passed since the last check, a change of server checks at once,
+    the app checks again each hour it stays open outside the player, and the
+    other automatic checks run at most once an hour; a return while the player
     is open does not check; `Check for updates` always checks; a failed check
     does not start either limit, is retried on the next return, and leaves an
     offered, downloading or downloaded build in place without showing an error.

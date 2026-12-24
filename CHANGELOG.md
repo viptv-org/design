@@ -2,7 +2,7 @@
 
 ## 2026-12-24 — An update keeps its file and its screen until it ends
 
-[app-updates.md § When the app checks](specs/behavior/app-updates.md#when-the-app-checks) and [§ Update flow](specs/behavior/app-updates.md#update-flow) (proposed): a newer build found while an update installs, or while **Allow updates** or **Let VIPTV reopen after updates** waits, is offered when that install ended or was put off. On Android 11, which closes VIPTV when the install permission is turned on, the next start continues the install once from the file it already has. No new copy. Refs [app#1995](https://github.com/viptv-org/app/issues/1995), [app#1994](https://github.com/viptv-org/app/issues/1994).
+[app-updates.md § When the app checks](specs/behavior/app-updates.md#when-the-app-checks) and [§ Update flow](specs/behavior/app-updates.md#update-flow) (proposed): a newer build found while an update installs, or while **Allow updates** or **Let VIPTV reopen after updates** waits, is offered when that install ended or was put off. On Android 11, which closes VIPTV when the install permission is turned on, the next start continues the install once from the file it already has. With a server every start checks for updates at once; the 10-minute limit is for a return to the running app. No new copy. Refs [app#1995](https://github.com/viptv-org/app/issues/1995), [app#1994](https://github.com/viptv-org/app/issues/1994).
 
 ## 2026-12-24 — The update's settings steps notice the setting
 
