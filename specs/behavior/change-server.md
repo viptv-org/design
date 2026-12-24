@@ -18,14 +18,22 @@ lose anything by trying.
 | [Startup screen](startup-recovery.md) | **Change server**, from the start |
 | [Offline banner, Downloads line and page state](offline.md#what-the-viewer-sees) | **Change server**, only for **Can't reach your server** |
 | [Settings › Account](account-and-profile-settings.md) | **Change server**, the row above **Sign out**, always |
-| Who's watching?, with nobody selected | **Change server**, hidden while managing |
+| Who's watching?, with nobody selected | **Change server**, also while managing |
+| PIN page and **Edit profile** | **Change server** at the bottom, while the server can't be reached |
 | **Name your profile**, for an account without a profile | **Change server** under **Next** |
+| Its picture step | **Change server** beside the buttons, once saving has failed |
+| Recovery code of a new account | **Change server**, once the code is saved and the app can't go on |
 
 - With no network at all another server doesn't help, so the banner doesn't offer
   it. Settings still does.
-- Everywhere else the way is Back to a page with the banner or Settings: a PIN
-  page, **Edit profile** and the picker of a viewer who already has a profile all
-  go back to Home.
+- On TV the banner would cover the PIN, so the PIN page and **Edit profile** show
+  only the button. It comes and goes with the same rule as the banner.
+- When the server answers with an error, or with something that isn't VIPTV, the
+  banner stays away. From a PIN page and **Edit profile** the way is then Back to
+  Who's watching?; a viewer who already has a profile goes back from there to
+  Home and Settings.
+- A session that has ended can't be kept: the recovery code page then says **Return
+  to sign in**.
 - In local mode the Settings row keeps its name, **Change connection**, and its
   confirmation.
 

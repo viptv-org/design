@@ -426,7 +426,7 @@ The browser's sign-up and recovery forms state each field's rule as a hint under
 ### Account setup ([SETUP-001](../specs/behavior/account-setup.md), proposed)
 
 - **Create account** on phone, tablet, desktop and web opens the Create account form above in the app. On TV it offers **Use your phone** ("Scan this code with your phone to create your account. This TV signs in when you're done.", the address in text) and **Use the remote**.
-- **Save your recovery code**: "You need this code to get back into your account if you forget your password. It's shown only once." · the code · **Copy** · **I saved my recovery code** · **Continue**.
+- **Save your recovery code**: "You need this code to get back into your account if you forget your password. It's shown only once." · the code · **Copy** · **I saved my recovery code** · **Continue**. When the app can't go on: the reason, **Retry sign-in** · **Change server** (session over, or in the browser: **Return to sign in**).
 - **Name your profile**: "This is the name on your profile in Who's watching?" · **Name** · **Next**. Name errors "Enter a name." and "Use at most 80 characters.".
 - **Choose an avatar** (setup and Add a profile): the picker with **Done** and **Skip**. **Skip** keeps the default avatar.
 - A taken username reads "That username is unavailable. Choose another." on the Username field.
@@ -479,7 +479,7 @@ The TV pairs by QR code or by a browser, both halves on one screen:
 
 ### Profile picker
 
-- **Who's watching?** · **Manage profiles** · **Change server** (nobody selected, not while managing) · **Done** while managing · **Add a profile** (runs the profile steps of [SETUP-001](../specs/behavior/account-setup.md): **Name your profile**, then **Choose an avatar**) · the per-profile action **Edit profile**.
+- **Who's watching?** · **Manage profiles** · **Change server** (nobody selected) · **Done** while managing · **Add a profile** (runs the profile steps of [SETUP-001](../specs/behavior/account-setup.md): **Name your profile**, then **Choose an avatar**) · the per-profile action **Edit profile**.
 - Offline (the server can't be reached and downloads still play), the picker reads **Who's watching?** with "Switching profiles needs a connection." under it. It lists the open profile, or the last one opened on a cold start, at full strength; every other profile is dimmed, and **Manage profiles** and **Add a profile** are hidden. Choosing the open profile opens Downloads; choosing a dimmed one brightens the connection line for a moment and stays on the picker; Back returns to the previous screen, or Downloads.
 - A PIN-protected profile draws the lock glyph; its accessible name is **Locked**. "A space for their favorites, shows, and discoveries." · **Choose an avatar** · "[N] avatars. Pick a world, then pick your character.", N counted from the catalog
 
