@@ -140,18 +140,28 @@ screens.
   tall, `color.accent.default` on `color.surface.3`, 8 under the body, with a
   13 sp line 8 under it: `{done} of {size}` in `color.text.secondary` and the
   semibold percent in `color.text.body`.
-- **TV:** a card in the top-right corner, 96 × scale from the top and right
-  edges (`scale` = width ÷ 1920), 760 × scale wide, radius 24, 44 × scale side
-  and 40 × scale vertical padding, with a 40 × scale bold title at a 48 × scale
-  line height, a 24 × scale body at a 34 × scale line height and 16 × scale
-  gaps. Buttons sit in one row, 16 × scale apart: the primary
-  (260 × 72 × scale) then the secondary (200 × 72 × scale), both 26 × scale
-  bold. The downloading bar is 8 × scale tall, 12 × scale under the body, with a
-  22 × scale line 12 × scale under it.
+- **TV:** the update card owns the top-right corner, 96 × scale from the top,
+  right and bottom edges (`scale` = width ÷ 1920), 760 × scale wide, radius 24,
+  44 × scale side and 40 × scale vertical padding, with a 40 × scale bold title
+  at a 48 × scale line height, a 24 × scale body at a 34 × scale line height
+  and 16 × scale gaps. Buttons keep 28 × scale side padding, grow with their
+  labels (at least 260 × 72 × scale for the primary and 200 × 72 × scale for
+  the secondary), are 26 × scale bold, and sit 16 × scale apart: the primary
+  then the secondary, moving to a second row when both do not fit. The
+  downloading bar is 8 × scale tall, 12 × scale under the body, with a 22 ×
+  scale line 12 × scale under it.
+- **TV crash card:** the crash report card stacks below the update card in the
+  same corner, 20 × scale below it. When the pair is taller than the space
+  between the top and bottom margins, the crash card waits until the update card
+  is gone.
 - **TV focus:** the primary takes focus 700 ms after the card first appears, so
   the OK press that was meant for the page cannot start a download. When the
   card changes form (Update → downloading, downloading → failed) the new
-  primary takes focus at once.
+  primary takes focus at once. Focus goes to the update card first; Down moves
+  to the crash card and Up returns. Left and Right move between the buttons of
+  the focused card without changing the page's focus. Back closes only the
+  focused card. Closing one card moves focus to the other, and closing the last
+  returns to the page control that had focus before.
 - **`Update`** / **`Try again`** (download failure) starts the download.
   When it finishes the [update flow](#update-flow) starts by itself, unless the
   viewer chose **`Hide`** or the player is open; then the prompt comes back as
