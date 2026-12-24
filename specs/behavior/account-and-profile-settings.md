@@ -495,7 +495,9 @@ Title **Account**. Rows, in order, each its own page or dialog:
     **Change connection?** with **"Your local library and progress stay on this
     device. You'll choose a server or local mode next."** (TV: **"Your local
     library and progress stay on this TV. You'll choose a server or local mode
-    next."**) · Cancel · Change connection (danger).
+    next."**) · Cancel · Change connection (danger). From a kids profile the
+    sign-in screen then follows
+    [KIDS-SIGN-IN-001](change-server.md#kids-profiles).
 11. **Delete account** — danger, last, the page in
     [Delete account](#delete-account).
 
@@ -1610,7 +1612,8 @@ empty and the PIN is well formed), secondary **Cancel**.
 - **Disabled:** a row is disabled only when the server would reject it, with the
   reason as its note; otherwise the row is absent.
 - **Session expired:** any page's 401 goes to sign-in with **"Session expired.
-  Sign in again."**, as it does today.
+  Sign in again."**, as it does today. From a kids profile the sign-in screen
+  follows [KIDS-SIGN-IN-001](change-server.md#kids-profiles).
 - **Profile or account changed elsewhere:** late replies are dropped, never shown
   under the new profile (`HAF-05`, `pull-to-refresh.md`).
 

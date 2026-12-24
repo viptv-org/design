@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — The kids rule also covers Sign out and an expired session
+
+[change-server.md § Kids profiles, KIDS-SIGN-IN-001](specs/behavior/change-server.md#kids-profiles) (proposed), with [Settings](specs/behavior/account-and-profile-settings.md) and [copy.md](viptv-design-system/copy.md#connect-and-the-sign-in-choice): after **Sign out** or an expired session that started from a kids profile, the sign-in screen has no **Create account** and no **Use without an account** until somebody has signed in, also after a restart. No new copy. Refs [app#2073](https://github.com/viptv-org/app/issues/2073).
+
 ## 2026-12-24 — TV pages make room for larger text
 
 [components.md § Feedback, TV-TEXT-001](viptv-design-system/components.md#9-feedback) and [startup-recovery.md § Copy and placement](specs/behavior/startup-recovery.md#copy-and-placement) (proposed): on TV a block that grows with the text size pushes what follows down, a page that then doesn't fit scrolls, and the guide's rows grow so both lines of a cell fit. The player's times and still preview keep clear of the seek bar's ring. At text size 1.0 only those times move, 14 × scale down. Refs [app#2062](https://github.com/viptv-org/app/issues/2062), [app#2063](https://github.com/viptv-org/app/issues/2063), [app#2064](https://github.com/viptv-org/app/issues/2064).
