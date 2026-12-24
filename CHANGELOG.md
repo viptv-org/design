@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — The update's settings steps notice the setting
+
+[app-updates.md § Updating screen](specs/behavior/app-updates.md#updating-screen), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): **Allow updates** and **Let VIPTV reopen after updates** notice the setting the moment it is turned on. Behind the system screen the page reads **Turned on** · **Go back to continue the update.**, and the install starts once, when the viewer is back, however they got to the setting. Coming back without the install permission reads **Updates aren't allowed yet**. Refs [app#1989](https://github.com/viptv-org/app/issues/1989).
+
 ## 2026-12-24 — TV: a title on screen stays until its logo is drawn
 
 [TV-PRESENTATION-133 § Branding layout and readiness](docs/platforms/TV_PRESENTATION_REFINEMENT.md#branding-layout-and-readiness), [copy.md](viptv-design-system/copy.md#tv-presentation-and-experimental-subtitle-timing) and [decisions.md](viptv-design-system/decisions.md) (proposed): when a card names no logo and a later answer brings one, the title stays until that logo is drawn, then they swap in place in one frame; if the logo fails, the title stays. It applies to Details, Home's featured title and the preview of a focused card on Home. A card that names its logo still reserves the slot and shows no title first. Refs [tv-web#344](https://github.com/viptv-org/tv-web/issues/344).
