@@ -193,7 +193,9 @@ it. Title **Downloads**.
 - Movies first, then series; each series groups its seasons, each season its
   episodes in order. A row: still or poster, `S1 E3 · [title]`, the state
   line, the control. A group header shows the series, its download count and
-  total size, and **Delete** for the group.
+  total size, and **Delete** for the group (accessible name **Delete
+  [series]**), which asks first: **Delete [series]?** · `This deletes [6]
+  downloads and frees [8.4] GB on this device.` · **Cancel** · **Delete**.
 - **Delete watched** in the header deletes every watched download that is not kept and
   shows **Deleted [N] watched downloads**. It is absent when
   none qualifies. It never touches another profile's downloads.
@@ -227,10 +229,16 @@ it. Title **Downloads**.
   the title and the state line, then **Delete**, with the accessible name
   **Delete [S1 E3 · title]**. They open no details sheet and offer no **Play**: a
   download plays only on the profile that made it.
-- **Delete** on such a row acts at once. The row goes in the same frame, and focus
-  that was on it moves to the next row's **Delete**, or to the previous one after
-  the last. A download still running stops first. It is gone from the
-  profile that made it as well.
+- **Delete** on such a row asks first: **Delete [title]?** (an episode:
+  **Delete [series] · [S1 E3] · [title]?**) · `This deletes it from [Mika]'s
+  downloads and frees [1.4] GB on this device.` · **Cancel** · **Delete**. On
+  another profile's series the line reads `This deletes [6] of [Mika]'s downloads
+  and frees [8.4] GB on this device.` Without a known name both say `another
+  profile's downloads`; with nothing on the device yet both leave out the size.
+- The row, or the whole series, goes in the frame of the confirming press. Focus
+  that was on its **Delete** moves to the next row's, or to the previous one after
+  the last. A download still running stops first. It is gone from the profile
+  that made it as well.
 - **Delete all** opens **Delete all downloads?** · `This deletes [N] downloads
   from all profiles and frees [8] GB on this device.` (without **from all
   profiles** when no other profile has any) · **Cancel** · **Delete**. Kept
@@ -539,8 +547,10 @@ A failed row offers **Try again** and **Remove**.
     clears the page of every profile.
 22. On the kids profile the page, the storage bar, the notices and **Delete all**
     cover its own downloads, and nothing says there are others.
-23. Deleting another profile's row removes it in that frame and moves focus to
-    the next row's **Delete**.
+23. **Delete** on another profile's row or on a series deletes nothing until it is
+    confirmed; the confirmation names the profile, the count and the size. The
+    confirming press removes the rows in that frame and moves focus to the next
+    row's **Delete**.
 24. A title downloaded and watched offline on server A isn't listed, played or
     sent after signing in to server B with a profile of the same number. An adult
     profile there sees one line with the size. Back on A it plays and its progress

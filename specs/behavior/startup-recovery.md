@@ -42,6 +42,13 @@ is, and the app carries on by itself once the server answers.
 - **Devices with downloads** open Downloads offline instead, sooner than the
   quiet retries end; [OFFLINE-001](offline.md#when-the-app-is-offline) owns that
   start.
+- **The device is slow to open the saved sign-in** (proposed): after **4 s**
+  without an answer from its secure storage the startup screen gives the reason
+  **"Your saved sign-in is taking longer than usual to open."** with the same
+  actions, network or not. No download is listed, because nobody knows yet whose
+  they are. The read goes on: when it answers, the launch continues by itself as
+  if it had answered at once. **Try again** reads again. The browser has no such
+  wait.
 - **Expired session:** a 401 whose session has expired makes exactly one attempt
   and goes straight to sign-in with **"Session expired. Sign in again."**, never
   retried, with no **Try again**.
@@ -162,3 +169,7 @@ offers no action.
 10. **STARTUP-RECOVERY-10:** with the reason showing, **Check for updates** finds,
     downloads and installs a newer build while the server stays away. The reason and
     the waiting attempt stay; a session restored meanwhile opens the app as usual.
+11. **STARTUP-RECOVERY-11:** the device's secure storage never answers and there is
+    no network: **Change server** opens the sign-in screen, both before and after
+    the reason shows. After 4 s **Try again** and **Check for updates** are there
+    too. A late answer opens the app, or Downloads offline, without a press.
