@@ -86,6 +86,11 @@ to press. Shipped where the app has downloads; proposed elsewhere
   nothing. A genuine return, after the app was stopped with the saved session
   still retriable, retries it by itself on every client, the browser included.
 
+**Update** ([AND-APP-UPDATE-001](app-updates.md#sign-in-and-startup-screens),
+proposed): with the reason showing, the screen also offers **Check for updates**, so
+an app that is too old for its server, or whose server is gone, can still update. A
+check leaves the reason, the other actions and the waiting attempt alone.
+
 **Change connection** opens the entry screen. It is on the startup screen from
 the start, so a viewer whose server is gone for good never has to wait for the
 retries.
@@ -94,9 +99,9 @@ retries.
 
 | Layout | Reason | Actions |
 |---|---|---|
-| TV (`TvSplash`) | Centred at y = 664 × scale, 96 × scale side padding, danger, 26 × scale / 36 × scale, up to 3 lines | One centred row at y = 800 × scale: **Try again** (primary), then **Change connection**, each 360 × 72 × scale, 20 × scale apart. Without a reason **Change connection** stands alone at y = 736 × scale. |
-| Phone (`StartupScreen`) | Centred under the progress bar, at most 420 dp wide, danger, 15 sp / 20 sp | **Try again** 30 dp below the reason, **Change connection** (outlined) 12 dp below that. |
-| Tablet / desktop (`StartupScreen`) | As on the phone, 16 sp / 22 sp | **Try again** 38 dp below the reason, **Change connection** (outlined) 12 dp below that. |
+| TV (`TvSplash`) | Centred at y = 664 × scale, 96 × scale side padding, danger, 26 × scale / 36 × scale, up to 3 lines | One centred row at y = 800 × scale: **Try again** (primary), then **Change connection**, then **Check for updates**, each 360 × 72 × scale, 20 × scale apart; what the check found is one line 12 × scale under the row. Without a reason **Change connection** stands alone at y = 736 × scale. |
+| Phone (`StartupScreen`) | Centred under the progress bar, at most 420 dp wide, danger, 15 sp / 20 sp | **Try again** 30 dp below the reason, **Change connection** (outlined) 12 dp below that, **Check for updates** (text button) 12 dp below that with what the check found above it. |
+| Tablet / desktop (`StartupScreen`) | As on the phone, 16 sp / 22 sp | **Try again** 38 dp below the reason, **Change connection** (outlined) 12 dp below that, **Check for updates** as on the phone. |
 | Browser (`ConnectScreen`) | The sign-in form's own error line | **Try again**, a full-width text button below the form, above **Create account** / **Use recovery code**. |
 
 `scale` = viewport width ÷ 1920 on TV; phones, tablets, desktop and web use the
@@ -106,10 +111,11 @@ offers no action.
 ## Focus, inputs and cancellation
 
 - **TV:** when the reason first appears, **Try again** takes focus; Right moves
-  to **Change connection**. Background attempts leave focus where the viewer put
+  to **Change connection** and then **Check for updates**. Background attempts leave focus where the viewer put
   it.
-- **Phone / tablet / desktop / web:** **Try again** and **Change connection** are
-  normal buttons, reachable by keyboard in that order.
+- **Phone / tablet / desktop / web:** **Try again**, **Change connection** and, where
+  the screen has it, **Check for updates** are normal buttons, reachable by keyboard
+  in that order.
 - Back on the startup screen does what **Change connection** does; it never retries
   the saved session.
 - No long-press, repeat or hold does anything new here.
@@ -147,3 +153,6 @@ offers no action.
 9. **STARTUP-RECOVERY-09:** with the reason showing, the network comes back after
    the device was offline: an attempt starts at once, not at the next interval.
    With the app in the background nothing is tried until the viewer returns.
+10. **STARTUP-RECOVERY-10:** with the reason showing, **Check for updates** finds,
+    downloads and installs a newer build while the server stays away. The reason and
+    the waiting attempt stay; a session restored meanwhile opens the app as usual.

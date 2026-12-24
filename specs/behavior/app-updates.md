@@ -22,12 +22,13 @@ their own delivery.
 
 ## Intent
 
-Sideloaded Android installs learn about a newer build from the VIPTV server they
-are signed in to and install it from inside the app, without a store, a computer
-or ADB. There is one source: the connected server's feed at
-`<server origin>/updates/android/update.json`. The server application's own
-version is not part of that check; the feed's `notes` carry whatever the build
-needs to say, including a request to update the server.
+Sideloaded Android installs learn about a newer build from their VIPTV server and
+install it from inside the app, without a store, a computer or ADB. An app that
+has internet can always get to the latest version, whatever happened to its
+server and whichever screen it is on: when the server gives no feed, the address
+built into the app does ([Where updates come from](#where-updates-come-from)). The
+server application's own version is not part of that check; the feed's `notes`
+carry whatever the build needs to say, including a request to update the server.
 
 ## Availability
 
@@ -36,10 +37,10 @@ needs to say, including a request to update the server.
   higher code. Updates are on in every build except one packaged for QA torrent
   testing, whose package id differs so it could not install the feed's APK:
   that build has no check, no status line and no update action.
-- Only a build a server publishes can be offered. With no signed-in server, and
-  in local mode, there is no feed: About reads **`Updates come from your server.
-  Sign in to a server to get them.`** and nothing is checked. A build carrying
-  `-Pviptv.updateFeed` checks that address instead, with or without a server.
+- Only a build that the server or the built-in address publishes can be offered. A
+  build that was given no built-in address, with no server or in local mode, has no
+  feed: About reads **`Updates come from your server. Sign in to a server to get
+  them.`** and nothing is checked.
 - An update is **available** when the feed's `version_code` is higher than the
   installed build's. The app never offers the same or a lower `version_code`.
 - An update is **required** when the feed's `min_supported_version_code` is
@@ -57,25 +58,49 @@ needs to say, including a request to update the server.
   `sha256` match. It verifies the file again right before handing it to Android;
   a file that changed on disk is rejected.
 - A server that publishes nothing answers 404 (its web app answers unknown paths
-  with HTML): About says **`This server doesn't publish app updates.`** and
-  nothing else happens. A feed that is not a JSON object, has a field out of
-  range or names a disallowed address shows
-  **`The server's update information is invalid.`** instead.
-- GitHub Releases is the planned future source, not today's (owner decision
-  2026-10-27). The feed format and the build's `-Pviptv.updateFeed` override
-  already allow it; it stays blocked on moving the signing key out of the dev
-  host, the private torrent-runtime build and the repository's visibility.
+  with HTML). A feed can also be no JSON object, have a field out of range or name
+  a disallowed address. All of these count as no usable feed, so the built-in
+  address is asked. When the build has none, About says **`This server doesn't
+  publish app updates.`** for the first case and **`The server's update
+  information is invalid.`** for the others.
+
+### Where updates come from
+
+Proposed ([app#2030](https://github.com/viptv-org/app/issues/2030)). Two addresses,
+asked in this order. When the first gives a usable feed, the second isn't asked.
+
+1. **The server's feed**, `<server origin>/updates/android/update.json`. The server is
+   the one the viewer is signed in to; without a session, the one they last tried:
+   the saved server a start could not reach, the server of an expired session, or
+   the address of the last sign-in, a pairing code included. Signing out,
+   **Change connection**, deleting the account and local mode forget it.
+2. **The address built into the app.** Whoever builds the app passes it; it is in no
+   repository. It serves builds signed with the same key as the app it is built
+   into, so development and release builds have different addresses.
+
+- **`Update`** on the server's **Update required** notice goes on to the built-in
+  address also when the server's own feed has nothing newer: that server just said
+  this build is too old.
+- **A good download is kept.** While an update is offered, downloading or downloaded,
+  another address can only replace it with a newer build. Only the address it came
+  from can take it back.
+- **Nothing from a server the viewer left** is offered, downloaded or installed.
+- **A download that keeps failing** tries the other address when that has the same
+  or a newer build. A damaged file does so at once.
+- Every rule for a feed and its file (`https`, `sha256`, `size`, never an older
+  version) is the same for both addresses.
 
 ## When the app checks
 
-1. **Automatically:** with a server, at every start of the app, at once, however
+1. **Automatically:** with an address to ask, at every start of the app, at once, however
    recent the last check was; that is what brings **`Update ready`** back after
    a restart. While the app runs, on every return to it once 10 minutes have
    passed since the last check, at once when the connected server changes, and
    otherwise at most once an hour, while it stays open and when the player
    closes. The check is quiet: no spinner and no error dialog.
-2. **On demand:** from **Settings › About VIPTV**, any time; it skips both
-   limits.
+2. **On demand:** from **Settings › About VIPTV** and the
+   [sign-in and startup screens](#sign-in-and-startup-screens), any time; it skips
+   both limits.
 
 - A check never runs while the player is open, a return to the player
   included; a due check runs when the player closes or the app next returns.
@@ -98,8 +123,8 @@ needs to say, including a request to update the server.
 ## Download
 
 Nothing downloads until the viewer chooses **`Update`** on the prompt,
-**`Download update`** in About, or **`Update`** on the server's
-**Update required** notice. The owner, 2026-12-03: "Instead it shouldbe like
+**`Download update`** in About or on the sign-in or startup screen, or
+**`Update`** on the server's **Update required** notice. The owner, 2026-12-03: "Instead it shouldbe like
 hey a download is avaliable then once they accept it, then it would download.
 Rn it seems like its dowonloading in the background which isnt good if they
 are on a limited connection".
@@ -117,16 +142,18 @@ are on a limited connection".
   again.`**
 - The download pauses while the player is open and continues when it closes.
 - Files for other versions are deleted when a new version is found, and all
-  files once the installed build is current or the server changes. A restart
-  of VIPTV keeps the file.
+  files once the installed build is current or their address is no longer one of
+  the two. A restart of VIPTV keeps the file and offers it, also without a network.
 - A verified file already on disk for the offered version (an earlier accepted
   download) skips the download: the prompt offers **`Update ready`**.
 
 ## Update prompt
 
 A check that finds an available build raises the prompt unless the app is
-starting, the player is open, or the viewer is on the sign-in or recovery-code
-screens.
+starting, the player is open, or the viewer is on the recovery-code screen. On the
+sign-in and startup screens it shows only after the viewer asked for the update
+there, with **`Check for updates`**, **`Download update`** or **`Update`** on the
+**Update required** notice.
 
 | State | Title | Body | Buttons |
 |---|---|---|---|
@@ -178,6 +205,50 @@ screens.
 - **`Install`** / **`Try again`** (install failure) runs the
   [update flow](#update-flow).
 
+## Sign-in and startup screens
+
+Proposed ([app#2030](https://github.com/viptv-org/app/issues/2030)). A viewer who
+can't get past these screens still has a way to update.
+
+- **Where:** the first step of sign-in (TV: the welcome screen), and the startup
+  screen once it shows why it is stuck
+  ([STARTUP-RECOVERY-001](startup-recovery.md#copy-and-placement)). Not on the later
+  sign-in steps, and not while the app is starting normally. The browser and iOS
+  don't have it; a build without any address to ask doesn't show it.
+- **One action** with the labels of [About](#settings--about-viptv): **`Check for
+  updates`**, **`Download update`**, **`Cancel download`** or **`Install update`**.
+- **One line** with About's status text. It shows only once the viewer checked here,
+  or while an update waits; a normal launch shows the action alone. It never reads
+  `Not checked yet` and has no last-check line.
+- **An update that a quiet check finds** changes the action to **`Download update`**
+  and shows `VIPTV {version} is available · {size}`; no prompt covers the screen.
+- **Phone, tablet and desktop:** a text button, centred under the last choice (8 under
+  it on phones and tablets, 12 on desktop and on the startup screen), in
+  `color.text.secondary`, or `color.accent.default` for **`Download update`** and
+  **`Install update`**. The line sits above it, centred, 13 sp / 18 sp,
+  `color.text.secondary`.
+- **TV:** the last button in the row under the message, 360 × 72 × scale like the
+  others: after **Try again** on the welcome screen, after **Change connection** on
+  the startup screen. The line sits 12 × scale under the row, centred, 24 × scale at a
+  32 × scale line height, `color.text.body`. It never takes focus by itself.
+
+### Update required on these screens
+
+A server that refuses an old app raises its notice here too (`Update VIPTV to use
+this server's current catalog and playback APIs.`, **`Update`** · **`Not now`**).
+**`Update`** keeps the notice open until something takes over:
+
+| State | Body | Buttons |
+|---|---|---|
+| Checking | `Checking for updates…` | **`Not now`** |
+| Nothing newer anywhere | `No newer version of VIPTV is available yet. Try again later.` | **`Try again`** · **`Not now`** |
+| The check failed | the failure line from [About](#settings--about-viptv) | **`Try again`** · **`Not now`** |
+| An update was found | the notice goes; the download starts and the prompt shows it | |
+
+**`Not now`** while it checks downloads nothing; an update that is found after that
+is offered with the ordinary prompt. This holds on every screen that shows the
+notice.
+
 ## Settings › About VIPTV
 
 About is a page on phone, tablet, desktop, web and iOS, and a row list on TV; the
@@ -205,7 +276,11 @@ version and the update part are:
   panel, which reads `Updates come
   from the server you are signed in to. VIPTV checks when you open the app or
   come back to it, never while you watch. When a new build is out it asks first
-  and downloads it only after you choose Update.`
+  and downloads it only after you choose Update.` A build with a built-in address
+  adds after the first sentence: `Without one, or when it has no update to give,
+  they come from an address built into this app.` Its Privacy panel ends with `An
+  update check can also go to the address built into this app, and says nothing
+  about what you watch.`
 - A build with updates off (the QA torrent build) shows no update line and no
   action but keeps the version line; its Build panel reads `Experimental native
   build. There is no update check in this build: updates are installed with a
@@ -215,7 +290,7 @@ version and the update part are:
 | State | Status line | Action |
 |---|---|---|
 | Not checked | `Not checked yet` | `Check for updates` |
-| No signed-in server, or local mode | `Updates come from your server. Sign in to a server to get them.` | `Check for updates` |
+| No address to ask: no server or local mode, in a build without a built-in address | `Updates come from your server. Sign in to a server to get them.` | `Check for updates` |
 | Checking | `Checking for updates…` | `Check for updates`, disabled |
 | No newer build | `Up to date` | `Check for updates` |
 | A newer build is available | `VIPTV {version} is available · {size}` | `Download update` |
@@ -224,7 +299,9 @@ version and the update part are:
 | Verified and ready | `VIPTV {version} is ready to install` | `Install update` |
 | Android needs the install permission | `VIPTV {version} needs permission to install` | `Install update` |
 | Writing into Android's installer | `Installing VIPTV {version}…` | `Install update`, disabled |
-| A failed check | `Couldn't check for updates. Check your connection and try again.`, `This server doesn't publish app updates.` or `The server's update information is invalid.` | `Check for updates` |
+| A failed check, the device has no network (Android) | `You're offline. Connect to the internet to check for updates.` | `Check for updates` |
+| A failed check, no answer | `Couldn't check for updates. Check your connection and try again.` | `Check for updates` |
+| A failed check, an answer that is no usable feed | `Couldn't check for updates. Try again later.`; in a build without a built-in address `This server doesn't publish app updates.` or `The server's update information is invalid.` | `Check for updates` |
 | A failed download | `Couldn't download the update. Check your connection and try again.` or `The download was damaged. Try again to download it again.` | `Download update` |
 | A failed install | `Android didn't install the update.` | `Install update` |
 
@@ -526,7 +603,11 @@ download, verification and Updating screen. What differs:
 - **Feed:** `<server origin>/updates/desktop/<os>-<arch>/update.json`
   (`linux-x64`, `linux-x64-deb`, `windows-x64`, `macos-arm64`, `macos-x64`),
   the Android schema plus `kind` (`archive`, `deb`, `msi`, `dmg`), which must
-  match how the copy is installed. A copy run outside an install it can update
+  match how the copy is installed. The order of the
+  [two addresses](#where-updates-come-from) is the same, and the built-in one names
+  the feed of the way this copy is installed. The system doesn't compare signing keys
+  on desktop, so the `sha256` in the feed is the only check of the file. A copy run
+  outside an install it can update
   (a development run, a loose folder) has no updater and no About row.
 - **No permission or reopen steps:** **Install** goes straight to the Updating
   screen.
@@ -596,9 +677,11 @@ download, verification and Updating screen. What differs:
    runs then.
 5. **AND-APP-UPDATE-05:** `Check for updates` when the feed names no newer build
    shows `Up to date` and `Checked just now`; with no network it shows
-   `Couldn't check for updates. Check your connection and try again.`; a 404 or
-   HTML feed shows `This server doesn't publish app updates.`; a malformed feed
-   or one naming a plain-`http` address off loopback shows
+   `You're offline. Connect to the internet to check for updates.`, and with a
+   network but no answer `Couldn't check for updates. Check your connection and
+   try again.` In a build without a built-in address a 404 or HTML feed shows
+   `This server doesn't publish app updates.`, and a malformed feed or one naming a
+   plain-`http` address off loopback shows
    `The server's update information is invalid.`
 6. **AND-APP-UPDATE-06:** a size or `sha256` mismatch deletes the download,
    shows **`Couldn't download the update`** with `The download was damaged.
@@ -645,12 +728,13 @@ download, verification and Updating screen. What differs:
     opens on its start screen, still signed in with settings and
     progress kept, and `Updated to {version}` sits at the bottom for six seconds
     and then goes away on its own.
-14. **AND-APP-UPDATE-14:** with no signed-in server or in local mode, a build
-    without `-Pviptv.updateFeed` reads
-    `Updates come from your server. Sign in to a server to get them.` in About
-    and nothing is checked or offered; a server that publishes no
-    `/updates/android/update.json` (404, or the web app's HTML for unknown
-    paths) shows `This server doesn't publish app updates.` and offers nothing.
+14. **AND-APP-UPDATE-14:** with no server or in local mode, a build without a
+    built-in address reads
+    `Updates come from your server. Sign in to a server to get them.` in About,
+    checks and offers nothing, and shows no update action on the sign-in screen; a
+    server that publishes no `/updates/android/update.json` (404, or the web app's
+    HTML for unknown paths) shows `This server doesn't publish app updates.` and
+    offers nothing.
 15. **AND-APP-UPDATE-15:** a feed whose `min_supported_version_code` is above the
     installed build and whose `version_code` is higher shows **`Update
     required`** with `VIPTV {version} is available. The download is {size}.
@@ -658,7 +742,7 @@ download, verification and Updating screen. What differs:
     downloads nothing before **`Update`**; `Later` dismisses it and
     the app stays usable, every return to the app shows it again, and a later
     check that finds no newer build clears it.
-16. **AND-APP-UPDATE-16:** with a server every start checks at once, also a
+16. **AND-APP-UPDATE-16:** with an address to ask every start checks at once, also a
     minute after the last check; a return to the running app checks when 10
     minutes have passed since the last check, a change of server checks at once,
     the app checks again each hour it stays open outside the player, and the
@@ -705,3 +789,20 @@ download, verification and Updating screen. What differs:
     continues the install without another press and downloads nothing. A second
     start, a later one, one with the permission off and one with the player
     open don't: they offer **`Update ready`**.
+26. **AND-APP-UPDATE-26:** in a build with a built-in address, `Check for updates`
+    asks the server's feed first and nothing else when that is usable. With the
+    server off, publishing no feed or publishing a broken one, with no session and in
+    local mode, it asks the built-in address and offers the newer build from there.
+27. **AND-APP-UPDATE-27:** the server goes away while its update is downloading or
+    downloaded, and comes back: the file is kept, nothing older is offered, and
+    **`Install`** installs it. After **Change connection**, signing out or local mode
+    the update is gone.
+28. **AND-APP-UPDATE-28:** the sign-in screen, the startup screen with its reason and
+    About each lead to an installed update without a signed-in server, on phone,
+    tablet, TV and desktop. A normal launch shows **`Check for updates`** on sign-in
+    and nothing else about updates.
+29. **AND-APP-UPDATE-29:** a server that refuses this build raises **`Update
+    required`** on the sign-in and startup screens. **`Update`** shows `Checking for
+    updates…` in the next frame and then downloads the newer build from either
+    address; without one it reads `No newer version of VIPTV is available yet. Try
+    again later.` with **`Try again`** · **`Not now`**.

@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-24 — The app can update without its server
+
+[app-updates.md § Where updates come from](specs/behavior/app-updates.md#where-updates-come-from) and [§ Sign-in and startup screens](specs/behavior/app-updates.md#sign-in-and-startup-screens), [startup-recovery.md](specs/behavior/startup-recovery.md), [copy.md](viptv-design-system/copy.md) and [components.md](viptv-design-system/components.md) (proposed): when the server gives no usable feed, or there is no server, an update comes from the address built into the app. The first sign-in step and the startup screen with its reason get **Check for updates**. **Update** on **Update required** keeps the notice open and says what it finds: **Checking for updates…**, **No newer version of VIPTV is available yet. Try again later.** or why the check failed. A device without a network reads **You're offline. Connect to the internet to check for updates.** Refs [app#2030](https://github.com/viptv-org/app/issues/2030).
+
 ## 2026-12-24 — A full-screen cover closes the keyboard
 
 [components.md § Overlays, COVER-KEYBOARD-001](viptv-design-system/components.md#8-overlays) and [app-updates.md § Focus and inputs](specs/behavior/app-updates.md#focus-and-inputs) (proposed): the Updating screen, the expanded cast controller, the TV remote and the iOS screen-sharing cover take focus from the page behind them and close its keyboard, which stays closed until the viewer picks a field again. The field keeps its text. When the cover goes away, focus is back on the control that had it on TV and for a hardware keyboard. No new copy. Refs [app#2004](https://github.com/viptv-org/app/issues/2004).
