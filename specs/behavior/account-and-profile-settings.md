@@ -267,6 +267,30 @@ in About; every row opens its full text offline; a desktop build lists mpv; on T
 the last line of the GNU GPL can be reached with the D-pad and Back restores focus
 to the row.
 
+### Skip-time sources
+
+About names the community databases that supply intro, recap and outro times,
+where it already shows its other source credits. The credit is two lines of
+tertiary body text, under the last About row on every platform:
+
+- **Phone, tablet, desktop, web:** **"Skip times from AniSkip, Anime Skip,
+  TheIntroDB and SkipDB."** Each project name opens its site: AniSkip
+  (`https://aniskip.com`), Anime Skip (`https://anime-skip.com`), TheIntroDB
+  (`https://theintrodb.org`) and SkipDB (`https://skipdb.tv`). Under it,
+  **"AniSkip and SkipDB data is available under the ODbL 1.0."**, with **ODbL
+  1.0** opening `https://opendatacommons.org/licenses/odbl/1-0/`. Linked names
+  stay on the line's baseline and are underlined in **text-secondary**.
+- **TV:** both lines are plain tertiary text at the TV meta size, scaling with
+  the TV text size; no name opens anything. The last About row keeps focus, and
+  the lines stay reachable with D-pad scrolling.
+- Both lines wrap without ellipsis, clipping or overlap at every layout and
+  text size. A platform that cannot open a browser leaves the lines as they are.
+
+Acceptance: on phone, tablet, desktop, web and TV, Settings › About shows both
+lines in full at default and large text; each project name and **ODbL 1.0**
+opens its address where links are available; TV has no clickable link; nothing
+is cut off or overlapped.
+
 ## Settings shell per platform
 
 ### Phone (390 × 844)

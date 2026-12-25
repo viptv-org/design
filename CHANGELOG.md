@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-25 — About names the skip-time databases
+
+[account-and-profile-settings.md § Skip-time sources](specs/behavior/account-and-profile-settings.md#skip-time-sources) and [copy.md](viptv-design-system/copy.md) (proposed): Settings › About credits **"Skip times from AniSkip, Anime Skip, TheIntroDB and SkipDB."** and **"AniSkip and SkipDB data is available under the ODbL 1.0."** Each name and **ODbL 1.0** opens its site on phone, tablet, desktop and web; TV draws both lines as plain text. Refs [app#2165](https://github.com/viptv-org/app/issues/2165).
+
 ## 2026-12-25 — Subtitles: edge style, box opacity and position
 
 [PLAY-TRACKS-001](specs/behavior/player-audio-subtitles-panel.md#inline-settings) with [Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look) and [Position](specs/behavior/player-audio-subtitles-panel.md#position), [subtitle-mode.md](specs/behavior/subtitle-mode.md), [copy.md](viptv-design-system/copy.md), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [cast-to-tv.md](specs/behavior/cast-to-tv.md) (proposed): the profile gains **Edge style** (**Outline**, **Shadow**, **None**), background opacity (**25%** to **100%**) and **Position** (**Bottom**, **Raised**, **High**), and the player panel gains **Text colour**, **Edge style** and **Position**. Untouched profiles keep white text with a black outline at the usual size and place. On TV the panel's third column is **Subtitle style** and its choices are saved. Subtitles rest above the controls on every platform. Two new preferences: `subtitle_edge_style` and `subtitle_lift`. Refs [app#695](https://github.com/viptv-org/app/issues/695).
