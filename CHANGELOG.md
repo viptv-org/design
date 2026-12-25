@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-25 — A part of a settings page that could not be read can be asked for again
+
+[components.md § Feedback, PART-RETRY-001](viptv-design-system/components.md#9-feedback), [Settings § States](specs/behavior/account-and-profile-settings.md#states) and [copy.md](viptv-design-system/copy.md) (proposed): when only one profile's limits or leave PIN status could not be read, that profile gets its own **Try again** on **Parental controls**, and the controls that need the missing value stay off. A profile without kids restrictions says its limits are unavailable too. **Allow new accounts** no longer disappears when it could not be read: it reads "Could not load this setting." with **Try again**. Refs [app#2153](https://github.com/viptv-org/app/issues/2153).
+
 ## 2026-12-25 — TV: a button's icon and label sit in its middle
 
 [components.md § Buttons, TV-BUTTON-ROOM-001](viptv-design-system/components.md#1-buttons) (proposed): **Play** on Home, **Play** and **Resume** on a title and the calendar's button centre their icon and label like every other TV button, instead of leaving the spare room on the right. **Resume** with the time left keeps the label at the start and the time at the end. Nothing moves while the play is pending. Sizes stay as they are. Refs [app#2142](https://github.com/viptv-org/app/issues/2142).
