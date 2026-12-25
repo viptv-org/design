@@ -2,7 +2,7 @@
 
 ## 2026-12-25 — Skeletons start where the content starts
 
-[components.md § Feedback, SKELETON-PLACE-001](viptv-design-system/components.md#9-feedback) and [live-empty-state.md](specs/behavior/live-empty-state.md) (proposed): the first skeleton row starts at the x and y of the first loaded row, with the page's margins, headings and controls in place, and a progress line takes no room while skeletons stand in. Live's loading form follows the guide: its search field, filters, preview panel and six guide rows. No copy changes. Refs [app#2139](https://github.com/viptv-org/app/issues/2139).
+[components.md § Feedback, SKELETON-PLACE-001](viptv-design-system/components.md#9-feedback) and [live-empty-state.md](specs/behavior/live-empty-state.md) (proposed): the first skeleton row starts at the x and y of the first loaded row, with the page's margins, headings and controls in place, and a progress line takes no room while skeletons stand in. Live's loading form follows the guide: its search field, filters, preview panel and six guide rows. [copy.md](viptv-design-system/copy.md): a series without any episodes reads **No episodes found.** on a tablet, in the half where its episodes would be, and a failed load says so there. Refs [app#2139](https://github.com/viptv-org/app/issues/2139).
 
 ## 2026-12-25 — TV: a button's icon and label sit in its middle
 
