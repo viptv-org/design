@@ -103,10 +103,11 @@ the page the full one:
 - **Edge style** `auto` is what a profile has until its viewer picks one: an
   outline without a box and nothing with one. The control has no fourth choice;
   it selects what is drawn, so **Outline** without a box and **None** with one.
-- **Background** steps keep the colour of the box and change its opacity. The
-  control selects the step nearest to a stored opacity, and only a press stores
-  the step's own value. **Box** in the panel turns the stored box back on, or a
-  black box at 75%.
+- **Background** steps keep the colour of the box on screen and change its
+  opacity. The control selects the step nearest to a stored opacity, and only a
+  press stores the step's own value: a box stored at 70% is drawn at 70% until
+  then. **None** stores no box, so **Box** in the panel brings back the box this
+  player session last showed, or a black one at 75% when it showed none.
 - A stored value between the choices (a custom colour, a lift of 15) is drawn as
   stored. Text colour then selects nothing and reads **Custom** on TV; Size and
   Position select the nearest choice.
@@ -305,8 +306,10 @@ All strings live in [copy.md](../../viptv-design-system/copy.md#player-audio--su
    and sideways, on desktop and on TV with the panel open.
 15. **PLAY-TRACKS-15:** a save the server refuses puts the control and the
    subtitle on screen back to the last saved look.
-16. **PLAY-TRACKS-16:** an ASS script and a PGS track look the same with every
-   edge style and position.
+16. **PLAY-TRACKS-16:** with **White** and Background **None**, an ASS script
+   looks the same with every edge style and position. On desktop another text
+   colour or a box replaces the script's own, edge included. A PGS track looks the
+   same with every setting.
 
 ## Unknowns
 
