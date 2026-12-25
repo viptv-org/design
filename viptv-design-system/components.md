@@ -14,6 +14,7 @@ Platform keys: **P** = phone, **D** = desktop app and web, **T** = TV.
 - Kinds: `primary` (accent fill, `on-accent` text), `secondary` (surface-3), `light` (off-white fill, `on-light` text), `outline` (transparent, 1 px 0.14 line, secondary text), `destructive` (surface-3 fill, danger text), `quiet` / text link.
 - Weights: primary 700, others 600. All TV buttons are 700.
 - Icons: P 20, D 18, T 28. The Play icon is a filled triangle.
+- **Room on both sides (T, proposed, TV-BUTTON-ROOM-001):** a TV button that is wider than its content centres the icon and label together, so both sides have the same room. This covers **Play** on Home (at least 220 × scale wide), **Play** and **Resume** on a title (at least 260 and 420) and the calendar's button (at least 300). A **Resume** that also shows the time left puts the icon and label at the start and the time at the end, each at the side padding. The spinner takes the icon's place and size, so neither the button nor its label moves while the play is pending. A settings or list row that fills its column still starts at the left. The boards `Tv3Home`, `Tv3HomeToRows`, `Tv3Movie`, `Tv3Sources*` and `SkTvCalendar` draw these buttons with the label at the left; this rule replaces that.
 
 | | P | D | T |
 |---|---|---|---|

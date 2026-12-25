@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-25 — TV: a button's icon and label sit in its middle
+
+[components.md § Buttons, TV-BUTTON-ROOM-001](viptv-design-system/components.md#1-buttons) (proposed): **Play** on Home, **Play** and **Resume** on a title and the calendar's button centre their icon and label like every other TV button, instead of leaving the spare room on the right. **Resume** with the time left keeps the label at the start and the time at the end. Nothing moves while the play is pending. Sizes stay as they are. Refs [app#2142](https://github.com/viptv-org/app/issues/2142).
+
 ## 2026-12-24 — Downloads belong to one server and one profile
 
 [DOWNLOADS-001 § Whose downloads the page shows](specs/behavior/downloads.md#whose-downloads-the-page-shows), [§ One server, one profile](specs/behavior/downloads.md#one-server-one-profile) and [copy.md § Downloads](viptv-design-system/copy.md#downloads) (proposed): an adult profile sees every profile's downloads on this server, its own first, and can delete any one or all of them after a confirmation. **Delete** on a series asks first as well, with the count and size. A kids profile sees and deletes only its own, with no hint of others. A download, its unsent progress and its waiting next episode belong to one server; another server's downloads show as one line with their size and a **Delete**, on adult profiles only. After **Change server** the sign-in screen says "Your downloads stay on this device for when you come back." A cold start opens Downloads offline only for the last open profile's downloads on the saved server ([OFFLINE-001](specs/behavior/offline.md)). When the device takes longer than 4 s to open the saved sign-in, the startup screen says so and offers **Try again**, **Change server** and **Check for updates** ([STARTUP-RECOVERY-001](specs/behavior/startup-recovery.md)). Refs [app#2033](https://github.com/viptv-org/app/issues/2033), [app#2044](https://github.com/viptv-org/app/issues/2044).
