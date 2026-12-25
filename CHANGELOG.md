@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-25 — Subtitles: edge style, box opacity and position
+
+[PLAY-TRACKS-001](specs/behavior/player-audio-subtitles-panel.md#inline-settings) with [Caption look](specs/behavior/player-audio-subtitles-panel.md#caption-look) and [Position](specs/behavior/player-audio-subtitles-panel.md#position), [subtitle-mode.md](specs/behavior/subtitle-mode.md), [copy.md](viptv-design-system/copy.md), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [cast-to-tv.md](specs/behavior/cast-to-tv.md) (proposed): the profile gains **Edge style** (**Outline**, **Shadow**, **None**), background opacity (**25%** to **100%**) and **Position** (**Bottom**, **Raised**, **High**), and the player panel gains **Text colour**, **Edge style** and **Position**. Untouched profiles keep white text with a black outline at the usual size and place. On TV the panel's third column is **Subtitle style** and its choices are saved. Subtitles rest above the controls on every platform. Two new preferences: `subtitle_edge_style` and `subtitle_lift`. Refs [app#695](https://github.com/viptv-org/app/issues/695).
+
 ## 2026-12-25 — TV: a button's icon and label sit in its middle
 
 [components.md § Buttons, TV-BUTTON-ROOM-001](viptv-design-system/components.md#1-buttons) (proposed): **Play** on Home, **Play** and **Resume** on a title and the calendar's button centre their icon and label like every other TV button, instead of leaving the spare room on the right. **Resume** with the time left keeps the label at the start and the time at the end. Nothing moves while the play is pending. Sizes stay as they are. Refs [app#2142](https://github.com/viptv-org/app/issues/2142).

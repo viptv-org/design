@@ -94,7 +94,7 @@ Every row below is one setting or one action, with its real owner. "Account",
 | Approved and blocked titles | Profile | `GET/POST /profiles/:id/approvals`, `GET /parent/search` |
 | Profile lock (local builds) | Device + profile | local store only |
 | Language: default audio and subtitles | Profile | `GET/PUT /profiles/:id/preferences` |
-| Source selection, quality, HDR, subtitle mode, size and colour | Profile | `GET/PUT /profiles/:id/preferences` |
+| Source selection, quality, HDR, subtitle mode, size, colour, edge, background and position | Profile | `GET/PUT /profiles/:id/preferences` |
 | Linked services (Simkl — watch tracking/sync and "More like this" enrichment) | Profile | `GET/DELETE /profiles/:id/simkl`, `POST /profiles/:id/simkl/authorize` |
 | Import from Stremio | Profile | `POST /profiles/:id/imports/stremio/preview|…/review|…/apply` |
 | Autoplay next episode | Device | app-local; `PLAY-NEXT-AUTOPLAY-001` |
