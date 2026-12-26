@@ -69,6 +69,10 @@ unsupported local route.
 
 ## Inputs, Auto, Reset and Undo
 
+Opening focuses Earlier; a reopen restores the last enabled action in this
+scope. On TV Up from Earlier/Later reaches Close, and Down from Close returns
+to Earlier. Back is always available, including when an action is disabled.
+
 - Tap/click or Enter/Space/OK on Earlier/Later applies −100/+100 ms immediately.
   Hold begins repeating after 400 ms: 100 ms steps every 100 ms until 1.5 s held,
   then 500 ms steps every 100 ms. Release, pointer cancel, focus loss, Back or
@@ -154,6 +158,7 @@ focus and exact profile/release/audio scoping apply. There is no Auto action or
 automatic audio estimator or Auto paused helper. Audio correction never writes subtitle correction;
 changing it invalidates/rechecks subtitle analysis against the audible timeline
 without moving acknowledged subtitle cues until an accepted result arrives.
+Closing restores Audio sync, rather than Subtitle sync, in the originating panel.
 
 ## Acceptance
 
