@@ -200,7 +200,10 @@ it, and a group with no rows on a platform is left out together with its label.
   gates it is an account value and sits under Account. app#255 makes every one
   of those controls adjustable in the app.
 - **Playback** and **Subtitles & audio** stay one page each, per profile, as
-  `PLAY-NEXT-AUTOPLAY-001` and `PLAY-SUBTITLE-MODE-001` define them. **Autoplay
+  `PLAY-NEXT-AUTOPLAY-001` and `PLAY-SUBTITLE-MODE-001` define them.
+  [SUB-SETTINGS-001](player-playback-controls.md#subtitles--audio-settings--sub-settings-001)
+  separates Language, Appearance with a live sample, and Synchronization on
+  Subtitles & audio; timing preference storage follows that contract. **Autoplay
   next episode** keeps its note **"Plays the next episode after a 10-second
   countdown. Applies to this device."**
 - **This device** holds what changes this machine only. **Display** exists on every
