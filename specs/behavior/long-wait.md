@@ -32,8 +32,7 @@ place, which begins a new wait.
   about 2 frames a second and can't play the film. A torrent gets the same time
   to start.
 - Back, **Close playback** and **Streams** work during the whole wait.
-- Live keeps its own rule: 30 s, then it reconnects. When the device is the
-  reason it reconnects to the same source and never moves to a backup source.
+- Live has its own rule, see [Live](#live).
 - A torrent keeps its own start budget.
 - A player that can't tell what it is doing is given up after 30 s.
 
@@ -44,6 +43,22 @@ The wait then ends by the rules above.
 The player can also give up by itself: it can't let go of the picture, or it
 says it plays and the position doesn't move. That is the device too, before and
 after the first picture.
+
+## Live
+
+A live channel has no place to lose, and enough media without a picture is often
+a broken feed (no keyframes, a wrong video). That is what backup sources are
+for. After 30 s without a picture:
+
+- **The player doesn't answer, or gives up by itself:** the device. The channel
+  reconnects to the same source and never moves to a backup source.
+- **Enough media and no picture:** it reconnects to the same source once.
+  Opening the source again through the server counts as that. Still no picture:
+  it goes on to the next backup source, like after any other failure.
+
+Reconnecting has the limit that every live failure has: five tries for one
+source, after 3, 5, 8, 15 and 30 s. A picture starts the count again. When the
+tries are used up and no backup source may follow, the failure page shows.
 
 ## What the viewer sees
 
@@ -76,9 +91,10 @@ wanted.
 
 A slow device never moves the viewer to another source by itself: the next one
 would likely end the same way, and a download is already on the device. This
-holds for an automatic start, a live channel with backup sources and a download
-with a connection. A format the device can't decode is a matter of the source
-and still moves on as in [SRC-BEST-MATCH-001](source-best-match.md#fallback).
+holds for an automatic start and a download with a connection. [Live](#live)
+goes to a backup source only when enough media brings no picture twice. A format
+the device can't decode is a matter of the source and still moves on as in
+[SRC-BEST-MATCH-001](source-best-match.md#fallback).
 
 The first reason stays. Nothing the player reports after the page is up changes
 it, starts another source or turns a download into a stream. **Try again** begins
@@ -115,5 +131,9 @@ frames, and no title or address.
     stays, **Try again** works.
 11. The app goes to the background while the decoder hangs: the device page on
     return, no other source, no switch from a download to a stream.
-12. A live channel with backup sources on a device that shows no picture: it
-    reconnects to the same source.
+12. A live channel with backup sources whose player doesn't answer or gives up:
+    it reconnects to the same source each time. After five tries without a
+    picture the device page shows. No backup source starts.
+13. A live channel with backup sources that delivers enough and shows no picture:
+    it reconnects to the same source once. Still no picture: the next backup
+    source starts.
