@@ -1152,6 +1152,8 @@ answers `403 owner_required`.
 - Phone, tablet, desktop and web: the switch is editable in **Account &
   security › Server**. TV shows it as a read-only row in **Account &
   security**.
+- When the setting could not be read, the row stays without a switch and reads
+  **"Could not load this setting."** with **Try again**, on TV too.
 - Flipping the switch moves it in the same frame and sends the write at once;
   no confirmation or step-up stands in between. On success the note follows
   the new state.
@@ -1631,6 +1633,18 @@ empty and the PIN is well formed), secondary **Cancel**.
   existing progress line (Parental controls). No page shows a full-screen spinner.
 - **Failure:** the page keeps its title and any rows it can draw, and shows one
   error line plus a retry action. A failed save never claims success.
+- **One part failed** (PART-RETRY-001 in
+  [components.md § 9](../../viptv-design-system/components.md#9-feedback)): the
+  part says so in its own place and has its own **Try again**; the rest of the
+  page stays as it is.
+  - **Parental controls:** a profile whose limits could not be read says
+    **"limits unavailable"** and keeps **Edit restrictions** off. One whose leave
+    PIN status could not be read says **"Leave PIN status unavailable"** and keeps
+    **Change leave PIN** off, while its limits stay editable. **Try again** reads
+    only what that profile is missing. When the server answers that the household
+    is locked, the page shows the parent PIN step.
+  - **Allow new accounts:** the row reads **"Could not load this setting."** with
+    **Try again** in place of the switch.
 - **Empty:** Devices **"No other devices are signed in."**; Approved titles
   **"No approved titles yet."**; Linked services shows the connect action.
 - **Disabled:** a row is disabled only when the server would reject it, with the
@@ -1730,7 +1744,10 @@ web** only when the server refuses the list, and the pages that need a browser s
     the Account group holds **Add a device** and **Change connection**, and the
     Profile page offers the local profile PIN instead of a household PIN.
 14. **ACCT-SPLIT-14** A failed load on Devices and on Parental controls keeps the
-    page, shows one error line and a retry, and retrying recovers. An expired
+    page, shows one error line and a retry, and retrying recovers. When only one
+    profile's limits or leave PIN status failed, that profile has its own **Try
+    again**: pressing it shows **Loading…** in the same frame, a second press
+    sends nothing, and the answer moves no other profile and closes nothing. An expired
     session from any row goes to sign-in with **"Session expired. Sign in again."**
 15. **ACCT-SPLIT-15** On phone, Back from a sub-page returns to the list at the
     same scroll position with the same row visible; on tablet, desktop and web
