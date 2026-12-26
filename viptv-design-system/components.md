@@ -29,7 +29,7 @@ Platform keys: **P** = phone, **D** = desktop app and web, **T** = TV.
 - Keyboard focus (D): `0 0 0 2px bg, 0 0 0 4px text-primary`. Never accent.
 - TV focus: off-white fill, `on-light` text (destructive: `#B42318`), 4 px white ring and 0 24 60 shadow. Geometry stays fixed.
 - TV unfocused: white at 0.12. TV pressed (OK held): `#DDDBD6`.
-- Disabled: opacity 0.4. A switched-off destructive button also drops its danger colour (proposed): its label and icon take `text-tertiary`, or the control's own ink where the whole button fades. The danger colour means that a press works, so it stays only while the button's own action is running.
+- Disabled: opacity 0.4. A switched-off destructive button also drops its danger colour (proposed) and looks like any other switched-off button. The danger colour means that a press works, so it stays only while the button's own action is running.
 - Loading: a spinner replaces the icon and the label reads "Saving…" / "Signing in…".
 
 **Special buttons**
