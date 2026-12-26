@@ -15,9 +15,22 @@ can get the whole film without looking for it again.
 - Everything before the damage plays, also right after a start or a skip.
 - After a damaged part, playback goes on at the next picture that can be read.
   The position moves with it. No message.
-- When nothing readable follows, the file ends there. That is its **cut**.
+- When nothing readable follows, the file ends there.
 
-A file that ends less than 1 minute before the title's length ends normally.
+## What counts as a cut
+
+Only the file itself decides. The runtime from the catalogue never does: it is
+often minutes off, and a whole file would then be called incomplete.
+
+- **The file declares its length** in the container header: ending 1 minute or
+  more before that length is a cut. Ending later than that is a normal end.
+- **The file declares no length:** a cut needs another sign from the file, which
+  is a segment or box that runs past the end of the file, or a read error.
+  Without one it ends as a finished title.
+- **The header overstates the length** of a whole file: when the container also
+  declares its size, the file has all of it and nothing failed to read, it ends
+  as a finished title. When the container declares no size, this can't be told
+  apart from a cut and is treated as one.
 
 ## At the cut
 
@@ -74,6 +87,11 @@ A new file has no known cut until playback finds one.
 5. The row reads **Incomplete · ends at 1:48:00**. **Download again** fetches the
    same source, and the line goes when the new file is complete.
 6. An episode cut in the middle: no **Up next**, and it isn't marked as watched.
-7. A file that ends 20 s before its listed length ends as a finished title.
-8. Phone portrait and landscape, tablet, TV, desktop and web show the page, the
+7. A file that ends 20 s before the length in its header ends as a finished title.
+8. A whole 42-minute file of a title listed at 45 minutes ends normally.
+9. A file without a declared length that ends without another sign ends as a
+   finished title. With a segment that runs past the end of the file, it is a cut.
+10. A whole file whose header says 5 minutes too much ends as a finished title
+    when its container declares its size.
+11. Phone portrait and landscape, tablet, TV, desktop and web show the page, the
    notice and the row at every text size without a cut text.
