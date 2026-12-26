@@ -167,6 +167,8 @@ owns the route ladder; this section owns its visible intent and recovery flow.
   with zero tracks. Verify compatible-track and audio-only rungs preserve video,
   then a demonstrated audio-only failure permits same-source H.264 + AAC.
   Preserve language intent, source, seek position and paused state after reopen.
+  Verify **Switched to compatible audio** appears for 4 s only after the player
+  confirms the switch.
 - **PLAY-RECOVERY-03:** failure, timeout, cancellation and late success do
   not loop, change provider or lose position/focus; Choose source is explicit.
   A recoverable reopened stream shows only the post-first-frame buffering ring.

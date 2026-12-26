@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-26 — Clearer timing and audio feedback
+
+Proposed [subtitle timing](specs/behavior/subtitle-synchronization.md) shows the applied value once and explains why Auto is unavailable. [Roku recovery](specs/behavior/player-playback-controls.md) confirms the switch to compatible audio.
+
 ## 2026-12-26 — A cut download with a connection but no stream
 
 [incomplete-download.md](specs/behavior/incomplete-download.md), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): when no stream is found at the cut of a download, the page reads "The file on this device ends at [1:48:00]. Download it again, or choose another source." The stream takes over on **Always ask** too. Refs [app#2195](https://github.com/viptv-org/app/issues/2195).
