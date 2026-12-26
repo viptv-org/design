@@ -648,7 +648,9 @@ Any account session with `manage_integrations` saves its own matches. A save
 rejected with `parent_required` reads **"Unlock parental controls or switch to
 an adult profile to change this."**; on a server that omits
 `manage_integrations`, a member's rejected save reads **"Only the account owner
-can change matches."** A profile restriction while loading reads **"VOD matches
+can change matches."** A viewer known to be read-only reads whichever of these two
+lines applies once, above the filters, while **Match title** and **Edit match**
+are off (proposed). A profile restriction while loading reads **"VOD matches
 aren’t available for this profile. Unlock parental controls or switch to an
 adult profile."**
 
