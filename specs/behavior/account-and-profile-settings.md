@@ -273,13 +273,13 @@ About names the community databases that supply intro, recap and outro times,
 where it already shows its other source credits. The credit is two lines of
 tertiary body text, under the last About row on every platform:
 
-- **Phone, tablet, desktop, web:** **"Skip times from AniSkip, Anime Skip,
-  TheIntroDB and SkipDB."** Each project name opens its site: AniSkip
-  (`https://aniskip.com`), Anime Skip (`https://anime-skip.com`), TheIntroDB
-  (`https://theintrodb.org`) and SkipDB (`https://skipdb.tv`). Under it,
-  **"AniSkip and SkipDB data is available under the ODbL 1.0."**, with **ODbL
-  1.0** opening `https://opendatacommons.org/licenses/odbl/1-0/`. Linked names
-  stay on the line's baseline and are underlined in **text-secondary**.
+- **Phone, tablet, desktop, web:** **"Skip times from AniSkip, Anime Skip and
+  TheIntroDB."** Each project name opens its site: AniSkip
+  (`https://aniskip.com`), Anime Skip (`https://anime-skip.com`) and
+  TheIntroDB (`https://theintrodb.org`). Under it, **"AniSkip data is available
+  under the ODbL 1.0."**, with **ODbL 1.0** opening
+  `https://opendatacommons.org/licenses/odbl/1-0/`. Linked names stay on the
+  line's baseline and are underlined in **text-secondary**.
 - **TV:** both lines are plain tertiary text at the TV meta size, scaling with
   the TV text size; no name opens anything. The last About row keeps focus, and
   the lines stay reachable with D-pad scrolling.

@@ -2,7 +2,7 @@
 
 ## 2026-12-25 — About names the skip-time databases
 
-[account-and-profile-settings.md § Skip-time sources](specs/behavior/account-and-profile-settings.md#skip-time-sources) and [copy.md](viptv-design-system/copy.md) (proposed): Settings › About credits **"Skip times from AniSkip, Anime Skip, TheIntroDB and SkipDB."** and **"AniSkip and SkipDB data is available under the ODbL 1.0."** Each name and **ODbL 1.0** opens its site on phone, tablet, desktop and web; TV draws both lines as plain text. Refs [app#2165](https://github.com/viptv-org/app/issues/2165).
+[account-and-profile-settings.md § Skip-time sources](specs/behavior/account-and-profile-settings.md#skip-time-sources) and [copy.md](viptv-design-system/copy.md) (proposed): Settings › About credits **"Skip times from AniSkip, Anime Skip and TheIntroDB."** and **"AniSkip data is available under the ODbL 1.0."** Each name and **ODbL 1.0** opens its site on phone, tablet, desktop and web; TV draws both lines as plain text. Refs [app#2165](https://github.com/viptv-org/app/issues/2165).
 
 ## 2026-12-25 — Subtitles: edge style, box opacity and position
 
