@@ -1,5 +1,17 @@
 # Design changes
 
+## 2026-12-26 — Subtitle timing and compact playback controls
+
+Proposed [track panel](specs/behavior/player-audio-subtitles-panel.md),
+[timing](specs/behavior/subtitle-synchronization.md) and
+[playback controls](specs/behavior/player-playback-controls.md): persistent track
+access, exact provider-release selection, acknowledged signed timing, 100 ms
+steps with accelerating hold, Auto/Reset/Undo, qualified automatic defaults,
+separate audio sync, grouped subtitle settings/sample, compact episode rows,
+local desktop routing and same-source Roku sound recovery. Components, copy and
+acceptance scenarios describe each entry, failure and return flow; adoption and
+physical qualification remain pending.
+
 ## 2026-12-26 — A download that is cut off says so
 
 [incomplete-download.md](specs/behavior/incomplete-download.md) (new, proposed), [downloads.md § Downloads page](specs/behavior/downloads.md#downloads-page), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md): a downloaded file plays up to the point where it is cut off, and goes on behind a damaged part. At the cut a stream takes over; without a connection the player says "This download is incomplete" and where the file ends. The place stays and the title isn't marked as watched. The Downloads page reads "Incomplete · ends at [1:48:00]" and offers **Download again**. Refs [app#2195](https://github.com/viptv-org/app/issues/2195).
