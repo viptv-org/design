@@ -22,18 +22,20 @@ Proposed scope and availability are defined by
   **Checking sync…**, **Applying timing…**, **Synced [signed value] s**
   (**Synced +1.4 s**), **Already in sync** (confirmed zero only), **Couldn’t find
   a reliable match**, **Automatic timing unavailable**, **Manual [signed value]
-  s** (**Manual −0.3 s**). Manual subtitle helper: **Auto paused**. A state
-  without a signed value retains **Applied: [signed value] s** below it.
+  s** (**Manual −0.3 s**). Manual subtitle helper: **Auto paused**. Show the applied
+  value once. Only statuses without a value show **Applied: [signed value] s** below
+  them, retaining the last confirmed value during pending or failed requests.
 - Actions: **Earlier**, **Later**, **Auto**, **Reset**, **Undo**, **Close**;
   hint **100 ms per press · Hold to adjust faster**. Accessible Earlier/Later
   names: **Subtitles earlier by 100 ms** / **Subtitles later by 100 ms** (use
   **Audio** in Audio sync).
 - Availability/errors: **Select subtitles first**, **Subtitle timing unavailable
   for this track**, **Audio timing unavailable here**, **Couldn't apply timing.
-  Try again.** Experimental opt-in helper: **Experimental sync · not yet
-  qualified**. Route reasons: **This audio path can’t be analysed locally.**, **Automatic sync is
-  unavailable for this subtitle track.**, **Sync worker unavailable. Try again.**
-  Auto defaults on only for a qualified route.
+  Try again.** Experimental opt-in helper: **Auto-sync is experimental.**
+  Auto defaults on only for a qualified route. Match the reason to the failure:
+  - Unsupported audio: **Can’t check timing with this audio. Adjust it manually.**
+  - Unsupported subtitles: **Auto-sync isn’t available for these subtitles.**
+  - Analysis failure: **Couldn’t check timing. Try again.**
 
 ## Names
 
@@ -99,7 +101,7 @@ Playback settings/episodes/recovery ([PLAY-CONTROLS-001](../specs/behavior/playe
   **Close episodes**. Upcoming: **This episode isn't out yet.**
 - Desktop local failure: **Can't play this source on this device.**, **Try again**,
   **Choose source**. Roku: **Fix missing sound**, **Fixing sound…**, **Cancel**,
-  **Sound recovery applied**, **Couldn't restore sound. Try again or choose a
+  **Switched to compatible audio**, **Couldn't restore sound. Try again or choose a
   source.** with **Try again** / **Choose source**.
 
 Next-episode end panel (PLAY-NEXT-AUTOPLAY-001):

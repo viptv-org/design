@@ -127,8 +127,8 @@ codec failure. Selecting it initiates a bounded same-source recovery:
    During recovery the row reads **Fixing sound…**, with **Cancel**. Preserve the
    old playable picture where possible; if a reopen is required, use the normal
    buffering ring over the last frame, never the initial opening screen.
-4. On success show **Sound recovery applied** for 4 s; this means a compatible
-   path opened, not that the viewer heard sound. Return focus to Fix missing
+4. Once a compatible audio path has opened, show **Switched to compatible audio**
+   for 4 s. Do not claim the viewer heard sound. Return focus to Fix missing
    sound when the panel remains open. If it is still silent the viewer can
    retry explicitly; do not loop or silently select another provider.
 5. On failure show **Couldn't restore sound. Try again or choose a source.**
