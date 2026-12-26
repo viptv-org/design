@@ -1,5 +1,17 @@
 # Design changes
 
+## 2026-12-26 — Subtitle timing and compact playback controls
+
+Proposed [track panel](specs/behavior/player-audio-subtitles-panel.md),
+[timing](specs/behavior/subtitle-synchronization.md) and
+[playback controls](specs/behavior/player-playback-controls.md): persistent track
+access, exact provider-release selection, acknowledged signed timing, 100 ms
+steps with accelerating hold, Auto/Reset/Undo, qualified automatic defaults,
+separate audio sync, grouped subtitle settings/sample, compact episode rows,
+local desktop routing and same-source Roku sound recovery. Components, copy and
+acceptance scenarios describe each entry, failure and return flow; adoption and
+physical qualification remain pending.
+
 ## 2026-12-26 — A slow device is not a broken source
 
 [long-wait.md](specs/behavior/long-wait.md) (new, proposed), [components.md § Feedback](viptv-design-system/components.md#9-feedback), [§ Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md): the player keeps waiting while media arrives or frames are decoded, for 2 minutes at most, and says after 10 s what it is doing. When the video arrived but no picture came, the failure page names the device and offers **Try again** first. A download's failure no longer names a source. Refs [app#2206](https://github.com/viptv-org/app/issues/2206).

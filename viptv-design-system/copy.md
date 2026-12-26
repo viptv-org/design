@@ -2,7 +2,7 @@
 
 These are the exact strings used on the screens. Text in `[brackets]` is a placeholder or proposed value, not final copy. Sentence case everywhere except eyebrows (uppercase) and product names.
 
-## TV presentation and experimental subtitle timing
+## TV presentation and subtitle timing
 
 Proposed scope and availability are defined by
 [TV-PRESENTATION-114](../docs/platforms/TV_PRESENTATION_REFINEMENT.md) and
@@ -17,12 +17,18 @@ Proposed scope and availability are defined by
   A title already shown stays until a logo that arrives later is drawn (proposed).
   [TV-PRESENTATION-133](../docs/platforms/TV_PRESENTATION_REFINEMENT.md#tv-presentation-133--coherent-branding-and-preview-composition)
   changes no visible strings or skeleton/shimmer copy.
-- **Find provider subtitles**, **Off**, **Subtitle timing ([signed delay] s)**.
-- Timing states: **Original timing**, **Checking automatic timing**, **Automatic
-  timing (prototype)**, **Automatic timing unavailable**, **Manual timing**.
-- Actions: **Earlier by 0.5 s**, **Later by 0.5 s**, **Reset automatic timing**.
-- Qualified native experimental paths: **Automatic timing (experimental)** with
-  **Off** and **On**. The feature is not advertised as available on unsupported paths.
+- Entries/titles: **Find provider subtitles**, **Off**, **Subtitle sync**, **Audio
+  sync**. Value: **Applied: [signed value] s** (two decimals, positive = later).
+- States: **Original timing**, **Checking automatic timing**, **Applying timing…**,
+  **Automatic timing applied**, **Timing uncertain · kept current timing**,
+  **Automatic timing unavailable**, **Manual timing · Auto paused**.
+- Actions: **Earlier**, **Later**, **Auto**, **Reset**, **Undo**, **Close**;
+  hint **100 ms per press · Hold to adjust faster**. Accessible Earlier/Later
+  names: **Subtitles earlier by 100 ms** / **Subtitles later by 100 ms** (use
+  **Audio** in Audio sync). Limit: **Timing limit reached**.
+- Availability/errors: **Select subtitles first**, **Subtitle timing unavailable
+  for this track**, **Audio timing unavailable here**, **Couldn't apply timing.
+  Try again.** Auto defaults on only for a qualified route.
 
 ## Names
 
@@ -60,11 +66,36 @@ Player Audio & subtitles panel ([PLAY-TRACKS-001](../specs/behavior/player-audio
 
 - Panel title **Audio & subtitles**; accessible pane name **Audio and subtitles**; the × is **Close track selection**.
 - Audio column heading **Audio**, collapsed to **Default audio** with zero or one track. An audio row's primary line is the track's name or language (**Japanese**), else **Audio track [n]**; its secondary line is the language when a name is shown and the channel layout (**Mono** · **Stereo** · **5.1** · **7.1** · **[n] channels**), e.g. **Commentary** / **English · Stereo**.
-- Subtitles column heading **Subtitles**; the first row is **Off**; the empty note is **No subtitle tracks available**. A subtitle row's primary line is the language name (**English**, **Croatian**) and its secondary line the source (**OpenSubtitles v3**); several sources of one language join with ** · **. An embedded track the file names shows that name as its primary line and the language as its secondary line (**Signs & Songs** / **English**); one with no name or language reads **Subtitle [n]**.
+- Subtitles column heading **Subtitles**; **Off** first, then **Embedded tracks**
+  and **Provider subtitles**. Empty embedded group: **No embedded subtitle tracks**.
+  Provider language headings (**English**, **Croatian**) expand individually
+  selectable server-labelled releases and their source (**OpenSubtitles v3**).
+  Embedded names/languages remain distinct (**Signs & Songs** / **English**);
+  neither known reads **Subtitle [n]**.
+- Discovery: **Finding subtitles…**, **No provider subtitles found**, **Couldn't
+  find subtitles. Try again.**, **Try again**. Selection failure: **Couldn't
+  select this track. Try again.**
 - Inline settings rows share the Settings page copy: **Show subtitles** (**Always** · **When audio isn’t [language]** with the note **Signs & songs on dubs** under it in the choice dialog · **Never**), **Language** (**Default** when none), **Size** (**Small** · **Medium** · **Large**), **Background** (**None** · **Box**), **Text colour** (**White** · **Yellow** · **Blue** · **Green**), **Edge style** (**Outline** · **Shadow** · **None**), **Position** (**Bottom** · **Raised** · **High**).
 - The **Subtitles & audio** page and TV add **Extra large** to **Size** and give **Background** as **None** · **25%** · **50%** · **75%** · **100%**. A text colour outside the four reads **Custom**. Where a shadow can't be drawn with a box, the line under **Edge style** is **No shadow with a background here.**
 - TV column heading **Subtitle style**; its rows read **[setting]  [value]**, and an opened row's heading is the setting's name.
 - The footer link stays **Subtitles & audio settings**.
+
+Playback settings/episodes/recovery ([PLAY-CONTROLS-001](../specs/behavior/player-playback-controls.md)):
+
+- Settings groups: **Language**, **Appearance**, **Synchronization**. Language
+  rows: **Preferred audio**, **Subtitle language**, **Show subtitles**. Sample:
+  **This is how your subtitles look.** Preference: **Automatic subtitle timing**,
+  **Adjusts matching subtitles while you watch. Manual changes take priority.**,
+  **On** / **Off**. Without playback: **Open a video to adjust timing.**
+  Save failure: **Couldn't save this setting. Try again.**
+- Episode panel: **Episodes**, **S[s] E[e]** / **E[e]**, **Playing**, **Watched**,
+  **Upcoming**, **No episodes available**, **Couldn't load episodes. Try again.**,
+  **Couldn't play this episode. Try again.**, **Try again**. Close accessible name:
+  **Close episodes**. Upcoming: **This episode isn't out yet.**
+- Desktop local failure: **Can't play this source on this device.**, **Try again**,
+  **Choose source**. Roku: **Fix missing sound**, **Fixing sound…**, **Cancel**,
+  **Sound recovery applied**, **Couldn't restore sound. Try again or choose a
+  source.** with **Try again** / **Choose source**.
 
 Next-episode end panel (PLAY-NEXT-AUTOPLAY-001):
 - TV: eyebrow **"Next episode"**; primary **"Next episode in [N]"** while counting, otherwise **"Play next episode"**; secondary **"Keep watching credits"**; caption **"[Series] · Credits"**.

@@ -262,7 +262,26 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 | Play / Pause | 54 accent disc | 52 accent disc | 72 pill (focused = off-white) |
 | Other buttons | 44 transparent | 44 transparent | 72 round, white at 0.12 |
 | Volume | Hidden | Slider (disabled when the engine cannot set it) | None |
-| Track popups | Full-height end sheet (0.82 × window) | Bottom-right popover above the transport bar, up to 680 wide × 520 tall, the two track columns side by side above one row of inline settings | Right panel (scrolling list) |
+| Track popups | Bottom sheet, viewport − 32 wide, maximum 80% player height | Bottom-end popover, up to 680 × 600, two track columns and wrapping settings; contained scrolling | Bottom focus panel, maximum 600 × scale high, three columns and pinned timing/footer row |
+
+- **Audio & subtitles (proposed, PLAY-TRACKS-001):** persistent transport access,
+  distinct Audio, Embedded tracks, Provider subtitles, Appearance and
+  Synchronization groups. Language groups expand into exact release choices;
+  show pending intent immediately and keep the selection check on the
+  renderer-confirmed track until acknowledgement. This qualifies track-selection
+  optimism in §9. Fixed two-line rows, check slots, geometry and nested focus are
+  owned by [the panel contract](../specs/behavior/player-audio-subtitles-panel.md).
+- **Timing overlay (proposed, PLAY-SUBTITLE-SYNC-001):** one compact surface,
+  signed acknowledged effective correction and operational status above
+  Earlier/Later and Auto/Reset/Undo. Audio sync is separate, without Auto. Use
+  [timing geometry and input rules](../specs/behavior/subtitle-synchronization.md)
+  for 100 ms press, accelerated hold, pending values and return focus.
+- **Player episodes/settings/recovery (proposed, PLAY-CONTROLS-001):** dedicated
+  thumbnail/coordinate/title/progress rows, independent Playing status, one focus
+  target and contained scroll. Settings separate Language, Appearance with live
+  sample, and Synchronization. Native desktop stays local; Roku exposes Fix
+  missing sound with bounded same-source audio-first recovery. Exact geometry,
+  errors and acceptance: [playback controls](../specs/behavior/player-playback-controls.md).
 
 - **Skips:** **−10** and **+10** move ten seconds back and forward on P, tablet and D.
 - **Timeline:** accent played fill, a lighter buffered segment, and a white knob. The time labels are `[12:48]` / `[52:10]`. While a seek is in progress both labels follow the knob — the current label reads the target time, the remaining label the time left from it — and on commit they read playback again. A preview bubble sits 6 dp above the bar: a surface chip with a 6 dp radius reading the target time in tabular figures, centred on the knob and clamped so it stays inside the player. It shows while dragging on P, tablet and D and while hovering the bar with a pointer on D, and hides on release or when the pointer leaves; a stream with no duration shows neither. T keeps its own still preview.
