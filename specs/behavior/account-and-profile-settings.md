@@ -1645,6 +1645,11 @@ empty and the PIN is well formed), secondary **Cancel**.
     is locked, the page shows the parent PIN step.
   - **Allow new accounts:** the row reads **"Could not load this setting."** with
     **Try again** in place of the switch.
+  - **Add-ons, Source integrations and VOD matches:** while it is unknown what
+    this session or this profile may change, the page reads **"Could not load
+    what you can change here."** with **Try again** where its read-only note
+    would be. Lists stay readable, and the rule for who may change them is
+    [ACCOUNT-INTEGRATIONS-01](integration-permissions.md#authority).
 - **Empty:** Devices **"No other devices are signed in."**; Approved titles
   **"No approved titles yet."**; Linked services shows the connect action.
 - **Disabled:** a row is disabled only when the server would reject it, with the
