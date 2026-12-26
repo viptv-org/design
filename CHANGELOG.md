@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-25 — About names the skip-time databases
+
+[account-and-profile-settings.md § Skip-time sources](specs/behavior/account-and-profile-settings.md#skip-time-sources) and [copy.md](viptv-design-system/copy.md) (proposed): Settings › About credits **"Skip times from AniSkip, Anime Skip and TheIntroDB."** and **"AniSkip data is available under the ODbL 1.0."** Each name and **ODbL 1.0** opens its site on phone, tablet, desktop and web; TV draws both lines as plain text. Refs [app#2165](https://github.com/viptv-org/app/issues/2165).
+
 ## 2026-12-25 — A part of a settings page that could not be read can be asked for again
 
 [components.md § Feedback, PART-RETRY-001](viptv-design-system/components.md#9-feedback), [Settings § States](specs/behavior/account-and-profile-settings.md#states) and [copy.md](viptv-design-system/copy.md) (proposed): when only one profile's limits or leave PIN status could not be read, that profile gets its own **Try again** on **Parental controls**, and the controls that need the missing value stay off. A profile without kids restrictions says its limits are unavailable too. **Allow new accounts** no longer disappears when it could not be read: it reads "Could not load this setting." with **Try again**. Refs [app#2153](https://github.com/viptv-org/app/issues/2153).
