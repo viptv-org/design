@@ -89,11 +89,15 @@ enough for both text lines and padding:
   row that was pressed, **Off** included, says **Could not save this track choice
   to the profile.** and why
   ([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)). The
-  line takes the place of the row's second line and wraps in full, so only that
-  row grows. P and D offer **Retry** beside it; on TV the row is the retry. A
-  subtitle setting reads **Could not save this subtitle setting to the
-  profile.** the same way, under the settings and on TV on the setting and the
-  value that was picked. Another choice of the same kind takes the line away.
+  line stands under the row's second line and wraps in full, so only that row
+  grows. P and D offer **Try again** on the row, as for a track that can't be
+  selected; on TV the row is the retry. Another choice of the same kind takes the
+  line away.
+- **A subtitle setting the profile did not keep (proposed)** goes back and reads
+  **Couldn't save this setting.** and why. On P and D the line stands under the
+  settings with **Retry**. On TV it stands on the setting and on the value that
+  was picked, with a **Retry** row directly under it where that can help; OK on
+  that row gives the remote back to the row above.
 - While the picture is on a TV through AirPlay, provider rows are disabled and
   their secondary line reads **Not available on the TV**; under the inline
   settings one line says that subtitle styles don't apply there
