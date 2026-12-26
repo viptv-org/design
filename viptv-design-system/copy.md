@@ -288,6 +288,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Could not save your profile. Please try again. (error, Dismiss)
 - [VIPTV could not start.] (startup error, Try again)
 - The stream could not seek there. (player notice)
+- Still loading the video. This is taking longer than usual. / This device is still preparing the picture. (player notice after 10 s of waiting, proposed, [PLAY-LONG-WAIT-001](../specs/behavior/long-wait.md))
 - Closed after 30 minutes paused / Closed after 30 minutes without activity (Home notice after an idle player closes: the first when it was paused, the second when it was buffering, before its first frame or on a failure; [PLAY-IDLE-CLOSE-001](../specs/behavior/idle-player-close.md))
 - Error-slate notice ([SRC-ERROR-SLATE-001](../specs/behavior/error-slate-detect.md)): **This source might not be working.** Then **[Add-on] handed back this video. Its settings may need a new key.** (no provider name: **This source's settings may need a new key.**) with **Configure source** and **Choose another source**.
 - Preparing playback…
@@ -311,6 +312,8 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - This addon is already installed.
 - This source could not be played / The selected source did not become ready in time.
 - Playback failure page: **This source stopped working**; `[Source] didn’t respond. Choose another source.` (`to continue from [time]` when playback had a position above 0); **Try [next source]**, **Choose another source**, **Back**.
+- Slow device (proposed, [PLAY-LONG-WAIT-001](../specs/behavior/long-wait.md)): **This device couldn't show the video** · `The picture took too long on this device. Try again, or choose a source in lower quality.` (`to continue from [time]` when playback had a position above 0) · **Try again**, **Choose another source**, **Back**.
+- Download that can't be played (proposed, same spec): **This download stopped working** · `The file on this device didn't play. Try again, or choose another source.` (`to continue from [time]` when playback had a position above 0) · **Try again**, **Choose another source**, **Back**. Before a stream takes over: **This download could not play. Trying the next best source…**
 - Stand-in clip (proposed, [SRC-STAND-IN-001](../specs/behavior/stand-in-clip.md)): **This source isn't ready yet** · `[Source] is still preparing this video. Try again in a few minutes, or choose another source.` (`to continue from [time]` when the viewer had a position above 0) · **Try again**, **Choose another source**, **Back**. After an automatic start: **This source isn't ready yet. Trying the next best source…**
 - Playback could not be restored
 - The TV could not complete this request.
