@@ -28,8 +28,9 @@ often minutes off, and a whole file would then be called incomplete.
   is a segment or box that runs past the end of the file, or a read error.
   Without one it ends as a finished title.
 - **The file can't be opened or read at all any more**, for example because the
-  storage failed: that is not a cut. Nothing is marked as incomplete, and the page
-  is **This download stopped working**.
+  storage failed: that is not a cut. Nothing is marked as incomplete, and
+  playback goes on as for any download that can't be played: from a stream with
+  a connection, else with the page **This download stopped working**.
 - **The header overstates the length** of a whole file: when the container also
   declares its size, the file has all of it and nothing failed to read, it ends
   as a finished title. When the container declares no size, this can't be told
@@ -114,7 +115,7 @@ A new file has no known cut until playback finds one.
     complete. On a whole download that row stays disabled.
 12. **Download again** on a download without a saved source fetches one that can be
     downloaded.
-13. A file that can no longer be read while it plays: **This download stopped
-    working**, and the row doesn't read **Incomplete**.
+13. A file that can no longer be read while it plays, offline: **This download
+    stopped working**, and the row doesn't read **Incomplete**.
 14. Phone portrait and landscape, tablet, TV, desktop and web show the page, the
     notice and the row at every text size without a cut text.
