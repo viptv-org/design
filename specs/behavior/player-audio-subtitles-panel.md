@@ -85,14 +85,15 @@ enough for both text lines and padding:
   de-duplicated. **Off** selects no subtitle. The existing selection note
   (PLAY-SUBTITLE-MODE-001 #3) still holds: a manual choice stops automatic
   choices for that playback.
-- **A choice the profile did not keep (proposed):** the track plays on, and the
-  row that was pressed, **Off** included, says **Could not save this track choice
-  to the profile.** and why
+- **An audio choice the profile did not keep (proposed):** the track plays on, and
+  the row that was pressed says **Could not save this track choice to the
+  profile.** and why
   ([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)). The
   line stands under the row's second line and wraps in full, so only that row
   grows. P and D offer **Try again** on the row, as for a track that can't be
-  selected; on TV the row is the retry. Another choice of the same kind takes the
-  line away.
+  selected; on TV the row is the retry. Another audio choice takes the line away.
+  A subtitle track or **Off** is chosen for this playback only and is not written
+  to the profile.
 - **A subtitle setting the profile did not keep (proposed)** goes back and reads
   **Couldn't save this setting.** and why. On P and D the line stands under the
   settings with **Retry**. On TV it stands on the setting and on the value that
