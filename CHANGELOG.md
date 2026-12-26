@@ -4,6 +4,18 @@
 
 [components.md § Feedback, REFUSED-WRITE-001](viptv-design-system/components.md#9-feedback), [copy.md § Errors](viptv-design-system/copy.md#errors), [Settings](specs/behavior/account-and-profile-settings.md) and [tracking-addon-consent.md](specs/behavior/tracking-addon-consent.md) (proposed): add-ons, source integrations, gateways and the Profile page say why beside the control, and **Retry** there repeats the change. A form, and the TV **Manage [Addon]** panel, have no second button: the one that was pressed is the retry. Removing what is already gone counts as done. Profiles, IPTV connections and signing out of all devices get their own first words. Refs [app#2200](https://github.com/viptv-org/app/issues/2200).
 
+## 2026-12-26 — A slow device never changes the source
+
+[long-wait.md](specs/behavior/long-wait.md) and [source-best-match.md § Fallback](specs/behavior/source-best-match.md#fallback) (proposed): a player that doesn't answer, or gives up by itself, is the device's fault, not the source's. The first failure page stays whatever the player reports later. The 20 s start limit no longer moves on from a source that has delivered enough, and a live channel only moves to a backup source when enough media brings no picture twice. No new text on screen. Refs [app#2228](https://github.com/viptv-org/app/issues/2228).
+
+## 2026-12-26 — Verified TV playback and the source hold menu
+
+Proposed [TV delivery](specs/behavior/source-best-match.md#verified-tv-delivery--tv-play-delivery-001)
+checks compatibility for ordinary starts and preserves the original or remux when
+compatible. **Prefer direct play** sets initial focus in the existing hold menu on
+supported non-Roku TVs. **Direct play** requests the original for that source and
+that start.
+
 ## 2026-12-26 — Clearer timing and audio feedback
 
 Proposed [subtitle timing](specs/behavior/subtitle-synchronization.md) shows the applied value once and explains why Auto is unavailable. [Roku recovery](specs/behavior/player-playback-controls.md) confirms the switch to compatible audio.
