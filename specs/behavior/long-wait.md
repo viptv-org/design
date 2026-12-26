@@ -60,6 +60,9 @@ Reconnecting has the limit that every live failure has: five tries for one
 source, after 3, 5, 8, 15 and 30 s. A picture starts the count again. When the
 tries are used up and no backup source may follow, the failure page shows.
 
+The native desktop app never moves to a backup source by itself, see
+[PLAY-RECOVERY-001](player-playback-controls.md#local-desktop-and-same-source-recovery--play-recovery-001).
+
 ## What the viewer sees
 
 After 10 s of waiting, the player notice pill appears and stays until the wait
