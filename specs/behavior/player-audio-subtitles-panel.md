@@ -85,6 +85,15 @@ enough for both text lines and padding:
   de-duplicated. **Off** selects no subtitle. The existing selection note
   (PLAY-SUBTITLE-MODE-001 #3) still holds: a manual choice stops automatic
   choices for that playback.
+- **A choice the profile did not keep (proposed):** the track plays on, and the
+  row that was pressed, **Off** included, says **Could not save this track choice
+  to the profile.** and why
+  ([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)). The
+  line takes the place of the row's second line and wraps in full, so only that
+  row grows. P and D offer **Retry** beside it; on TV the row is the retry. A
+  subtitle setting reads **Could not save this subtitle setting to the
+  profile.** the same way, under the settings and on TV on the setting and the
+  value that was picked. Another choice of the same kind takes the line away.
 - While the picture is on a TV through AirPlay, provider rows are disabled and
   their secondary line reads **Not available on the TV**; under the inline
   settings one line says that subtitle styles don't apply there
@@ -324,7 +333,9 @@ All strings live in [copy.md](../../viptv-design-system/copy.md#player-audio--su
    4:3, a 16:9 and a 2.39:1 picture, fitted and filled, on a phone held upright
    and sideways, on desktop and on TV with the panel open.
 15. **PLAY-TRACKS-15:** a save the server refuses puts the control and the
-   subtitle on screen back to the last saved look.
+   subtitle on screen back to the last saved look and says why there. With the
+   panel closed the player notice says it once, for 4 s, and neither pauses the
+   picture nor moves the remote.
 16. **PLAY-TRACKS-16:** with **White** and Background **None**, an ASS script
    looks the same with every edge style and position. On desktop another text
    colour or a box replaces the script's own, edge included. A PGS track looks the
