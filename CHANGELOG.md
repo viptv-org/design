@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-26 — Skip times are asked for again, and credits wait for the length
+
+[auto-skip-segments.md § Reading the markers](specs/behavior/auto-skip-segments.md#reading-the-markers) and [§ When a segment skips](specs/behavior/auto-skip-segments.md#when-a-segment-skips) (proposed): a late answer with the intro, recap and credits times is used while that playback is open, and a request that fails is asked again a few times with growing pauses. An empty answer or a refusal is final, and closing or changing the playback ends the asking. Credits of a last episode or movie whose length isn't known yet show **Skip credits** first and jump once the length is known. No new copy. Refs [app#2172](https://github.com/viptv-org/app/issues/2172), [app#2161](https://github.com/viptv-org/app/issues/2161).
+
 ## 2026-12-25 — A part of a settings page that could not be read can be asked for again
 
 [components.md § Feedback, PART-RETRY-001](viptv-design-system/components.md#9-feedback), [Settings § States](specs/behavior/account-and-profile-settings.md#states) and [copy.md](viptv-design-system/copy.md) (proposed): when only one profile's limits or leave PIN status could not be read, that profile gets its own **Try again** on **Parental controls**, and the controls that need the missing value stay off. A profile without kids restrictions says its limits are unavailable too. **Allow new accounts** no longer disappears when it could not be read: it reads "Could not load this setting." with **Try again**. Refs [app#2153](https://github.com/viptv-org/app/issues/2153).
