@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-26 — Skip times are asked for again, and credits wait for the length
+
+[auto-skip-segments.md § Reading the markers](specs/behavior/auto-skip-segments.md#reading-the-markers) and [§ When a segment skips](specs/behavior/auto-skip-segments.md#when-a-segment-skips) (proposed): a late answer with the intro, recap and credits times is used while that playback is open, and a request that fails is asked again a few times with growing pauses. An empty answer or a refusal is final, and closing or changing the playback ends the asking. Credits of a last episode or movie whose length isn't known yet show **Skip credits** first and jump once the length is known. No new copy. Refs [app#2172](https://github.com/viptv-org/app/issues/2172), [app#2161](https://github.com/viptv-org/app/issues/2161).
+
 ## 2026-12-25 — About names the skip-time databases
 
 [account-and-profile-settings.md § Skip-time sources](specs/behavior/account-and-profile-settings.md#skip-time-sources) and [copy.md](viptv-design-system/copy.md) (proposed): Settings › About credits **"Skip times from AniSkip, Anime Skip and TheIntroDB."** and **"AniSkip data is available under the ODbL 1.0."** Each name and **ODbL 1.0** opens its site on phone, tablet, desktop and web; TV draws both lines as plain text. Refs [app#2165](https://github.com/viptv-org/app/issues/2165).
