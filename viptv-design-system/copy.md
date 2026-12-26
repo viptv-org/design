@@ -323,7 +323,8 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Removed from Continue Watching (**Undo**, §9 toast)
 - Could not save your profile. Please try again. (error, Dismiss)
 - [VIPTV could not start.] (startup error, Try again)
-- The stream could not seek there. (player notice)
+- The stream could not seek there. (in the player for 5 s when a skip can't be reached; playback goes on from before the skip, [PLAY-START-MISSED-001](../specs/behavior/missed-start.md))
+- Couldn't continue from [14:02]. Playing from the beginning. (player notice when a start misses its saved place, proposed, [PLAY-START-MISSED-001](../specs/behavior/missed-start.md))
 - Still loading, slower than usual. / This device needs a little longer. (player notice after 10 s of waiting, proposed, [PLAY-LONG-WAIT-001](../specs/behavior/long-wait.md))
 - Closed after 30 minutes paused / Closed after 30 minutes without activity (Home notice after an idle player closes: the first when it was paused, the second when it was buffering, before its first frame or on a failure; [PLAY-IDLE-CLOSE-001](../specs/behavior/idle-player-close.md))
 - Error-slate notice ([SRC-ERROR-SLATE-001](../specs/behavior/error-slate-detect.md)): **This source might not be working.** Then **[Add-on] handed back this video. Its settings may need a new key.** (no provider name: **This source's settings may need a new key.**) with **Configure source** and **Choose another source**.

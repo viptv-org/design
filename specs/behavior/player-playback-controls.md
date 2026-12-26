@@ -24,10 +24,11 @@ where qualified. A quality-unqualified but technically working route offers
 session-only experimental Auto in the player; the saved preference cannot
 silently enable it. Technically unsupported routes show **Automatic timing
 unavailable** with their route reason. Neither case overwrites a stored
-preference used on another qualified device. Off stops observation and removes automatic
-correction while retaining explicit manual delay; it fences pending results.
-Turning On explicitly begins fresh qualified analysis; it does not erase an
-existing manual override. The in-player Auto action explicitly resumes one.
+preference used on another qualified device. Off stops observation, ends any
+experimental session opt-in and removes automatic correction while retaining
+explicit manual delay; it fences pending results. Turning On begins fresh
+qualified analysis only when no scoped manual override is active. Otherwise
+manual timing stays frozen; the in-player Auto action explicitly resumes it.
 
 Phone: 16 gutters, 24 group gaps, full-width rows ≥48 high; sample 16:9, minimum
 120 high, capped at 200. Desktop 1280/1440: content maximum 720, 24 padding,

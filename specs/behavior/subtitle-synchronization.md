@@ -153,7 +153,7 @@ audio relative to video. The same 100 ms/hold rules, acknowledgement, error,
 focus and exact profile/release/audio scoping apply. There is no Auto action or
 automatic audio estimator or Auto paused helper. Audio correction never writes subtitle correction;
 changing it invalidates/rechecks subtitle analysis against the audible timeline
-without moving acknowledged subtitle cues until a qualified result arrives.
+without moving acknowledged subtitle cues until an accepted result arrives.
 
 ## Acceptance
 

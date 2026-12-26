@@ -12,6 +12,10 @@ local desktop routing and same-source Roku sound recovery. Components, copy and
 acceptance scenarios describe each entry, failure and return flow; adoption and
 physical qualification remain pending.
 
+## 2026-12-26 — A film that can't be opened at its place says so
+
+[missed-start.md](specs/behavior/missed-start.md) (new, proposed), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md): when a film can't be opened at its saved place, it plays from the beginning with the notice "Couldn't continue from [14:02]. Playing from the beginning." The saved place stays until the viewer skips, chooses to start over, or gets within 30 s of it. A skip that can't be reached leaves playback where it was. Refs [app#2194](https://github.com/viptv-org/app/issues/2194).
+
 ## 2026-12-26 — A slow device is not a broken source
 
 [long-wait.md](specs/behavior/long-wait.md) (new, proposed), [components.md § Feedback](viptv-design-system/components.md#9-feedback), [§ Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md): the player keeps waiting while media arrives or frames are decoded, for 2 minutes at most, and says after 10 s what it is doing. When the video arrived but no picture came, the failure page names the device and offers **Try again** first. A download's failure no longer names a source. Refs [app#2206](https://github.com/viptv-org/app/issues/2206).
