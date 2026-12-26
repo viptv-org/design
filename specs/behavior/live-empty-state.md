@@ -108,7 +108,12 @@ promotes a member and an explicit false wins. Local mode is the app's own local
 build. The identity is requested when this state first appears. Until it
 answers, the text block draws without an action block or who line and reserves
 their height; the primary takes focus the frame it appears. No other loading
-state is drawn for this.
+state is drawn for this. When the request fails, that place reads **Could not load
+what you can change here.** with **Try again**
+([PART-RETRY-001](../../viptv-design-system/components.md#9-feedback)); on TV the
+primary takes focus when the answer allows it, otherwise the **Live** tab does.
+The same line stands on a loaded Live page that would offer **Organize**, and in
+the no-channels and failed forms that would offer **Source integrations**.
 
 **Set up live TV** opens **Settings › Account › Source integrations** — the
 unified account page where multi-account IPTV/Xtream connections, M3U playlists,
