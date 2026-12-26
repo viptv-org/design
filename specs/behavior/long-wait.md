@@ -41,8 +41,8 @@ ends:
 
 | Reason | Text |
 |---|---|
-| Media still arrives, not enough yet | **Still loading the video. This is taking longer than usual.** |
-| Enough media, no picture yet | **This device is still preparing the picture.** |
+| Media still arrives, not enough yet | **Still loading, slower than usual.** |
+| Enough media, no picture yet | **This device needs a little longer.** |
 
 It is a polite live region, takes no focus and hides while paused. Another
 player notice covers it.
@@ -65,8 +65,8 @@ wanted.
 
 A slow device never moves the viewer to another source by itself: the next one
 would likely end the same way, and a download is already on the device. A
-download that can't be played moves on to a stream when there is a connection, with the notice
-**This download could not play. Trying the next best source…**
+download that can't be played moves on to a stream when there is a connection,
+with the notice **This download could not play. Trying the next best source…**
 
 ## Diagnostics
 
