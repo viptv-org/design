@@ -52,9 +52,12 @@ for. After 30 s without a picture:
 
 - **The player doesn't answer, or gives up by itself:** the device. The channel
   reconnects to the same source and never moves to a backup source.
-- **Enough media and no picture:** it reconnects to the same source once.
-  Opening the source again through the server counts as that. Still no picture:
-  it goes on to the next backup source, like after any other failure.
+- **Enough media and no picture:** it reconnects to the same source once. Still
+  no picture: it goes on to the next backup source, like after any other failure.
+
+A live start straight from the source goes on through the server after 10 s
+without a picture. At the first start this is the one reconnect. After a picture
+was up, it is a part of it.
 
 Reconnecting has the limit that every live failure has: five tries for one
 source, after 3, 5, 8, 15 and 30 s. A picture starts the count again. When the
@@ -138,5 +141,5 @@ frames, and no title or address.
     it reconnects to the same source each time. After five tries without a
     picture the device page shows. No backup source starts.
 13. A live channel with backup sources that delivers enough and shows no picture:
-    it reconnects to the same source once. Still no picture: the next backup
-    source starts.
+    it reconnects to the same source once, through the server if the direct way
+    shows nothing. Still no picture: the next backup source starts.
