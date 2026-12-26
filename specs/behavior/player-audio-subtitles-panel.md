@@ -97,7 +97,11 @@ enough for both text lines and padding:
   **Couldn't save this setting.** and why. On P and D the line stands under the
   settings with **Retry**. On TV it stands on the setting and on the value that
   was picked, with a **Retry** row directly under it where that can help; OK on
-  that row gives the remote back to the row above.
+  that row gives the remote back to the row above. While neither is in the list
+  on screen (another setting is open, or the setting was picked in an earlier
+  playback), the line stands above the list with the setting's name when it is
+  known, on a **Retry** row where that can help and as plain text otherwise; OK
+  on that row moves the remote to the first row of the list.
 - While the picture is on a TV through AirPlay, provider rows are disabled and
   their secondary line reads **Not available on the TV**; under the inline
   settings one line says that subtitle styles don't apply there
