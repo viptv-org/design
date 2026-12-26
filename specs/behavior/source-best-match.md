@@ -379,12 +379,16 @@ The saved **Prefer direct play** value, including a value saved by an older
 build, only sets the initially focused row on supported devices.
 
 On a TV with the existing **Play source** panel, a **700 ms** hold of OK on a
-focused source opens that panel once. The release after the hold is consumed.
-Keep the existing menu-key equivalents where supported. The rows remain
+focused source opens that panel once. Moving focus to another row, leaving
+the picker or losing input focus before the hold completes cancels it.
+Releasing OK after a hold starts nothing. The remote Menu key or keyboard
+Context Menu key opens the same panel where supported. The rows remain
 **Direct play**, **Play with gateway**, **Cancel**. On supported non-Roku TVs,
 **Prefer direct play** On focuses **Direct play** on open, and Off focuses
 **Play with gateway**. Roku keeps its initial focus on the first row.
-Up/Down moves within the rows. OK activates the focused action once on release.
+Up/Down and their repeats move one row at a time, stopping at the first and
+last rows. Left/Right leave focus in place. OK or Enter activates the focused
+action once on release. Ignore repeats of OK, Enter and Back.
 Back, Escape or **Cancel** closes the panel and restores focus to the same
 source row without starting playback.
 
@@ -956,8 +960,9 @@ preparation has its own timers in
   Resume, Next and an episode switch with incomplete selected-track evidence.
   Each inspects delivery before opening. A direct marker alone never opens the
   original.
-- **TV-PLAY-DELIVERY-02:** With either preference value, an inspected compatible
-  original stays original. A container mismatch alone allows a remux. Unsafe
+- **TV-PLAY-DELIVERY-02:** With either preference value, keep the original
+  where the delivery path can verify compatibility. A container mismatch
+  alone allows a remux. Unsafe
   or unknown selected audio uses compatible audio conversion while preserving
   compatible video.
 - **TV-PLAY-DELIVERY-03:** Hold OK for 700 ms on a non-first source. The panel
