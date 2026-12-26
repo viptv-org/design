@@ -51,8 +51,9 @@ use direct playback or qualified local acquisition/demux/remux/decode, then
 report failure with Try again/Choose source. Casting requires its separate
 explicit action. [PLAY-RECOVERY-001](../../specs/behavior/player-playback-controls.md#local-desktop-and-same-source-recovery--play-recovery-001)
 defines that boundary and Roku's Fix missing sound action: same source,
-compatible audio first, then supported audio-only conversion, preserving video,
-position and pause intent. Audio failure alone never justifies video transcode.
+compatible audio first, then supported audio-only conversion preserving video.
+Same-source H.264 + AAC is allowed only after that audio-only path demonstrably
+fails, or an independent video failure is proven. Preserve position/pause intent.
 
 | Order | Adapter action | Gate | Result when gate fails |
 | --- | --- | --- | --- |

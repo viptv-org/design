@@ -35,8 +35,7 @@ subtitle, otherwise Off; a release list restores its selected release.
   the language when a name is shown, then the channel layout — **Mono**,
   **Stereo**, **5.1**, **7.1**, otherwise **[n] channels** — joined with
   ** · ** (**Commentary** / **English · Stereo**). The language never appears
-  twice and never as a raw code. TV's single-line rows join both lines with
-  ** · **.
+  twice and never as a raw code. TV uses the same two-line hierarchy.
 - **Subtitles:** **Off** first, then distinct **Embedded tracks** and **Provider
   subtitles** groups. Provider languages expand in place into provider/release
   rows; show the server's safe release label and source, language and SDH/forced
@@ -56,8 +55,8 @@ subtitle, otherwise Off; a release list restores its selected release.
   profile's subtitle preferences and apply immediately (see
   [apply](#apply)). They are **Show subtitles** (mode), **Language**,
   **Size**, **Background**, **Text colour**, **Edge style** and **Position**:
-  on D the first four in one row under both columns and the last three in a
-  second row, stacked on P. On D a divider separates the Audio and Subtitles columns, and a
+  on D they wrap by each control's complete label/target width under both
+  columns, stacked on P. On D a divider separates the Audio and Subtitles columns, and a
   horizontal divider separates the columns from the inline settings row.
 - **Footer:** the **Subtitles & audio settings** link stays and opens the full
   page. A separate **Synchronization** group above it contains **Subtitle sync**
@@ -67,12 +66,14 @@ subtitle, otherwise Off; a release list restores its selected release.
 
 ## Track rows
 
-Every subtitle row is a fixed height, never wraps, and never clips:
+Subtitle rows share one height at the chosen text scale, never wrap, and never
+clip. The geometry gives minimum heights; enlarged text increases every row
+enough for both text lines and padding:
 
-- The primary line is the language name in full words (**English**,
-  **Croatian**); the secondary line is the source, quieter and smaller
-  (**OpenSubtitles v3**). A single source shows it alone; several sources of
-  one language join with ** · **.
+- Provider group headings use language names in full words (**English**,
+  **Croatian**). Expanded release rows show the server's safe release label
+  first and language/source/known SDH or forced facts below, quieter and smaller.
+  Embedded rows retain their individual name/language hierarchy above.
 - Both lines ellipsize at the end (`TextOverflow.Ellipsis`, one line each). A
   long name that would clip is cut with an ellipsis, never wrapped.
 - The selection mark sits in a fixed-width slot at the start of the row, so the
@@ -225,7 +226,7 @@ and 1280 × 800.
 | T | Bottom focus panel within 96 × 54 safe insets at 1920 × 1080, maximum 600 × scale tall; Audio, Subtitles and Subtitle style columns share available width with 24 × scale gaps and 32 × scale padding. Rows 80 × scale high, 32 × scale check slot, 16 × scale text gap. Synchronization/footer form a separate pinned row; columns scroll independently. |
 
 On D the two track columns sit side by side, divided by a vertical rule, above
-the inline settings, which take two rows under a horizontal rule; on P they
+the inline settings, which wrap under a horizontal rule; on P they
 stack vertically so the grouped two-line rows have room on a 390-wide screen.
 
 The transport bar the popover sits above skips **−10** and **+10** seconds on

@@ -23,8 +23,8 @@ Hold to adjust faster**. Reopening restores the same track's state.
 | Desktop/web, 1280 × 800 / 1440 × 900 | 360 wide, 20 padding, 48 targets, 12 gaps, bottom-end 24 inset above transport; clamp inside the player with 16 clearance. |
 | Android TV, TV-web/Roku, 1920 × 1080 | 640 × scale wide, 32 × scale padding, 64 × scale targets, 16 × scale gaps, bottom-end safe inset 96 × 54 × scale above transport. Body scrolls at enlarged text; actions stay visible. |
 
-Use surface-1, existing type roles, tabular signed seconds with two decimals
-(**+0.30 s**, **−0.10 s**, **0.00 s**) and the standard off-white TV focus.
+Use surface-1, existing type roles, tabular signed seconds with one decimal
+(**+1.4 s**, **−0.3 s**, **0.0 s**) and the standard off-white TV focus.
 Move captions above the overlay when necessary, within the player-safe bounds
 of [PLAY-TRACKS-001](player-audio-subtitles-panel.md#position).
 
@@ -34,24 +34,26 @@ Positive correction displays subtitles later; negative displays them earlier.
 Canonical cue times are immutable. At subtitle time `s`, alignment is
 `automatic_offset + (scale − 1) × (s − anchor) + manual_delay`; the cue displays
 at `s + alignment`, then undergoes the route's separate timeline rebasing.
-The displayed **Applied: [signed value] s** is this effective correction at the
+The displayed signed value is this effective correction at the
 current playhead, acknowledged by the renderer, including accepted automatic
 mapping and manual delay. It excludes transport/timeline origin rebasing.
 Resolve the playhead to subtitle time through the inverse accepted mapping
 before evaluating alignment; never substitute a rebased player clock for `s`.
-For example accepted +0.40 s and manual −0.10 s display +0.30 s. Drift-capable
+For example accepted +0.4 s and manual −0.1 s display +0.3 s. Round display only
+to the nearest 0.1 s; never round the applied mapping or show negative zero. Drift-capable
 routes update the value as it changes; fixed-offset routes keep scale 1.
 Playback speed never multiplies a content-time correction.
 
 | Status copy | Meaning and transition |
 | --- | --- |
 | **Original timing** | Renderer confirms zero correction; no accepted mapping. |
-| **Checking automatic timing** | Qualified analysis is observing; retain acknowledged timing. |
+| **Checking sync…** | Enabled analysis is observing; retain acknowledged timing. |
 | **Applying timing…** | Requested mapping awaits renderer acknowledgement; retain the previous applied value. Coalesce adjustments to the latest request. |
-| **Automatic timing applied** | Matching-generation automatic mapping is acknowledged. |
-| **Timing uncertain · kept current timing** | Evidence is ambiguous, sparse or mismatched; do not apply a guess. |
-| **Automatic timing unavailable** | Unqualified route, unsupported acquisition or worker failure; retain current/manual timing. |
-| **Manual timing · Auto paused** | A manual gesture freezes automatic updates, including late pending results. |
+| **Synced [signed value] s** | Matching-generation nonzero automatic mapping is acknowledged, for example **Synced +1.4 s**. |
+| **Already in sync** | Reliable evidence confirms zero correction; unanalysed zero never claims this. |
+| **Couldn’t find a reliable match** | Evidence is ambiguous, sparse or mismatched; do not apply a guess. |
+| **Automatic timing unavailable** | Acquisition/renderer is unavailable or the worker failed; retain current/manual timing and show the route-specific reason below. |
+| **Manual [signed value] s** | A manual gesture freezes automatic updates, including late pending results; for example **Manual −0.3 s**. The value includes retained automatic correction; the helper reads **Auto paused**. |
 | **Couldn't apply timing. Try again.** | Rejection/timeout restores the last acknowledged mapping; the same action retries. |
 
 Status never claims a requested value is applied. Analysis updates never move
@@ -59,14 +61,18 @@ focus. Accessible announcements report a settled value/status once per gesture
 or automatic application, not every repeat tick.
 Applying/error status takes precedence while a request is pending/failed;
 the automatic/manual policy remains stored independently of that status.
+When the status itself has no signed value, show **Applied: [signed value] s**
+below it. Unavailable reasons use the actual safe capability: **This audio path
+can’t be analysed locally.**, **Automatic sync is unavailable for this subtitle track.**, or
+**Sync worker unavailable. Try again.** Never imply that a server can enable an
+unsupported local route.
 
 ## Inputs, Auto, Reset and Undo
 
 - Tap/click or Enter/Space/OK on Earlier/Later applies −100/+100 ms immediately.
   Hold begins repeating after 400 ms: 100 ms steps every 100 ms until 1.5 s held,
   then 500 ms steps every 100 ms. Release, pointer cancel, focus loss, Back or
-  exit stops repeat with no extra release step. One hold is one undoable gesture;
-  clamp the effective correction to ±120 s with **Timing limit reached**.
+  exit stops repeat with no extra release step. One hold is one undoable gesture.
 - While Earlier/Later has focus, Left/Right adjusts one earlier/later step with
   the same hold schedule; no seek occurs. Up/Down moves between the action rows
   on TV, retaining the nearest column; Left/Right on Auto/Reset/Undo traverses
@@ -79,12 +85,16 @@ the automatic/manual policy remains stored independently of that status.
   acknowledgement is pending; only the Applied value waits for acknowledgement.
 - **Auto** explicitly clears manual delay and the accepted mapping, creates a
   fresh observation generation, and requests original timing while checking.
-  It resumes qualified automatic timing even after a manual adjustment; it is
-  disabled with the availability explanation on an unqualified route. This is a
-  scoped session action; it does not change the saved global preference.
-- **Reset** clears manual and accepted automatic correction, requests 0.00 s,
+  It resumes automatic timing even after a manual adjustment. Where acquisition
+  and live correction work but quality gates are incomplete, Auto remains an
+  explicit session opt-in with **Experimental sync · not yet qualified** beside
+  it and throughout analysis/applied states. It is disabled only when acquisition
+  or the renderer cannot support automatic correction, with the route reason.
+  This scoped session action does not change the saved global preference.
+- **Reset** clears manual and accepted automatic correction, requests 0.0 s,
   and resumes observation only if the saved automatic preference is enabled and
-  the route is qualified. It also removes this scope's saved manual override.
+  the route is qualified, or experimental Auto was explicitly enabled in this
+  session. It also removes this scope's saved manual override.
 - **Undo** restores the mapping, manual value and automatic/manual policy before
   the last gesture (Earlier, Later, Auto or Reset), in a fresh generation. It is
   disabled before a gesture, after use, or after a scope change. Undoing a pending
@@ -103,9 +113,12 @@ erases a scoped manual override. Auto/Reset are the explicit ways to resume it.
 
 ## Automatic qualification and lifecycle
 
-**Automatic subtitle timing** defaults On for qualified routes only. Unqualified
-routes report unavailable, preserve manual capability where supported, and do
-not start analysis. Qualification is per acquisition/renderer/device route,
+**Automatic subtitle timing** defaults On for qualified routes only. Routes with
+working acquisition and live correction but incomplete accuracy/resource evidence
+retain explicit experimental Auto, off until chosen for that session. A failed
+quality gate cannot silently turn on observation. Technically unsupported routes
+report unavailable and preserve manual capability where supported.
+Qualification is per acquisition/renderer/device route,
 including resource class; a gateway pass does not qualify a native host.
 The held-out matching-release dialogue corpus must show reliable correction
 within 60 seconds of observed playback for ≥90% of eligible fixtures, accepted
@@ -135,10 +148,10 @@ abstains and leaves playback and current timing intact.
 ## Separate audio sync
 
 **Audio sync** opens the same geometry titled **Audio sync**, with its own
-**Applied: [signed value] s**, Earlier/Later, Reset and Undo. Positive delays
+  **Manual [signed value] s**, Earlier/Later, Reset and Undo. Positive delays
 audio relative to video. The same 100 ms/hold rules, acknowledgement, error,
 focus and exact profile/release/audio scoping apply. There is no Auto action or
-automatic audio estimator. Audio correction never writes subtitle correction;
+automatic audio estimator or Auto paused helper. Audio correction never writes subtitle correction;
 changing it invalidates/rechecks subtitle analysis against the audible timeline
 without moving acknowledged subtitle cues until a qualified result arrives.
 
@@ -147,13 +160,13 @@ without moving acknowledged subtitle cues until a qualified result arrives.
 - **SYNC-01:** on phone portrait/landscape, 1280/1440 desktop and both TV hosts,
   all actions/value/status fit, remain legible at enlarged text and leave the
   picture playing; close/back restores the correct row and transport focus.
-- **SYNC-02:** +0.40 automatic and −0.10 manual show applied +0.30 only after
+- **SYNC-02:** +0.4 automatic and −0.1 manual show **Manual +0.3 s** only after
   acknowledgement; Earlier moves a known cue 100 ms earlier, Later reverses it.
   Verify drift at two playheads, rebased streams and 0.5×/2× playback without
   doubled origin or multiplied correction. A delayed/rejected acknowledgement
   cannot show success; retry applies once.
 - **SYNC-03:** a 1.8 s hold follows the repeat schedule, stops on cancel/focus
-  loss and undoes in one action. Test limits, keyboard and D-pad with no seek.
+  loss and undoes in one action. Test keyboard and D-pad with no seek.
 - **SYNC-04:** manual input during checking/application wins; Auto, Reset and
   Undo restore their specified values/policy, including pending requests.
   Reopen/seek retain exact-scope intent; track/dub/release/profile/episode changes
@@ -163,7 +176,10 @@ without moving acknowledged subtitle cues until a qualified result arrives.
   sparse/forced tracks abstain. Off and worker failure do not disturb playback.
 - **SYNC-06:** default On is enabled only with recorded held-out accuracy,
   resource and continuity gates per route; compile/synthetic/gateway-only success
-  cannot enable an unqualified native route. Verify browsers separately and
+  cannot enable a default on an unqualified native route. A working but
+  quality-unqualified route keeps labelled experimental Auto off until explicit
+  session opt-in; missing acquisition/renderer disables Auto with its reason.
+  Verify browsers separately and
   record sustained native battery/thermal evidence where applicable.
 - **SYNC-07:** Audio sync changes audio alone; subtitle rechecking, Reset and
   Undo preserve separate values. Unsupported audio timing explains availability.

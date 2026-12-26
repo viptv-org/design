@@ -18,17 +18,22 @@ Proposed scope and availability are defined by
   [TV-PRESENTATION-133](../docs/platforms/TV_PRESENTATION_REFINEMENT.md#tv-presentation-133--coherent-branding-and-preview-composition)
   changes no visible strings or skeleton/shimmer copy.
 - Entries/titles: **Find provider subtitles**, **Off**, **Subtitle sync**, **Audio
-  sync**. Value: **Applied: [signed value] s** (two decimals, positive = later).
-- States: **Original timing**, **Checking automatic timing**, **Applying timing…**,
-  **Automatic timing applied**, **Timing uncertain · kept current timing**,
-  **Automatic timing unavailable**, **Manual timing · Auto paused**.
+  sync**. Value: one decimal, positive = later. States: **Original timing**,
+  **Checking sync…**, **Applying timing…**, **Synced [signed value] s**
+  (**Synced +1.4 s**), **Already in sync** (confirmed zero only), **Couldn’t find
+  a reliable match**, **Automatic timing unavailable**, **Manual [signed value]
+  s** (**Manual −0.3 s**). Manual subtitle helper: **Auto paused**. A state
+  without a signed value retains **Applied: [signed value] s** below it.
 - Actions: **Earlier**, **Later**, **Auto**, **Reset**, **Undo**, **Close**;
   hint **100 ms per press · Hold to adjust faster**. Accessible Earlier/Later
   names: **Subtitles earlier by 100 ms** / **Subtitles later by 100 ms** (use
-  **Audio** in Audio sync). Limit: **Timing limit reached**.
+  **Audio** in Audio sync).
 - Availability/errors: **Select subtitles first**, **Subtitle timing unavailable
   for this track**, **Audio timing unavailable here**, **Couldn't apply timing.
-  Try again.** Auto defaults on only for a qualified route.
+  Try again.** Experimental opt-in helper: **Experimental sync · not yet
+  qualified**. Route reasons: **This audio path can’t be analysed locally.**, **Automatic sync is
+  unavailable for this subtitle track.**, **Sync worker unavailable. Try again.**
+  Auto defaults on only for a qualified route.
 
 ## Names
 

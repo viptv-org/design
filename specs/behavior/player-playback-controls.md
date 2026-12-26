@@ -18,11 +18,13 @@ Keep one page with three visibly separated groups in order:
 Language and Appearance edit profile preferences; synchronization policy uses
 an authenticated profile field where supported, otherwise local storage keyed
 by profile and device. Do not require a new server field to expose the control
-or send an unsupported preference. Apply per-route qualification; corrections use the exact
-scope in [PLAY-SUBTITLE-SYNC-001](subtitle-synchronization.md). On defaults only
-where qualified. On an unqualified route show **Automatic timing unavailable**
-and disable enabling for that route without overwriting a stored preference
-used on another qualified device. Off stops observation and removes automatic
+or send an unsupported preference. Apply per-route qualification; corrections
+use the exact scope in [PLAY-SUBTITLE-SYNC-001](subtitle-synchronization.md). On defaults only
+where qualified. A quality-unqualified but technically working route offers
+session-only experimental Auto in the player; the saved preference cannot
+silently enable it. Technically unsupported routes show **Automatic timing
+unavailable** with their route reason. Neither case overwrites a stored
+preference used on another qualified device. Off stops observation and removes automatic
 correction while retaining explicit manual delay; it fences pending results.
 Turning On explicitly begins fresh qualified analysis; it does not erase an
 existing manual override. The in-player Auto action explicitly resumes one.
@@ -66,8 +68,8 @@ description appears. Missing thumbnails use the existing placeholder.
 | Desktop 1280/1440 | End drawer 460 wide, 24 inset/padding, bounded above transport and 16 below top; rows 96 high, thumbnail 128 × 72, 16 gap. |
 | Android TV / TV-web/Roku 1920 × 1080 | End panel 720 × scale wide within 96 × 54 safe insets, 32 × scale padding; rows 136 × scale high, thumbnail 192 × 108 × scale, 24 × scale gap, title 26/32, meta 22/28. |
 
-The header and any existing season controls stay pinned; one list scrolls with complete final-row
-clearance. Progress is 3 high (TV 4 × scale), thumbnail bottom edge. Keep one
+The header and any existing season controls stay pinned; one list scrolls with
+complete final-row clearance. Progress is 3 high (TV 4 × scale), thumbnail bottom edge. Keep one
 focus target per episode. The accessible row includes coordinates, full title,
 progress/Watched and Playing; an image is decorative. Large text expands row
 height rather than losing coordinates/status or clipping. Focus uses off-white
@@ -75,7 +77,8 @@ TV fill; current status and focus are independently visible.
 
 Opening scrolls to/focuses the current episode; repeated opens restore the last
 browsed row/season within that playback. Up/Down traverses episodes; Up from the
-first reaches seasons, Left/Right selects seasons there (no seek). Navigation
+first reaches existing season controls, or the header when none exist.
+Left/Right selects seasons there (no seek). Navigation
 repeats after 400 ms every 100 ms. Tap/click/Enter/OK activates once; no hold menu
 or repeat activation. Choosing Playing closes to Episodes without restarting.
 Choosing another released episode follows its explicit play/source-selection
@@ -114,9 +117,12 @@ codec failure. Selecting it initiates a bounded same-source recovery:
    evidence and try a compatible same-language track if available; report the
    changed selected track. Never change the profile's preferred language.
 2. If the route supports it, try audio-only conversion of that same source with
-   video preserved; do not transcode video to repair an audio-only problem.
-   A proven video failure follows the normal capability ladder separately.
-3. At most one attempt per applicable rung, 15 s total; de-duplicate activation.
+   video preserved. Only if that path demonstrably fails may recovery try
+   same-source **H.264 + AAC** conversion. Record the failed audio-only attempt;
+   do not preemptively transcode video. A proven video failure may also follow
+   the normal capability ladder.
+3. At most one attempt per applicable rung; de-duplicate activation and apply
+   the existing [long-wait timeout](long-wait.md) across the recovery attempt.
    During recovery the row reads **Fixing sound…**, with **Cancel**. Preserve the
    old playable picture where possible; if a reopen is required, use the normal
    buffering ring over the last frame, never the initial opening screen.
@@ -157,9 +163,10 @@ owns the route ladder; this section owns its visible intent and recovery flow.
 - **PLAY-RECOVERY-01:** native desktop direct/local failure never creates server
   playback or automatic casting. A separate explicit cast action remains usable.
 - **PLAY-RECOVERY-02:** Roku silent/incompatible audio offers Fix missing sound
-  with zero tracks. Verify compatible-track and audio-only rungs, unchanged
-  video/source, language intent, seek position and paused playback after reopen.
-- **PLAY-RECOVERY-03:** failure, 15 s timeout, cancellation and late success do
+  with zero tracks. Verify compatible-track and audio-only rungs preserve video,
+  then a demonstrated audio-only failure permits same-source H.264 + AAC.
+  Preserve language intent, source, seek position and paused state after reopen.
+- **PLAY-RECOVERY-03:** failure, timeout, cancellation and late success do
   not loop, change provider or lose position/focus; Choose source is explicit.
   A recoverable reopened stream shows only the post-first-frame buffering ring.
 

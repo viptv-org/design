@@ -9,8 +9,10 @@ effective correction, never manual-only or requested timing as applied. Manual
 100 ms steps/accelerated hold win over analysis; Auto, Reset and Undo have
 explicit generation and scope semantics. Automatic subtitle timing defaults On
 only on routes passing the held-out accuracy, resource and continuity gates in
-[PLAY-SUBTITLE-SYNC-001](../specs/behavior/subtitle-synchronization.md); unqualified
-routes abstain. No speech recognition. Separate audio sync has no estimator.
+[PLAY-SUBTITLE-SYNC-001](../specs/behavior/subtitle-synchronization.md). Working but
+quality-unqualified routes retain explicit labelled experimental Auto, off until
+session opt-in; missing acquisition/renderer makes Auto unavailable.
+No speech recognition. Separate audio sync has no estimator.
 Subtitles & audio separates Language, Appearance with a live sample, and
 Synchronization. In-player episode rows omit Details synopsis/content density.
 Native desktop playback/analysis stays local, casting is explicit, and Roku
