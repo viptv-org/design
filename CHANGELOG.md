@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-26 — A cut download with a connection but no stream
+
+[incomplete-download.md](specs/behavior/incomplete-download.md), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): when no stream is found at the cut of a download, the page reads "The file on this device ends at [1:48:00]. Download it again, or choose another source." The stream takes over on **Always ask** too. Refs [app#2195](https://github.com/viptv-org/app/issues/2195).
+
 ## 2026-12-26 — Subtitle timing and compact playback controls
 
 Proposed [track panel](specs/behavior/player-audio-subtitles-panel.md),
