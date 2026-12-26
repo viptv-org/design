@@ -241,7 +241,8 @@ geometry, focus and dismissal are unchanged.
   the title (or replaces its source) and closes the picker.
 - In both play and download mode a completed download is pinned first under the
   **DOWNLOADED** header, keeping **Best match** when it had it, with the
-  **Downloaded** badge beside the provider and `On this device · [size]`
+  **Downloaded** badge ([SRC-ROW-BADGES-001](../../viptv-design-system/components.md#6-cards-and-tiles))
+  and `On this device · [size]`
   (`On this device` without a known size). The rest of the list keeps **Best
   matches** and **All sources**. In play mode the downloaded row stays selectable
   and plays the local copy. A row downloading that title shows a progress ring and

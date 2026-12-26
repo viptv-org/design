@@ -135,9 +135,10 @@ disabled; blocked rows are dimmed, disabled and show their reason:
 In both play and download mode, a completed download's source is pinned first
 under the **DOWNLOADED** group header (displayed uppercase as a group label),
 keeping its **Best match** flag when it has one. Its row carries the
-**Downloaded** badge beside the provider and the line `On this device · [2.0] GB`
-(`On this device` when the size is unknown), above the add-on's own text and
-tags. In play mode the row stays selectable and plays the local copy. A row
+**Downloaded** badge (beside the provider or first on the tag line,
+[SRC-ROW-BADGES-001](../../viptv-design-system/components.md#6-cards-and-tiles))
+and the line `On this device · [2.0] GB` (`On this device` when the size is
+unknown), above the add-on's own text and tags. In play mode the row stays selectable and plays the local copy. A row
 downloading that title shows a progress ring and `[42]%` with accessible name
 **Downloading [42]%**.
 
