@@ -12,6 +12,10 @@ local desktop routing and same-source Roku sound recovery. Components, copy and
 acceptance scenarios describe each entry, failure and return flow; adoption and
 physical qualification remain pending.
 
+## 2026-12-26 — A download that is cut off says so
+
+[incomplete-download.md](specs/behavior/incomplete-download.md) (new, proposed), [downloads.md § Downloads page](specs/behavior/downloads.md#downloads-page), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md): a downloaded file plays up to the point where it is cut off, and goes on behind a damaged part. At the cut a stream takes over; without a connection the player says "This download is incomplete" and where the file ends. The place stays and the title isn't marked as watched. The Downloads page reads "Incomplete · ends at [1:48:00]" and offers **Download again**. Refs [app#2195](https://github.com/viptv-org/app/issues/2195).
+
 ## 2026-12-26 — A film that can't be opened at its place says so
 
 [missed-start.md](specs/behavior/missed-start.md) (new, proposed), [components.md § Feedback](viptv-design-system/components.md#9-feedback) and [copy.md](viptv-design-system/copy.md): when a film can't be opened at its saved place, it plays from the beginning with the notice "Couldn't continue from [14:02]. Playing from the beginning." The saved place stays until the viewer skips, chooses to start over, or gets within 30 s of it. A skip that can't be reached leaves playback where it was. Refs [app#2194](https://github.com/viptv-org/app/issues/2194).

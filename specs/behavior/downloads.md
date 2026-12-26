@@ -208,6 +208,9 @@ it. Title **Downloads**.
   (`Torrentio · 1080p · 2.4 GB`), and its state line then omits the repeated
   quality and size. A failed source switch keeps the old file and adds
   `Couldn't switch source: [reason]` in danger.
+- A completed file that turned out to end too early reads `Incomplete · ends at
+  [1:48:00]` and offers **Download again** (proposed,
+  [DL-INCOMPLETE-001](incomplete-download.md)).
 - Empty: **No downloads yet** · `Download episodes from a title's page to
   watch them without a connection.` · **Browse** (to Home; absent offline).
 
