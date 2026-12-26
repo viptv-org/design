@@ -441,8 +441,11 @@ profile switcher at the top of the shell changes which one.
   holds the preferred audio and subtitle languages, so the two can never
   disagree. Menus are English only; no row offers a menu language.
 - After a successful save the page stays put and shows the new value. A failed
-  save keeps the typed value in the field and shows the error line; the row's
-  stored value does not change.
+  save keeps the dialog open with the typed value and says why in it; its own
+  button saves again. A failed **Kids profile** switch goes back and says why
+  under its row, with **Retry** where it can help
+  ([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)).
+  **Retry** repeats the change, it does not load the page again.
 - Back from Profile returns to the row that opened it on every layout, and on TV
   the remote returns to the **Profile** rail row.
 
@@ -502,6 +505,9 @@ Title **Account**. Rows, in order, each its own page or dialog:
    a QR code with its address, "This code expires in 5 minutes." and **New
    code** for a stale one; a request the server refuses shows "Couldn't get the
    configure link." with the server's own line, **Try again** and **Close**.
+   A switch or removal that fails goes back and says why under the add-on's
+   row, with **Retry** where it can help
+   ([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)).
 6. **Source integrations** — the single place to manage the account's
    IPTV/Xtream accounts (multi-account, connection status/expiry/streams info,
    optional adult/XXX content filtering, sync/check, Live TV categories & lineup
@@ -610,7 +616,10 @@ Sources** (unifying the previous standalone Xtream connections baseline at
   change this."** and has no write actions; a member on a server that omits
   `manage_integrations` reads **"Only the account owner can change
   connections."** A failed request shows its error instead of the read-only
-  line, never both. Server/provider errors use mapped copy, including **"The
+  line, never both. A removal that fails brings the source back and says why on
+  it, with **Retry** where it can help
+  ([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)).
+  Server/provider errors use mapped copy, including **"The
   provider rejected this login. Check the username, password and
   subscription."**, **"This provider login is already in your account."**,
   **"This account has reached its limit of 64 connections."**, **"This server
@@ -716,6 +725,11 @@ TV does not expose registration, replacement, deletion, grant management or
 the sharing switch. The D-pad enters the first gateway, moves to **Check
 capacity**, and Left returns to the rail. A playback failure with code
 `gateway_required` offers **Open Gateways** and opens this page.
+
+Enabling, checking or deleting a gateway that fails says why on that gateway's
+card, with **Retry** where it can help
+([REFUSED-WRITE-001](../../viptv-design-system/components.md#9-feedback)); a
+deleted gateway comes back to its place.
 
 ### Sharing with all server accounts
 
