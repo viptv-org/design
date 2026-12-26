@@ -45,9 +45,9 @@ unnoticed would otherwise erase it.
 ## A skip that can't be reached
 
 Playback goes on from where it was before the skip. The timeline returns there
-in the same moment, and the pill reads **The stream could not seek there.** The
-saved place stays as it was before the skip. The failure page doesn't appear,
-unless the film can't go on from there either.
+in the same moment, and the player says **The stream could not seek there.** for
+5 s. The saved place stays as it was before the skip. The failure page doesn't
+appear, unless the film can't go on from there either.
 
 ## Acceptance
 
@@ -58,8 +58,8 @@ unless the film can't go on from there either.
    Watching shows 21:00.
 4. The same film, watched up to 13:40: the place is saved from there on.
 5. **Watch from the beginning**: no notice, and the new place is saved at once.
-6. A skip that can't be reached at 30:00: the film goes on at 30:00 with the
-   notice, and leaving there saves 30:00.
+6. A skip at 30:00 to a place that can't be reached: the film goes on at 30:00,
+   says so, and leaving there saves 30:00.
 7. A film that opens at 14:02 shows no notice, also on a slow connection.
 8. At every text size the notice wraps and is never cut. It stays clear of the
    title, the transport and the timeline on phone portrait and landscape, tablet,
