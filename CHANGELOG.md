@@ -2,7 +2,7 @@
 
 ## 2026-12-26 — Settings say why a change failed
 
-[components.md § Feedback, REFUSED-WRITE-001](viptv-design-system/components.md#9-feedback), [copy.md § Errors](viptv-design-system/copy.md#errors), [Settings](specs/behavior/account-and-profile-settings.md) and [tracking-addon-consent.md](specs/behavior/tracking-addon-consent.md) (proposed): add-ons, source integrations, gateways and the Profile page say why beside the control, and **Retry** there repeats the change. A form, and the TV **Manage [Addon]** panel, have no second button: the one that was pressed is the retry. Removing what is already gone counts as done. Refs [app#2200](https://github.com/viptv-org/app/issues/2200).
+[components.md § Feedback, REFUSED-WRITE-001](viptv-design-system/components.md#9-feedback), [copy.md § Errors](viptv-design-system/copy.md#errors), [Settings](specs/behavior/account-and-profile-settings.md) and [tracking-addon-consent.md](specs/behavior/tracking-addon-consent.md) (proposed): add-ons, source integrations, gateways and the Profile page say why beside the control, and **Retry** there repeats the change. A form, and the TV **Manage [Addon]** panel, have no second button: the one that was pressed is the retry. Removing what is already gone counts as done. Profiles, IPTV connections and signing out of all devices get their own first words. Refs [app#2200](https://github.com/viptv-org/app/issues/2200).
 
 ## 2026-12-26 — Clearer timing and audio feedback
 
