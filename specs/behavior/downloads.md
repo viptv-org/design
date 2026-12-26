@@ -125,7 +125,8 @@ as the play picker
 the heading and pane title **Choose a source to download** and no per-row menu.
 Picking an allowed row downloads the title (or replaces its source) and closes
 the list. Rows of the title that are already downloaded or downloading are
-disabled; blocked rows are dimmed, disabled and show their reason:
+disabled, except the source of an incomplete download, which can be picked to
+fetch it again ([DL-INCOMPLETE-001](incomplete-download.md)); blocked rows are dimmed, disabled and show their reason:
 
 | Blocked row | Reason |
 |---|---|
@@ -138,7 +139,7 @@ keeping its **Best match** flag when it has one. Its row carries the
 **Downloaded** badge (beside the provider or first on the tag line,
 [SRC-ROW-BADGES-001](../../viptv-design-system/components.md#6-cards-and-tiles))
 and the line `On this device · [2.0] GB` (`On this device` when the size is
-unknown), above the add-on's own text and tags. In play mode the row stays selectable and plays the local copy. A row
+unknown; `Incomplete · ends at [1:48:00]` for an incomplete download), above the add-on's own text and tags. In play mode the row stays selectable and plays the local copy. A row
 downloading that title shows a progress ring and `[42]%` with accessible name
 **Downloading [42]%**.
 
