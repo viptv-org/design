@@ -1,6 +1,7 @@
 # PLAY-LONG-WAIT-001 — A long wait for the picture
 
-Status: **proposed** ([app#2206](https://github.com/viptv-org/app/issues/2206)).
+Status: **proposed** ([app#2206](https://github.com/viptv-org/app/issues/2206),
+[app#2228](https://github.com/viptv-org/app/issues/2228)).
 Source revision: app `2de66e2e9` on `edge`: `state/ControllerPlayback.kt`,
 `state/ControllerBestMatch.kt`, `features/player/PlayerFailurePage.kt`.
 
@@ -21,18 +22,28 @@ place, which begins a new wait.
 - **Still getting somewhere:** frames come out of the decoder, or media arrives
   while the player doesn't hold enough to play on. Media that arrives on top of
   enough doesn't count.
-- **Given up after 30 s** in which neither happened.
+- **The player doesn't answer:** for 5 s it hasn't reacted to anything, because
+  the device's decoder holds it up. That is the device's time. Nothing it
+  reported before says anything about the source. An answer counts as getting
+  somewhere.
+- **Given up after 30 s** in which none of this happened.
 - **Given up after 2 minutes** in any case. Two keyframes are rarely more than
   250 frames apart. A device that needs longer than 2 minutes for those decodes
   about 2 frames a second and can't play the film. A torrent gets the same time
   to start.
 - Back, **Close playback** and **Streams** work during the whole wait.
-- Live keeps its own rule: 30 s, then it reconnects.
+- Live keeps its own rule: 30 s, then it reconnects. When the device is the
+  reason it reconnects to the same source and never moves to a backup source.
 - A torrent keeps its own start budget.
 - A player that can't tell what it is doing is given up after 30 s.
 
 An automatic start gives a source 20 s for its first picture. That time doesn't
-end the start while the device is decoding a source that has delivered enough.
+end the start when the source has delivered enough or the player doesn't answer.
+The wait then ends by the rules above.
+
+The player can also give up by itself: it can't let go of the picture, or it
+says it plays and the position doesn't move. That is the device too, before and
+after the first picture.
 
 ## What the viewer sees
 
@@ -42,7 +53,7 @@ ends:
 | Reason | Text |
 |---|---|
 | Media still arrives, not enough yet | **Still loading, slower than usual.** |
-| Enough media, no picture yet | **This device needs a little longer.** |
+| Enough media and no picture yet, or the player doesn't answer | **This device needs a little longer.** |
 
 It is a polite live region, takes no focus and hides while paused. Another
 player notice covers it.
@@ -54,7 +65,7 @@ the reason:
 | Reason | Headline | Text | First action |
 |---|---|---|---|
 | Too little media | **This source stopped working** | unchanged | unchanged |
-| Enough media, no picture | **This device couldn't show the video** | **The picture took too long on this device. Try again, or choose a source in lower quality.** | **Try again** |
+| Enough media and no picture, or the player didn't answer or gave up by itself | **This device couldn't show the video** | **The picture took too long on this device. Try again, or choose a source in lower quality.** | **Try again** |
 | A download that can't be played | **This download stopped working** | **The file on this device didn't play. Try again, or choose another source.** | **Try again** |
 
 With a position above 0 the text ends **to continue from [time].** **Choose
@@ -64,15 +75,24 @@ another source** and **Back** follow.
 wanted.
 
 A slow device never moves the viewer to another source by itself: the next one
-would likely end the same way, and a download is already on the device. A
-download that can't be played moves on to a stream when there is a connection,
+would likely end the same way, and a download is already on the device. This
+holds for an automatic start, a live channel with backup sources and a download
+with a connection. A format the device can't decode is a matter of the source
+and still moves on as in [SRC-BEST-MATCH-001](source-best-match.md#fallback).
+
+The first reason stays. Nothing the player reports after the page is up changes
+it, starts another source or turns a download into a stream. **Try again** begins
+a new attempt with its own reason.
+
+A download that can't be played moves on to a stream when there is a connection,
 with the notice **This download could not play. Trying the next best source…**
 
 ## Diagnostics
 
 The failure report says which case it was: no media, media too slow, media but
-no decoded frame, or decoded frames without the position moving. It adds the
-number of decoded frames, and no title or address.
+no decoded frame, decoded frames without the position moving, a player that
+didn't answer, or one that gave up by itself. It adds the number of decoded
+frames, and no title or address.
 
 ## Acceptance
 
@@ -86,3 +106,14 @@ number of decoded frames, and no title or address.
 6. **Try again** continues at the wanted place, with and without a connection.
 7. Phone portrait and landscape, tablet, TV, desktop and web show the pill clear
    of the title, the transport and the timeline.
+8. An automatic start whose source has delivered enough and whose decoder shows
+   nothing: still waiting at 20 s, the device page at 30 s, no other source.
+9. A decoder that holds up the player before anything is loaded: **This device
+   needs a little longer.** from 10 s, the device page after 30 s, no other
+   source.
+10. The player reports a failure of its own while the device page is up: the page
+    stays, **Try again** works.
+11. The app goes to the background while the decoder hangs: the device page on
+    return, no other source, no switch from a download to a stream.
+12. A live channel with backup sources on a device that shows no picture: it
+    reconnects to the same source.

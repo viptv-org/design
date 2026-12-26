@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-26 — A slow device never changes the source
+
+[long-wait.md](specs/behavior/long-wait.md) and [source-best-match.md § Fallback](specs/behavior/source-best-match.md#fallback) (proposed): a player that doesn't answer, or gives up by itself, is the device's fault, not the source's. The first failure page stays whatever the player reports later. The 20 s start limit no longer moves on from a source that has delivered enough, and a live channel reconnects to the same source. No new text on screen. Refs [app#2228](https://github.com/viptv-org/app/issues/2228).
+
 ## 2026-12-26 — Clearer timing and audio feedback
 
 Proposed [subtitle timing](specs/behavior/subtitle-synchronization.md) shows the applied value once and explains why Auto is unavailable. [Roku recovery](specs/behavior/player-playback-controls.md) confirms the switch to compatible audio.
