@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-26 — Source rows: the name gets its room before the badges
+
+[components.md § Cards and tiles, SRC-ROW-BADGES-001](viptv-design-system/components.md#6-cards-and-tiles), [downloads.md](specs/behavior/downloads.md) and [source-drawer.md](specs/behavior/source-drawer.md) (proposed): on a source row the add-on's name is never shortened for a badge, and no badge is cut. A badge that does not fit whole beside the name moves to the front of the tag line, **Best match** and **Downloaded** first. The focused or hovered row scrolls a tag line or name that does not fit. No new copy. Refs [app#2182](https://github.com/viptv-org/app/issues/2182).
+
 ## 2026-12-26 — Unknown stream health and unknown rights say so
 
 [components.md § Feedback, PART-RETRY-001](viptv-design-system/components.md#9-feedback), [Settings § States](specs/behavior/account-and-profile-settings.md#states), [integration-permissions.md § Authority](specs/behavior/integration-permissions.md#authority), [live-empty-state.md](specs/behavior/live-empty-state.md) and [copy.md](viptv-design-system/copy.md) (proposed): when it could not be read what a session or profile may change, **Add-ons**, **Source integrations**, **VOD matches** and Live say "Could not load what you can change here." with **Try again** instead of turning read-only. The Live organizer's health card says "Could not load stream health." with **Try again** instead of **Idle**. An answer read before stays in use when a later read fails, and an unknown one still grants nothing. Refs [app#2160](https://github.com/viptv-org/app/issues/2160).
