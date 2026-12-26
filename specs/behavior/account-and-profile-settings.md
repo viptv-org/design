@@ -612,7 +612,8 @@ Sources** (unifying the previous standalone Xtream connections baseline at
 - **Navigation and focus:** on TV, the page replaces the list in place. Enter
   opens a connection's action page; Up/Down move through the list and actions,
   Left returns to the rail, and Back returns focus to the **Source
-  integrations** rail row. Forms and remove confirmation keep Cancel available
+  integrations** rail row. A read-only viewer moves through the same list and
+  action page; pressing a write action does nothing (proposed). Forms and remove confirmation keep Cancel available
   and return focus to their opener. Touch layouts use a sheet; pointer layouts
   use a dialog for forms.
 
@@ -648,7 +649,9 @@ Any account session with `manage_integrations` saves its own matches. A save
 rejected with `parent_required` reads **"Unlock parental controls or switch to
 an adult profile to change this."**; on a server that omits
 `manage_integrations`, a member's rejected save reads **"Only the account owner
-can change matches."** A profile restriction while loading reads **"VOD matches
+can change matches."** A viewer known to be read-only reads whichever of these two
+lines applies once, above the filters, while **Match title** and **Edit match**
+are off (proposed). A profile restriction while loading reads **"VOD matches
 aren’t available for this profile. Unlock parental controls or switch to an
 adult profile."**
 
@@ -657,7 +660,10 @@ search chips sit above the D-pad list. The search panel
 uses the on-screen keyboard and debounces changes by 300 ms. Enter opens the
 match form; its **Metadata ID** is entered with the on-screen keyboard. Escape
 closes the form and restores focus to the row; when the list is empty, focus
-starts on **Search**. Saving keeps the list and viewport in place.
+starts on **Search**. Saving keeps the list and viewport in place. **Load more
+titles** keeps focus while it loads, then focus moves to the first new title
+(proposed). A read-only viewer moves through the same titles; pressing one does
+nothing (proposed).
 
 ### Playback gateways (baseline)
 
