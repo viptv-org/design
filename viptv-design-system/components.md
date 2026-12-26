@@ -31,6 +31,7 @@ Platform keys: **P** = phone, **D** = desktop app and web, **T** = TV.
 - TV unfocused: white at 0.12. TV pressed (OK held): `#DDDBD6`.
 - Disabled: opacity 0.4. A switched-off destructive button also drops its danger colour (proposed) and looks like any other switched-off button. The danger colour means that a press works, so it stays only while the button's own action is running.
 - Loading: a spinner replaces the icon and the label reads "Saving…" / "Signing in…".
+- **TV, read-only (proposed):** a row, card or button in a list keeps its place in the D-pad path when the viewer may not use it. It takes focus and does nothing on press: only the action itself is dimmed, and what the row says reads in full. The remote is the only way to scroll a TV page, so a list whose rows cannot take focus cannot be read past the first screen.
 
 **Special buttons**
 - **Favourite (icon-only toggle):** the star is an outline in the control's own ink while the channel is not saved and a filled star in `accent` once it is, so the state reads without the label. The label names the action — **Favourite channel** / **Remove favourite channel** (`copy.md` §Live) — and **Saving…** replaces it while the write runs.
