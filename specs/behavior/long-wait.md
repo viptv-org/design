@@ -3,7 +3,8 @@
 Status: **proposed** ([app#2206](https://github.com/viptv-org/app/issues/2206),
 [app#2228](https://github.com/viptv-org/app/issues/2228),
 [app#2302](https://github.com/viptv-org/app/issues/2302),
-[app#2315](https://github.com/viptv-org/app/issues/2315)).
+[app#2315](https://github.com/viptv-org/app/issues/2315),
+[app#2391](https://github.com/viptv-org/app/issues/2391)).
 Source revision: app `2de66e2e9` on `edge`: `state/ControllerPlayback.kt`,
 `state/ControllerBestMatch.kt`, `features/player/PlayerFailurePage.kt`.
 
@@ -60,9 +61,16 @@ another app is always the device, also before the first picture.
   This doesn't count as the restart at that place.
 - A second failure within 10 s of that place shows the device page. A failure at
   another place gets its own restart.
+- A film or an episode that plays through the server goes on in a new session at
+  that place, as after a skip. The limits above stay the same.
 - A download that is damaged at that place goes on as a download that can't be
   played.
 - [Live](#live) reconnects instead.
+
+When the server can't open that new session, for a restart or for a skip, the
+failure page shows with the server's reason. The place stays the one the viewer
+wanted: **Try again** and another source start there, also when **Try again** is
+refused again. No other source starts by itself, also after an automatic start.
 
 A decoder or a sound output that fails before the picture has moved is a matter of
 the source, as in [SRC-BEST-MATCH-001](source-best-match.md#fallback).
@@ -112,6 +120,7 @@ the reason:
 |---|---|---|---|
 | Too little media | **This source stopped working** | unchanged | unchanged |
 | Enough media and no picture, the player didn't answer or gave up by itself, or [its decoder or sound output failed](#the-decoder-or-the-sound-output-fails) twice at one place | **This device couldn't show the video** | **This device had trouble playing the video. Try again, or choose a source in lower quality.** | **Try again** |
+| The server [can't open the film again](#the-decoder-or-the-sound-output-fails) after a restart or a skip | **This source stopped working** | The server's reason, then **Try again, or choose another source.** A reason that already says to try again is followed by **Or choose another source.** | **Try again** |
 | A download that can't be played | **This download stopped working** | **The file on this device didn't play. Try again, or choose another source.** | **Try again** |
 
 With a position above 0 the text ends **to continue from [time].** **Choose
@@ -190,3 +199,8 @@ failed. It adds the number of decoded frames, and no title or address.
     later the page is still there and nothing was opened. **Try again**, another
     source and the next source start at the kept place. Paused before the
     failure: still paused after it.
+20. The server is full when a film starts again after a decoder failure, and when
+    the viewer skips, on **Best match** too: the failure page with the server's
+    reason and **Try again** focused, no other source. **Try again** while it is
+    still full: the same page. Once there is room, **Try again** and another
+    source play on at the place the viewer wanted.
