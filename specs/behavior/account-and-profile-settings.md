@@ -235,10 +235,18 @@ it, and a group with no rows on a platform is left out together with its label.
   build has none ([AND-APP-UPDATE-001](app-updates.md#settings--about-viptv));
   both pages exist without a server and need no account.
 
-Local mode (no server) keeps the same shell and order. Profile and Playback rows
-that need a server are absent rather than disabled, Account holds **Add a
-device** and **Sign out**, whose row reads **Change connection** in local mode,
-and This device and About & Help keep their rows.
+Local mode (no server) keeps the same shell and order and lists only the pages
+that do something on this device. A page that needs a server is absent rather
+than disabled: on phone, tablet, desktop and web **Account & security**,
+**Household PIN**, **Devices & sessions**, **Add a device**, **VOD matches**,
+**Playback gateways**, **Delete account** and **Import from Stremio**; on TV
+**VOD matches** and **Playback gateways**. Profile, Parental controls, Playback,
+Subtitles & audio, Add-ons (device add-ons), Source integrations (device
+playlists), **Sign out** (which reads **Change connection**), This device and
+About & Help keep their rows. A group whose pages are all absent is left out
+with its heading, and a link into an absent page is not drawn. A card or control
+that cannot work is not drawn either: on TV the Add-ons page shows no pairing
+card, so the list takes the width.
 
 ### Open-source licences
 
@@ -475,9 +483,8 @@ Title **Account**. Rows, in order, each its own page or dialog:
    device?** · **"Only continue if the code matches the one on that device."** ·
    **Sign in this device** / **Deny**, and **Device signed in** ("It can now pick
    its profile.") or **Denied** ("That device will not be signed in."). Both end
-   on **Add another device**. Local mode has no server to approve a code, so the
-   page reads **"TV sign-in uses a server account. Sign in to the same server on
-   both devices to share profiles and progress."** with **Change connection**.
+   on **Add another device**. Local mode has no server to approve a code, so
+   **Add a device** is absent there rather than a page that explains it.
    This page, not a Settings row of its own, is how pairing is reached.
 5. **Add-ons** — the existing inventory page. Add-ons belong to the account;
    any account session with `manage_integrations` installs, enables, disables
@@ -1780,9 +1787,13 @@ web** only when the server refuses the list, and the pages that need a browser s
     and the password is not empty; a wrong password or PIN fails without deleting
     anything; success clears the session and shows **"Your account was deleted."**
     on sign-in.
-13. **ACCT-SPLIT-13** In local mode, no Account rows that need a server appear,
-    the Account group holds **Add a device** and **Change connection**, and the
-    Profile page offers the local profile PIN instead of a household PIN.
+13. **ACCT-SPLIT-13** In local mode, Settings lists only the pages that do
+    something on this device: the Account group holds **Add-ons**, **Source
+    integrations** and **Change connection**, every page that needs a server is
+    absent on every surface (including TV's **VOD matches** and **Playback
+    gateways**), a group with no listed page shows no heading, no link to an
+    absent page is drawn, TV's Add-ons page has no pairing card, and the Profile
+    page offers the local profile PIN instead of a household PIN.
 14. **ACCT-SPLIT-14** A failed load on Devices and on Parental controls keeps the
     page, shows one error line and a retry, and retrying recovers. When only one
     profile's limits or leave PIN status failed, that profile has its own **Try

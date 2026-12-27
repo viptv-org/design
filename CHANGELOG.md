@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — Without an account, Settings lists only pages that work on this device
+
+[account-and-profile-settings.md § Local mode](specs/behavior/account-and-profile-settings.md) and [ACCT-SPLIT-13](specs/behavior/account-and-profile-settings.md#acceptance): without an account, Settings lists only the pages that do something on the device; a page that needs a server is absent rather than disabled on every surface (including **Household PIN**, **Add a device** on phone, tablet, desktop and web, and **VOD matches** and **Playback gateways** on TV), a group with no listed page shows no heading, no link into an absent page is drawn, and TV's Add-ons page shows no pairing card. Refs [app#2377](https://github.com/viptv-org/app/issues/2377).
+
 ## 2026-12-27 — Wording for a failed local start, a place without a length and an episode without a season
 
 [copy.md](viptv-design-system/copy.md) (proposed): the server sign-in forms leave out why **Use without an account** couldn't start (LOCAL-START-001). History reads **In progress** for a place whose length isn't known, without a percentage (PROGRESS-UNKNOWN-001). In Continue Watching an episode with no season reads **`E7 · The Long Way Round`**, and a series' line has no time left (CW-SERIES-CARD-001). Refs [design#474](https://github.com/viptv-org/design/issues/474).
