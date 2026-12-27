@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — A subtitle pick carries on to the next episode
+
+[PLAY-SUBTITLE-MODE-001](specs/behavior/subtitle-mode.md#a-pick-carries-on-to-the-next-episode) and [player-audio-subtitles-panel.md](specs/behavior/player-audio-subtitles-panel.md#track-rows) (proposed): a subtitle track or **Off** picked in the player stays for the following episodes of the series until the player is closed, and is found again by language, kind and origin. It is never written to the profile, and changing **Show subtitles** or **Language** replaces it. A track row that shows a reason keeps the space above and below its lines. Refs [app#2267](https://github.com/viptv-org/app/issues/2267).
+
 ## 2026-12-26 — Home, Live and the player say why a change failed
 
 [components.md § Feedback, REFUSED-WRITE-001](viptv-design-system/components.md#9-feedback), [copy.md § Errors](viptv-design-system/copy.md#errors) and [player-audio-subtitles-panel.md](specs/behavior/player-audio-subtitles-panel.md) (proposed): removing a title from Continue Watching, marking it watched, the star in the TV full guide and the audio choice and subtitle settings in **Audio & subtitles** say why when they were not saved. A failed **Undo** takes the title away again and says why in the toast, which carries **Retry** where it can help. A choice in the player says it on its row, or in the player notice once the panel is closed. Refs [app#2201](https://github.com/viptv-org/app/issues/2201).

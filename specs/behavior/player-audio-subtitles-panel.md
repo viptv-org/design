@@ -68,7 +68,9 @@ subtitle, otherwise Off; a release list restores its selected release.
 
 Subtitle rows share one height at the chosen text scale, never wrap, and never
 clip. The geometry gives minimum heights; enlarged text increases every row
-enough for both text lines and padding:
+enough for both text lines and padding. An audio, subtitle or release row that
+grows, because a reason stands under its second line, keeps the space above its
+first line and below its last line that a two-line row has:
 
 - Provider group headings use language names in full words (**English**,
   **Croatian**). Expanded release rows show the server's safe release label
@@ -84,7 +86,9 @@ enough for both text lines and padding:
   this track. Try again.** on that row; repeated activation while pending is
   de-duplicated. **Off** selects no subtitle. The existing selection note
   (PLAY-SUBTITLE-MODE-001 #3) still holds: a manual choice stops automatic
-  choices for that playback.
+  choices for that playback and
+  [carries on](subtitle-mode.md#a-pick-carries-on-to-the-next-episode) to the
+  following episodes.
 - **An audio choice the profile did not keep (proposed):** the track plays on, and
   the row that was pressed says **Could not save this track choice to the
   profile.** and why
@@ -92,8 +96,7 @@ enough for both text lines and padding:
   line stands under the row's second line and wraps in full, so only that row
   grows. P and D offer **Try again** on the row, as for a track that can't be
   selected; on TV the row is the retry. Another audio choice takes the line away.
-  A subtitle track or **Off** is chosen for this playback only and is not written
-  to the profile.
+  A subtitle track or **Off** is never written to the profile.
 - **A subtitle setting the profile did not keep (proposed)** goes back and reads
   **Couldn't save this setting.** and why. On P and D the line stands under the
   settings with **Retry**. On TV it stands on the setting and on the value that
@@ -229,7 +232,8 @@ One look applies on every platform, to embedded and provider subtitles alike:
 - **Show subtitles** and **Language** save immediately and the panel shows
   the saved value at once. They govern auto-selection, which runs when a track
   changes or the next playback opens; a track already chosen is
-  left alone (the manual-choice rule).
+  left alone (the manual-choice rule), but no longer carries on to the next
+  episode.
 
 ## Geometry
 
