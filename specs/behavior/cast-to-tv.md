@@ -311,6 +311,8 @@ does whichever is available.
 - **Paused past the engine session:** resuming after a pause longer than the
   gateway's idle session reopens the lease at the kept position in the same
   element.
+- **iPhone:** where the browser plays through ManagedMediaSource, WebKit
+  reports no target, so the button stays hidden. The iPhone app has AirPlay.
 
 ## TV (receiver) UI
 
