@@ -4,6 +4,14 @@
 
 [cast-to-tv.md § Web player AirPlay](specs/behavior/cast-to-tv.md#web-player-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): where WebKit offers its playback target picker, the web player's existing cast slot shows an **AirPlay** button while a target is available, with the accent on an accent disc while a TV plays. One video element stays while AirPlay is active across seeks, the next episode and another source, and playback returns to the page at the TV's position; a failed start or early drop shows **Couldn't play on the TV. Playing here.** Provider subtitles stay on the page, a gateway playlist subtitle goes to the TV, and a pause past the gateway session reopens at the kept position. Refs [app#1686](https://github.com/viptv-org/app/issues/1686).
 
+## 2026-12-27 — In the download picker, Best match marks a source that can be saved
+
+[downloads.md § Download-mode source list](specs/behavior/downloads.md#download-mode-source-list) and [source-drawer.md](specs/behavior/source-drawer.md#download-mode-and-downloaded-sources) (proposed): a row that can't be saved never carries **Best match**. The mark is on the first row in ranking order that can be saved and passes the hard filters, or on none. The play picker is unchanged. Refs [design#484](https://github.com/viptv-org/design/issues/484), [app#2396](https://github.com/viptv-org/app/issues/2396).
+
+## 2026-12-27 — A title can be marked and its place set without an account
+
+[WATCH-CORRECT-001](specs/behavior/correct-a-place.md) and [copy.md § History](viptv-design-system/copy.md#history) (proposed): **Mark watched**, **Mark unwatched** and **Resume at…** do the same with and without an account, and History no longer says that corrections need a server. The spec says what each one does to the place, History and Continue Watching. In both modes a title removed from Continue Watching stays removed when it is marked, until it is played again or a new episode comes out. Refs [design#482](https://github.com/viptv-org/design/issues/482), [app#2365](https://github.com/viptv-org/app/issues/2365).
+
 ## 2026-12-27 — Without an account, Settings lists only pages that work on this device
 
 [account-and-profile-settings.md § Local mode](specs/behavior/account-and-profile-settings.md) and [ACCT-SPLIT-13](specs/behavior/account-and-profile-settings.md#acceptance): without an account, Settings lists only the pages that do something on the device; a page that needs a server is absent rather than disabled on every surface (including **Household PIN**, **Add a device** on phone, tablet, desktop and web, and **VOD matches** and **Playback gateways** on TV), a group with no listed page shows no heading, no link into an absent page is drawn, and TV's Add-ons page shows no pairing card. Refs [app#2377](https://github.com/viptv-org/app/issues/2377).
