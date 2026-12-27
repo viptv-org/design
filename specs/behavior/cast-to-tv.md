@@ -283,12 +283,14 @@ browser, so the web player keeps one button in the existing cast slot and it
 does whichever is available.
 
 - **Button:** Apple's AirPlay glyph in the web player's cast slot, in the right
-  group before **Fullscreen** and in the compact row before **Fullscreen**.
+  group before picture in picture. Below 1000 wide it stands in the first row,
+  also before picture in picture, so **Streams** keeps its width.
   Its accessible name is **AirPlay**. It is hidden while no target is
   available and while Google Cast is available. It opens the system picker;
   the picker is the system's own.
 - **Active state:** while a TV plays through AirPlay the glyph carries the
-  accent. The button stays to change or stop the route. Picking another output
+  accent on an accent 0.16 disc, as picture in picture does, and the button
+  reads as selected. The button stays to change or stop the route. Picking another output
   or **Turn Off AirPlay** in the system picker, the TV dropping off, a failed
   native start, or leaving the player ends AirPlay.
 - **Keeping the picture:** while a TV plays the page keeps one video element.
