@@ -1,4 +1,6 @@
-# Design changes
+## 2026-12-27 — AirPlay from the web player
+
+[cast-to-tv.md § Web player AirPlay](specs/behavior/cast-to-tv.md#web-player-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): where WebKit offers its playback target picker, the web player's existing cast slot shows an **AirPlay** button while a target is available; the accent while a TV plays. One video element stays while AirPlay is active across seeks, the next episode and another source, and playback returns to the page at the TV's position; a failed start or early drop shows **Couldn't play on the TV. Playing here.** Provider subtitles stay on the page, a gateway playlist subtitle goes to the TV, and a pause past the gateway session reopens at the kept position. Refs [app#1686](https://github.com/viptv-org/app/issues/1686).
 
 ## 2026-12-27 — Without an account, Settings lists only pages that work on this device
 

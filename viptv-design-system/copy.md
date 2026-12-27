@@ -686,6 +686,7 @@ The label is the visible status and is also included in the add-on row's accessi
 ## Casting — proposed ([PLAY-CAST-001](../specs/behavior/cast-to-tv.md))
 
 - Cast button accessible names: **Cast** · **Connecting to [device]** · **Casting to [device]**. iOS: the system **AirPlay** name.
+- Web player AirPlay button accessible name: **AirPlay**. Failure notice: **Couldn't play on the TV. Playing here.**
 - Picker: the system's own words (**Cast to**, **Stop casting**).
 - Mini controller and expanded controller: **Casting to [device]** (AirPlay: **Playing on [device]**) · **Preparing on TV** · **Channel up** · **Channel down** · **Stop** · **Channels** · **Play here** · **Audio & subtitles** · **Streams** · **Volume** · **Mute or unmute**. The Live row of the channel playing on the TV: **On TV**.
 - Disconnected: **Disconnected from [device]** · **Play here** · **Reconnect**. Another sender: **[Device] is playing from another device** (toast).

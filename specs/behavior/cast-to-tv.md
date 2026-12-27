@@ -274,6 +274,44 @@ Notifications: Android's Cast media notification and lock-screen controls
 show the same art, title and controls as the mini controller (live: Stop and
 channel up/down).
 
+### Web player AirPlay
+
+Status: **proposed** for [app#1686](https://github.com/viptv-org/app/issues/1686).
+Only where the browser exposes WebKit's playback target picker and its
+availability event; Chrome's Cast sender and WebKit's picker never share a
+browser, so the web player keeps one button in the existing cast slot and it
+does whichever is available.
+
+- **Button:** Apple's AirPlay glyph in the web player's cast slot, in the right
+  group before **Fullscreen** and in the compact row before **Fullscreen**.
+  Its accessible name is **AirPlay**. It is hidden while no target is
+  available and while Google Cast is available. It opens the system picker;
+  the picker is the system's own.
+- **Active state:** while a TV plays through AirPlay the glyph carries the
+  accent. The button stays to change or stop the route. Picking another output
+  or **Turn Off AirPlay** in the system picker, the TV dropping off, a failed
+  native start, or leaving the player ends AirPlay.
+- **Keeping the picture:** while a TV plays the page keeps one video element.
+  A seek, the next episode, another source or **Try again** loads into that
+  element, so AirPlay continues; only when AirPlay is off or the player closes
+  does a new element replace it. A seek inside the native seekable range is a
+  native seek; beyond it the lease reopens into the same element. Playback
+  speed, volume, mute and the chosen audio track carry over. Nothing is saved
+  until the TV has reached the carried position.
+- **Return:** ending AirPlay normally brings playback back to the page at the
+  TV's last position, paused or playing as the TV was. A failed native start
+  or a target that drops before the TV plays takes playback back at the kept
+  position and shows the existing player notice
+  **Couldn't play on the TV. Playing here.** for 4 s. Live returns to the live
+  edge.
+- **Subtitles:** the page's own provider subtitles stay on the page and are
+  not shown on the TV. When the chosen subtitle is a rendition in the gateway
+  playlist, the TV shows it and the page hides its own copy, restoring it on
+  the way back. Other provider subtitles are a limit, with no conversion.
+- **Paused past the engine session:** resuming after a pause longer than the
+  gateway's idle session reopens the lease at the kept position in the same
+  element.
+
 ## TV (receiver) UI
 
 Drawn at 1920×1080 by the VIPTV receiver, in the TV design system.
@@ -416,6 +454,23 @@ For a TV that runs VIPTV but has no Cast receiver, such as the owner's Fire TV
     360 × 640 and 640 × 360 phone, the mini controller shows **Casting to
     Living Room TV** and **Disconnected from Living Room TV** whole, and the
     page's last row scrolls clear of the bar.
+
+15. **PLAY-CAST-15 (web AirPlay):** in Safari with an AirPlay target on the
+    network, the player shows the AirPlay button in the cast slot; with no
+    target it draws nowhere. In Chrome the Cast button is unchanged and no
+    AirPlay button appears.
+16. **PLAY-CAST-16 (web AirPlay):** starting AirPlay carries the position,
+    pause state, volume, mute and speed to the TV; seeking, the next episode
+    and another source keep the same video element and AirPlay, and no saved
+    position passes through 0 during the change.
+17. **PLAY-CAST-17 (web AirPlay):** ending AirPlay normally returns the
+    picture to the page at the TV's last position, paused or playing as it
+    was. A failed native start or an early drop returns it at the kept
+    position with **Couldn't play on the TV. Playing here.**
+18. **PLAY-CAST-18 (web AirPlay):** with a provider subtitle selected the TV
+    shows none and the page keeps drawing it; with a gateway playlist
+    subtitle selected the TV shows it and the page hides its copy. After
+    AirPlay the selected subtitle returns.
 
 ## Open questions
 
