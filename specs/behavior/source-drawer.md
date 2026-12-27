@@ -253,7 +253,9 @@ geometry, focus and dismissal are unchanged.
 - In download mode downloaded and downloading rows are disabled. Blocked rows are
   dimmed, disabled and carry their reason: `Torrent sources can't be saved to this
   device.` for a torrent, or `Needs the server to convert it, so it can't be saved
-  to this device.` for HLS, M3U8, DASH or MPD delivery.
+  to this device.` for HLS, M3U8, DASH or MPD delivery. The **Best match** mark
+  is on the best row that can be saved
+  ([downloads.md](downloads.md#download-mode-source-list)).
 
 ## Back from the player
 
