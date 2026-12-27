@@ -158,6 +158,9 @@ inside the fullscreen player and fullscreen stays on. Motion is §8's.
   at the position shown when the pick was made, which is also saved as
   Continue Watching progress. Live opens at the live edge. The player's
   title, episode, Back target and Up Next stay the same.
+- **A paused player:** if the viewer had paused, another source, **Try again**
+  and an automatic next source open paused too. A pause made by the failure,
+  the end of the title or a visit to Settings does not count: the source plays.
 - The replacement becomes the playing source: reopening the picker marks it
   **Playing** and keeps the provider and quality filters the viewer left.
 - **The replacement fails:** the player stays open and empty (no previous

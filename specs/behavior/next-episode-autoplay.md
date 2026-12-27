@@ -156,6 +156,9 @@ tv-web (owner clarification 2026-11-08) first uses a successful
 [remembered series choice](source-best-match.md#tv-web-remembered-source-proposed)
 for that activation and falls back to the ordinary flow without one.
 The episode lists in Details, and **Choose source** in a title menu, always ask.
+The picked episode starts playing, also when the old one was paused or had
+ended. If it does not start, the old episode comes back as it was, paused or
+playing.
 
 ## When the end panel opens
 
