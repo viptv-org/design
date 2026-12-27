@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — A title can be marked and its place set without an account
+
+[WATCH-CORRECT-001](specs/behavior/correct-a-place.md) and [copy.md § History](viptv-design-system/copy.md#history) (proposed): **Mark watched**, **Mark unwatched** and **Resume at…** do the same with and without an account, and History no longer says that corrections need a server. The spec says what each one does to the place, History and Continue Watching. In both modes a title removed from Continue Watching stays removed when it is marked, until it is played again or a new episode comes out. Refs [design#482](https://github.com/viptv-org/design/issues/482), [app#2365](https://github.com/viptv-org/app/issues/2365).
+
 ## 2026-12-27 — Without an account, Settings lists only pages that work on this device
 
 [account-and-profile-settings.md § Local mode](specs/behavior/account-and-profile-settings.md) and [ACCT-SPLIT-13](specs/behavior/account-and-profile-settings.md#acceptance): without an account, Settings lists only the pages that do something on the device; a page that needs a server is absent rather than disabled on every surface (including **Household PIN**, **Add a device** on phone, tablet, desktop and web, and **VOD matches** and **Playback gateways** on TV), a group with no listed page shows no heading, no link into an absent page is drawn, and TV's Add-ons page shows no pairing card. Refs [app#2377](https://github.com/viptv-org/app/issues/2377).
