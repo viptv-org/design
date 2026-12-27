@@ -50,7 +50,8 @@ Proposed scope and availability are defined by
 
 Continue Watching card of a series (proposed, CW-SERIES-CARD-001):
 
-- The title is the series, never the episode. While an episode can be resumed or played next, the line under it is **`S1 E2 · The Long Way Round`**: season, episode and the episode's name, on every layout. Without a name, or when the name is the series' own, it is **`S1 E2`**.
+- The title is the series, never the episode. While an episode can be resumed or played next, the line under it is **`S1 E2 · The Long Way Round`**: season, episode and the episode's name, on every layout. Without a name, or when the name is the series' own, it is **`S1 E2`**. An episode with no season reads **`E7 · The Long Way Round`**.
+- The line has no time left; the progress bar shows how far the episode is.
 - The card reads the same straight after playback, after a refresh and after a restart, with an account or without one.
 - A finished episode has no name on its line; see the caught-up card below.
 
@@ -305,7 +306,7 @@ The page My List's **History** row opens, on phone, tablet, desktop, web and TV.
 - The title is **History** on every layout, with the header action **Clear** on phone and **Clear history** on tablet, desktop, web and TV; TV adds **Everything watched on this profile, newest first.** under it. The action is disabled while the list is empty or a read is in flight.
 - Clearing: **Clear history?** — "This removes viewing history for this profile." — **Clear** / **Cancel**.
 - Day headings: **Today**, **Yesterday**, the weekday's name (**Tuesday**), **Last week** for the 7–13 days before, then the date with its month, day and year in the device's locale (**Dec 13, 2025**; French **13 déc. 2025**).
-- Row caption: the title, then **[descriptor] · [state]**, where the descriptor is **S1 · E2** for an episode and the kind (**Movie**, **Series**) for a title, and the state is **Watched**, **In progress**, **Unwatched** or **Watched · Rewatch in progress**. A completion-only import whose watch date is unknown adds **Imported — date unknown**, and TV ends the row with **[N]% watched** while the title is part way through.
+- Row caption: the title, then **[descriptor] · [state]**, where the descriptor is **S1 · E2** for an episode and the kind (**Movie**, **Series**) for a title, and the state is **Watched**, **In progress**, **Unwatched** or **Watched · Rewatch in progress**. A completion-only import whose watch date is unknown adds **Imported — date unknown**, and TV ends the row with **[N]% watched** while the title is part way through. A place whose length isn't known (proposed, PROGRESS-UNKNOWN-001) reads **In progress** as well, without the percentage.
 - Row actions: the ⋯ is **History actions** and holds **View details**, **Mark watched** / **Mark unwatched** and **Resume at…**. TV puts the last two on the bar under the list, beside the focused row's title in quotes. **Resume at…** opens **Resume at (seconds)** with the field of the same name, **Up to [N] seconds.** and **Save position** / **Cancel**.
 - Local mode shows **Progress corrections need a server.** under the header and offers no correction on a row or the TV bar. The empty and failed reads are in [Empty states](#empty-states).
 
@@ -479,6 +480,7 @@ The shared account lockout line, on every `429` from the shared account lockout 
   - No secure storage, or a locked one: "Secure storage for add-on addresses is unavailable on this device. Unlock it or turn it on, then try again."
   - The app's data can't be opened, read or written, a full disk included: "Could not open VIPTV's data on this device. Check for free space and try again."
   - The line stands where the sign-in errors stand: under the heading on phone, tablet and desktop, under the actions on the TV welcome screen, and above the text beside the artwork on the TV choice. The choices stay as they are, focus stays on **Use without an account**, and pressing it again is the retry.
+  - The password, pairing and create account forms leave the line out and show only their own errors: it says nothing about signing in to a server.
   - A start of the app that had remembered local mode ends on the sign-in screen with the same line and still remembers it.
   - Nothing is kept from a first start that failed: no profile and no add-on. The next one that works is a first start again, with the profile steps and the default add-on. A device that lost its default add-on to such a failure gets it once at its next start; an add-on somebody removed doesn't come back.
 

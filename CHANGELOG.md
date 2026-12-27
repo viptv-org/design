@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — Wording for a failed local start, a place without a length and an episode without a season
+
+[copy.md](viptv-design-system/copy.md) (proposed): the server sign-in forms leave out why **Use without an account** couldn't start (LOCAL-START-001). History reads **In progress** for a place whose length isn't known, without a percentage (PROGRESS-UNKNOWN-001). In Continue Watching an episode with no season reads **`E7 · The Long Way Round`**, and a series' line has no time left (CW-SERIES-CARD-001). Refs [design#474](https://github.com/viptv-org/design/issues/474).
+
 ## 2026-12-27 — A series in Continue Watching is named after the show
 
 [copy.md, CW-SERIES-CARD-001](viptv-design-system/copy.md) (proposed) and [AND-042-CARDS](docs/platforms/ANDROID_DESIGN.md): the card's title is the series, and the line under it names the season, the episode and the episode's own name while it can be resumed or played next. It reads the same straight after playback and after a restart. Refs [design#472](https://github.com/viptv-org/design/issues/472), [app#2331](https://github.com/viptv-org/app/issues/2331).
