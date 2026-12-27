@@ -133,6 +133,7 @@ dimmed, disabled and show their reason:
 |---|---|
 | Torrent source | `Torrent sources can't be saved to this device.` |
 | HLS, M3U8, DASH or MPD delivery | `Needs the server to convert it, so it can't be saved to this device.` |
+| The same without an account | `Only streams, so it can't be saved to this device.` |
 
 In both play and download mode, a completed download's source is pinned first
 under the **DOWNLOADED** group header (displayed uppercase as a group label),
@@ -277,9 +278,26 @@ to.
   first time that address reports one, so a later change of address keeps them.
 - Downloads saved before the app kept the server belong to the server that is
   signed in at the next start, or else to the first one signed in afterwards.
-- Local mode counts as a server of its own.
+- Local mode counts as a server of its own. There the device asks its own
+  add-ons for the source and the subtitles
+  ([DL-WITHOUT-ACCOUNT-001](#download-without-an-account)).
 - Recent searches, recent channels, remembered sources and the page to reopen are
   forgotten when another server signs a profile in.
+
+## Download without an account
+
+**DL-WITHOUT-ACCOUNT-001.** Download, Download next, Smart downloads and add-on
+subtitles work the same without an account. The device asks its own add-ons,
+ranks their sources as it does for Play and saves a source with a plain address.
+
+- A source that only streams is skipped. In the source list its row is blocked
+  with the reason above.
+- A saved file that turns out to be a playlist or a web page is deleted and the
+  next source is tried. This also holds with an account.
+- When no source is left the download fails with its reason. It never stays
+  **Queued** without one.
+- Downloads left **Queued** by an app version that couldn't do this start by
+  themselves.
 
 ## Download details sheet
 
