@@ -293,6 +293,11 @@ does whichever is available.
   reads as selected. The button stays to change or stop the route. Picking another output
   or **Turn Off AirPlay** in the system picker, the TV dropping off, a failed
   native start, or leaving the player ends AirPlay.
+- **Picture:** while the TV plays, the page shows `color.bg` and
+  **Playing on TV** as [Direct AirPlay](#direct-airplay) does; WebKit gives no
+  device name. The line comes once the TV plays, not while it starts, and
+  leaves when playback returns to the page. The title's second line has it
+  where the window has no room above the controls.
 - **Keeping the picture:** while a TV plays the page keeps one video element.
   A seek, the next episode, another source or **Try again** loads into that
   element, so AirPlay continues; only when AirPlay is off or the player closes
@@ -306,10 +311,12 @@ does whichever is available.
   position and shows the existing player notice
   **Couldn't play on the TV. Playing here.** for 4 s. Live returns to the live
   edge.
-- **Subtitles:** the page's own provider subtitles stay on the page and are
-  not shown on the TV. When the chosen subtitle is a rendition in the gateway
+- **Subtitles:** when the chosen subtitle is a rendition in the gateway
   playlist, the TV shows it and the page hides its own copy, restoring it on
-  the way back. Other provider subtitles are a limit, with no conversion.
+  the way back. The page draws provider subtitles itself: neither the TV nor
+  the page shows them while the TV plays, the line adds **These subtitles can’t
+  show on the TV**, and their rows in the track panel are disabled as for
+  Direct AirPlay. There is no conversion.
 - **Paused past the engine session:** resuming after a pause longer than the
   gateway's idle session reopens the lease at the kept position in the same
   element.
@@ -471,10 +478,11 @@ For a TV that runs VIPTV but has no Cast receiver, such as the owner's Fire TV
     picture to the page at the TV's last position, paused or playing as it
     was. A failed native start or an early drop returns it at the kept
     position with **Couldn't play on the TV. Playing here.**
-18. **PLAY-CAST-18 (web AirPlay):** with a provider subtitle selected the TV
-    shows none and the page keeps drawing it; with a gateway playlist
-    subtitle selected the TV shows it and the page hides its copy. After
-    AirPlay the selected subtitle returns.
+18. **PLAY-CAST-18 (web AirPlay):** while the TV plays the page shows
+    **Playing on TV** on `color.bg`, and not before or after. With a provider
+    subtitle selected it adds **These subtitles can’t show on the TV**; with a
+    gateway playlist subtitle selected the TV shows it and there is no note.
+    After AirPlay the selected subtitle returns.
 
 ## Open questions
 
