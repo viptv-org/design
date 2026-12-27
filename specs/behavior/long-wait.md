@@ -53,8 +53,9 @@ app is always the device, also before the first picture.
 
 - The player starts again once at the same place, without a message. The last
   picture stays until it plays on.
-- While the film is paused or the app is in the background, it starts again with
-  **Play**, or when the viewer goes to another place.
+- While the film is paused or the app is in the background, it starts again when
+  the viewer presses **Play**, goes to another place or comes back to the app.
+  This doesn't count as the restart at that place.
 - A second failure within 10 s of that place shows the device page. A failure at
   another place gets its own restart.
 - A download that is damaged at that place goes on as a download that can't be
@@ -169,7 +170,8 @@ number of decoded frames, and no title or address.
 15. The same decoder fails again at that place: the device page with **Try again**
     focused, on **Best match** and with a download and a connection too. A failure
     10 minutes later restarts once more.
-16. A paused film whose decoder is taken away in the background: it is still
-    paused on return, and **Play** goes on at the same place.
+16. A paused film whose decoder is taken away in the background: on return it
+    shows its picture and is still paused, and **Play** goes on at the same place.
+    The same again three times: no page.
 17. A decoder that fails before the picture has moved: **This device can't decode
     this stream**, as before.
