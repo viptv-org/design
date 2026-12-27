@@ -30,7 +30,7 @@ it was marked as watched.
    past it the title stays finished: that is the end being watched again. If no
    length was ever known, a rewatch starts at 3 minutes.
 6. **Mark unwatched** works at once, at any position. After it the title is like
-   one never finished.
+   one never finished ([WATCH-CORRECT-001](correct-a-place.md)).
 7. A title that was never finished saves every position, as before.
 
 5 % is a constant, not a setting, and the same for episodes, movies and every
