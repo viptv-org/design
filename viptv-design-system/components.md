@@ -614,6 +614,7 @@ trending term keeps its normal results area rather than a blank.
 | TV hero, tall | 30, clear at 45 %, 90 at 80 %, ground |
 | TV top navigation band | 94, 82 at 72 %, clear |
 | Phone hero | clear to 45 %, 84 at 72 %, 98 |
+| Phone hero, enlarged text | clear 104 dp above the copy, 70 at its top, 98 at the bottom of the hero |
 | Tablet hero | 93, 84 at 50 %, clear at 72 %; and clear to 50 %, 84 at 76 %, 98 |
 | Desktop Home backdrop | 30, 78 at 55 %, ground |
 | TV Details, wide | 95, 92 at 46 %, 55 at 60 %, clear at 80 % |
