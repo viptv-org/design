@@ -4,7 +4,8 @@ Status: **proposed** ([app#2206](https://github.com/viptv-org/app/issues/2206),
 [app#2228](https://github.com/viptv-org/app/issues/2228),
 [app#2302](https://github.com/viptv-org/app/issues/2302),
 [app#2315](https://github.com/viptv-org/app/issues/2315),
-[app#2391](https://github.com/viptv-org/app/issues/2391)).
+[app#2391](https://github.com/viptv-org/app/issues/2391),
+[app#2411](https://github.com/viptv-org/app/issues/2411)).
 Source revision: app `2de66e2e9` on `edge`: `state/ControllerPlayback.kt`,
 `state/ControllerBestMatch.kt`, `features/player/PlayerFailurePage.kt`.
 
@@ -96,6 +97,24 @@ Reconnecting has the limit that every live failure has: five tries for one
 source, after 3, 5, 8, 15 and 30 s. A picture starts the count again. When the
 tries are used up and no backup source may follow, the failure page shows.
 
+A channel has no end. When its stream ends without a failure, because the
+connection was closed or its playlist says it is over, it reconnects like after
+a failure, with the same waits, tries and backup sources.
+
+- **It comes back with the end of what already played,** in a playlist that is
+  over: still down. The old seconds aren't shown, and it counts as a try.
+- **A recording listed as a channel** does end. It says so when it starts: its
+  length or size is known, or its playlist is complete. At its end it isn't
+  opened again and no backup source starts. The page says that
+  [the recording has ended](#what-the-viewer-sees).
+- **A recording that doesn't say so** gives itself away by ending twice at the
+  same place. If that place is a minute or more from the start, the same page
+  shows. If it is less, a server that keeps breaking off looks the same, so each
+  further end there counts as a try.
+- **Paused, or the app is away:** nothing is opened and no try is used, after an
+  end and after a failure. The last picture stays. **Play**, or coming back,
+  reconnects at once.
+
 The native desktop app never moves to a backup source by itself, see
 [PLAY-RECOVERY-001](player-playback-controls.md#local-desktop-and-same-source-recovery--play-recovery-001).
 
@@ -121,6 +140,7 @@ the reason:
 | Too little media | **This source stopped working** | unchanged | unchanged |
 | Enough media and no picture, the player didn't answer or gave up by itself, or [its decoder or sound output failed](#the-decoder-or-the-sound-output-fails) twice at one place | **This device couldn't show the video** | **This device had trouble playing the video. Try again, or choose a source in lower quality.** | **Try again** |
 | The server [can't open the film again](#the-decoder-or-the-sound-output-fails) after a restart or a skip | **This source stopped working** | The server's reason, then **Try again, or choose another source.** A reason that already says to try again is followed by **Or choose another source.** | **Try again** |
+| A [recording listed as a channel](#live) is over | **This recording has ended** | **This channel plays a recording. Replay it or choose another source.** | **Replay** |
 | A download that can't be played | **This download stopped working** | **The file on this device didn't play. Try again, or choose another source.** | **Try again** |
 
 With a position above 0 the text ends **to continue from [time].** **Choose
@@ -204,3 +224,12 @@ failed. It adds the number of decoded frames, and no title or address.
     reason and **Try again** focused, no other source. **Try again** while it is
     still full: the same page. Once there is room, **Try again** and another
     source play on at the place the viewer wanted.
+21. The server of a live channel closes the connection: **Reconnecting**, and the
+    channel plays on 3 s later. It comes back with a playlist that is over: still
+    **Reconnecting**, no old picture, five tries, then the failure page.
+22. A channel that is a file of known length plays to its end: **This recording
+    has ended** with **Replay** focused, no reconnect, no other source, also ten
+    minutes later. **Replay** starts it from the beginning.
+23. A live channel stops while it is paused, or while the app is in the
+    background for an hour: nothing is opened. **Play**, or the return, reconnects
+    at once. That is the first of the five tries.
