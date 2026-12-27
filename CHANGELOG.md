@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — A saved place without a known length
+
+[copy.md § Details, PROGRESS-UNKNOWN-001](viptv-design-system/copy.md#details) and [WATCH-REOPEN-001](specs/behavior/reopen-finished-title.md#the-rule) (proposed): a title left part way through in a file that doesn't say how long it is can be resumed; its card, row and Details leave out the progress bar and the time left. A finished title played again in such a file becomes a rewatch, judged by the length it was finished with. Refs [core#140](https://github.com/viptv-org/core/issues/140).
+
 ## 2026-12-27 — A subtitle pick carries on to the next episode
 
 [PLAY-SUBTITLE-MODE-001](specs/behavior/subtitle-mode.md#a-pick-carries-on-to-the-next-episode) and [player-audio-subtitles-panel.md](specs/behavior/player-audio-subtitles-panel.md#track-rows) (proposed): a subtitle track or **Off** picked in the player stays for the following episodes of the series until the player is closed, and is found again by language, kind and origin. It is never written to the profile, and changing **Show subtitles** or **Language** replaces it. A track row that shows a reason keeps the space above and below its lines. Refs [app#2267](https://github.com/viptv-org/app/issues/2267).
