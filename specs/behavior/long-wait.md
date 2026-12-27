@@ -131,6 +131,12 @@ The first reason stays. Nothing the player reports after the page is up changes
 it, starts another source or turns a download into a stream. **Try again** begins
 a new attempt with its own reason.
 
+A film or an episode isn't opened again behind any failure page, also when its
+session on the server has ended meanwhile. **Try again**, another source and the
+next source then start a new session at the kept place, however long the page was
+up. A pause the viewer made before the failure stays. An automatic start still
+goes on to the next source.
+
 A download that can't be played moves on to a stream when there is a connection,
 with the notice **This download could not play. Trying the next best source…**
 
@@ -180,3 +186,7 @@ failed. It adds the number of decoded frames, and no title or address.
     this stream**, as before.
 18. A sound output that fails once in the middle of a film: it plays on from the
     same place, as in 14. Again at that place: the device page, as in 15.
+19. The server session of a film ends while a failure page is up: ten minutes
+    later the page is still there and nothing was opened. **Try again**, another
+    source and the next source start at the kept place. Paused before the
+    failure: still paused after it.
