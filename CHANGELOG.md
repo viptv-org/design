@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — A movie's TV card without a known length keeps its caption
+
+[copy.md § Details, PROGRESS-UNKNOWN-001](viptv-design-system/copy.md#details) (proposed): on TV a movie that can be resumed in a file without a length shows its year and runtime under the title, as [TV captions](viptv-design-system/components.md#6-cards-and-tiles) asks of every card, and never a time left. Refs [design#467](https://github.com/viptv-org/design/issues/467).
+
 ## 2026-12-27 — A saved place without a known length
 
 [copy.md § Details, PROGRESS-UNKNOWN-001](viptv-design-system/copy.md#details) and [WATCH-REOPEN-001](specs/behavior/reopen-finished-title.md#the-rule) (proposed): a title left part way through in a file that doesn't say how long it is can be resumed; its card, row and Details leave out the progress bar and the time left. A finished title played again in such a file becomes a rewatch, judged by the length it was finished with. Refs [core#140](https://github.com/viptv-org/core/issues/140).
