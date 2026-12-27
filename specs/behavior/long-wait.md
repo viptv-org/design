@@ -236,8 +236,8 @@ failed. It adds the number of decoded frames, and no title or address.
     has ended** with **Replay** focused, no reconnect, no other source, also ten
     minutes later. **Replay** starts it from the beginning.
 23. A live channel stops while it is paused, or while the app is in the
-    background for an hour: nothing is opened. **Play**, or the return, reconnects
-    at once. That is the first of the five tries.
+    background for 20 minutes: nothing is opened. **Play**, or the return,
+    reconnects at once. That is the first of the five tries.
 24. A live channel plays 10 s and ends, over and over: after five tries the next
     backup source starts, or the failure page shows. One that plays for more than
     a minute between two ends goes on reconnecting to the same source.
