@@ -93,6 +93,9 @@ playing until the viewer picks a different source.
   controls row) and **Choose another source** on the player's failure page
   and fallback notice open the picker. The player route stays `Player`; the
   page the player was opened from is not shown.
+- In the web player below 1000 wide, **Streams** shows its icon alone, still
+  named **Streams** (or the source), when the word doesn't fit beside the
+  other controls. It is never cut to **Stre…**.
 - VOD: the picker lists the sources of the title or episode that is playing.
   If the player was started from a picker in this session, its rows, provider
   and quality filters show at once, and no new discovery request is sent;
