@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — A series in Continue Watching is named after the show
+
+[copy.md, CW-SERIES-CARD-001](viptv-design-system/copy.md) (proposed) and [AND-042-CARDS](docs/platforms/ANDROID_DESIGN.md): the card's title is the series, and the line under it names the season, the episode and the episode's own name while it can be resumed or played next. It reads the same straight after playback and after a restart. Refs [design#472](https://github.com/viptv-org/design/issues/472), [app#2331](https://github.com/viptv-org/app/issues/2331).
+
 ## 2026-12-27 — A playback speed picked in the player lasts until the player closes
 
 [next-episode-autoplay.md](specs/behavior/next-episode-autoplay.md#how-the-next-episode-starts) and [§ Acceptance](specs/behavior/next-episode-autoplay.md#acceptance) (proposed): a playback speed picked in the player stays through the next and picked episodes, another source and every reopening of the same film until the player closes; a live channel plays at 1× and the speed is never written to the profile. Refs [app#2316](https://github.com/viptv-org/app/issues/2316).
