@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — A playback speed picked in the player lasts until the player closes
+
+[next-episode-autoplay.md](specs/behavior/next-episode-autoplay.md#how-the-next-episode-starts) and [§ Acceptance](specs/behavior/next-episode-autoplay.md#acceptance) (proposed): a playback speed picked in the player stays through the next and picked episodes, another source and every reopening of the same film until the player closes; a live channel plays at 1× and the speed is never written to the profile. Refs [app#2316](https://github.com/viptv-org/app/issues/2316).
+
 ## 2026-12-27 — A movie's TV card without a known length keeps its caption
 
 [copy.md § Details, PROGRESS-UNKNOWN-001](viptv-design-system/copy.md#details) (proposed): on TV a movie that can be resumed in a file without a length shows its year and runtime under the title, as [TV captions](viptv-design-system/components.md#6-cards-and-tiles) asks of every card, and never a time left. Refs [design#467](https://github.com/viptv-org/design/issues/467).
