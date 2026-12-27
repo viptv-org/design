@@ -94,8 +94,14 @@ without a picture. At the first start this is the one reconnect. After a picture
 was up, it is a part of it.
 
 Reconnecting has the limit that every live failure has: five tries for one
-source, after 3, 5, 8, 15 and 30 s. A picture starts the count again. When the
-tries are used up and no backup source may follow, the failure page shows.
+source, after 3, 5, 8, 15 and 30 s. When the tries are used up, the next backup
+source starts, or the failure page shows when none may follow.
+
+The count starts again only after the channel has played for a minute without a
+break: the picture moved, or the sound for a channel with sound only. Paused time
+doesn't count, and waiting for media begins the minute anew. Until then a source
+that was given up isn't tried again as a backup either. A channel that shows a
+few seconds and dies, over and over, so comes to an end.
 
 A channel has no end. When its stream ends without a failure, because the
 connection was closed or its playlist says it is over, it reconnects like after
@@ -108,9 +114,8 @@ a failure, with the same waits, tries and backup sources.
   opened again and no backup source starts. The page says that
   [the recording has ended](#what-the-viewer-sees).
 - **A recording that doesn't say so** gives itself away by ending twice at the
-  same place. If that place is a minute or more from the start, the same page
-  shows. If it is less, a server that keeps breaking off looks the same, so each
-  further end there counts as a try.
+  same place, a minute or more from its start: the same page. A shorter one uses
+  up its tries.
 - **Paused, or the app is away:** nothing is opened and no try is used, after an
   end and after a failure. The last picture stays. **Play**, or coming back,
   reconnects at once.
@@ -233,3 +238,6 @@ failed. It adds the number of decoded frames, and no title or address.
 23. A live channel stops while it is paused, or while the app is in the
     background for an hour: nothing is opened. **Play**, or the return, reconnects
     at once. That is the first of the five tries.
+24. A live channel plays 10 s and ends, over and over: after five tries the next
+    backup source starts, or the failure page shows. One that plays for more than
+    a minute between two ends goes on reconnecting to the same source.
