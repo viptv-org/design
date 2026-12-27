@@ -1,7 +1,8 @@
 # PLAY-LONG-WAIT-001 — A long wait for the picture
 
 Status: **proposed** ([app#2206](https://github.com/viptv-org/app/issues/2206),
-[app#2228](https://github.com/viptv-org/app/issues/2228)).
+[app#2228](https://github.com/viptv-org/app/issues/2228),
+[app#2302](https://github.com/viptv-org/app/issues/2302)).
 Source revision: app `2de66e2e9` on `edge`: `state/ControllerPlayback.kt`,
 `state/ControllerBestMatch.kt`, `features/player/PlayerFailurePage.kt`.
 
@@ -44,14 +45,34 @@ The player can also give up by itself: it can't let go of the picture, or it
 says it plays and the position doesn't move. That is the device too, before and
 after the first picture.
 
+## The decoder fails
+
+A decoder that fails after the picture has moved was decoding this film until
+then, so that is the device too. A decoder that the system takes away for another
+app is always the device, also before the first picture.
+
+- The player starts again once at the same place, without a message. The last
+  picture stays until it plays on.
+- While the film is paused or the app is in the background, it starts again with
+  **Play**, or when the viewer goes to another place.
+- A second failure within 10 s of that place shows the device page. A failure at
+  another place gets its own restart.
+- A download that is damaged at that place goes on as a download that can't be
+  played.
+- [Live](#live) reconnects instead.
+
+A decoder that fails before the picture has moved is a matter of the source, as
+in [SRC-BEST-MATCH-001](source-best-match.md#fallback).
+
 ## Live
 
 A live channel has no place to lose, and enough media without a picture is often
 a broken feed (no keyframes, a wrong video). That is what backup sources are
 for. After 30 s without a picture:
 
-- **The player doesn't answer, or gives up by itself:** the device. The channel
-  reconnects to the same source and never moves to a backup source.
+- **The player doesn't answer, gives up by itself, or
+  [its decoder fails](#the-decoder-fails):** the device. The channel reconnects to
+  the same source and never moves to a backup source.
 - **Enough media and no picture:** it reconnects to the same source once. Still
   no picture: it goes on to the next backup source, like after any other failure.
 
@@ -86,7 +107,7 @@ the reason:
 | Reason | Headline | Text | First action |
 |---|---|---|---|
 | Too little media | **This source stopped working** | unchanged | unchanged |
-| Enough media and no picture, or the player didn't answer or gave up by itself | **This device couldn't show the video** | **The picture took too long on this device. Try again, or choose a source in lower quality.** | **Try again** |
+| Enough media and no picture, the player didn't answer or gave up by itself, or [its decoder failed](#the-decoder-fails) twice at one place | **This device couldn't show the video** | **This device had trouble playing the video. Try again, or choose a source in lower quality.** | **Try again** |
 | A download that can't be played | **This download stopped working** | **The file on this device didn't play. Try again, or choose another source.** | **Try again** |
 
 With a position above 0 the text ends **to continue from [time].** **Choose
@@ -99,8 +120,8 @@ A slow device never moves the viewer to another source by itself: the next one
 would likely end the same way, and a download is already on the device. This
 holds for an automatic start and a download with a connection. [Live](#live)
 goes to a backup source only when enough media brings no picture twice. A format
-the device can't decode is a matter of the source and still moves on as in
-[SRC-BEST-MATCH-001](source-best-match.md#fallback).
+the device can't decode from the start is a matter of the source and still moves
+on as in [SRC-BEST-MATCH-001](source-best-match.md#fallback).
 
 The first reason stays. Nothing the player reports after the page is up changes
 it, starts another source or turns a download into a stream. **Try again** begins
@@ -113,8 +134,8 @@ with the notice **This download could not play. Trying the next best source…**
 
 The failure report says which case it was: no media, media too slow, media but
 no decoded frame, decoded frames without the position moving, a player that
-didn't answer, or one that gave up by itself. It adds the number of decoded
-frames, and no title or address.
+didn't answer, one that gave up by itself, or a decoder that failed. It adds the
+number of decoded frames, and no title or address.
 
 ## Acceptance
 
@@ -143,3 +164,12 @@ frames, and no title or address.
 13. A live channel with backup sources that delivers enough and shows no picture:
     it reconnects to the same source once, through the server if the direct way
     shows nothing. Still no picture: the next backup source starts.
+14. A decoder that fails once in the middle of a stream or a whole download: it
+    plays on from the same place, with no page, no message and no other source.
+15. The same decoder fails again at that place: the device page with **Try again**
+    focused, on **Best match** and with a download and a connection too. A failure
+    10 minutes later restarts once more.
+16. A paused film whose decoder is taken away in the background: it is still
+    paused on return, and **Play** goes on at the same place.
+17. A decoder that fails before the picture has moved: **This device can't decode
+    this stream**, as before.
