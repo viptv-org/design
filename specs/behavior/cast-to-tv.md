@@ -317,9 +317,9 @@ does whichever is available.
   the page shows them while the TV plays, the line adds **These subtitles can’t
   show on the TV**, and their rows in the track panel are disabled as for
   Direct AirPlay. There is no conversion.
-- **Paused past the engine session:** resuming after a pause longer than the
-  gateway's idle session reopens the lease at the kept position in the same
-  element.
+- **Paused past the lease:** the page doesn't renew the lease while it is hidden
+  and paused, so it ends. Resuming then opens a new one at the kept position in
+  the same element.
 - **iPhone:** where the browser plays through ManagedMediaSource, WebKit
   reports no target, so the button stays hidden. The iPhone app has AirPlay.
 
