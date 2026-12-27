@@ -35,7 +35,8 @@ same with and without an account.
    the end is refused.
 2. **Mark unwatched** doesn't bring back the place the title had before it was
    watched. Only a change that was not saved does that.
-3. The corrected title is the newest in History.
+3. The corrected title is the newest in History. Its row keeps its place while
+   History is open and stands first the next time the page is read.
 4. A series stands in Continue Watching at the furthest episode played or
    marked. Correcting an earlier episode doesn't move it, unless that episode is
    left with a place to resume.
