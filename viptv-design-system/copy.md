@@ -686,13 +686,14 @@ The label is the visible status and is also included in the add-on row's accessi
 ## Casting — proposed ([PLAY-CAST-001](../specs/behavior/cast-to-tv.md))
 
 - Cast button accessible names: **Cast** · **Connecting to [device]** · **Casting to [device]**. iOS: the system **AirPlay** name.
+- Web player AirPlay button accessible name: **AirPlay**. Failure notice: **Couldn't play on the TV. Playing here.**
 - Picker: the system's own words (**Cast to**, **Stop casting**).
 - Mini controller and expanded controller: **Casting to [device]** (AirPlay: **Playing on [device]**) · **Preparing on TV** · **Channel up** · **Channel down** · **Stop** · **Channels** · **Play here** · **Audio & subtitles** · **Streams** · **Volume** · **Mute or unmute**. The Live row of the channel playing on the TV: **On TV**.
 - Disconnected: **Disconnected from [device]** · **Play here** · **Reconnect**. Another sender: **[Device] is playing from another device** (toast).
 - Profile mismatch: **[Device] is playing for [profile]** · **Take over** · **Leave**.
 - Failures: **[Channel] didn't start on [device].** · **Try again** · **Next channel**. **This source can't play on [device].** · **Choose another source** · **Play here**.
 - Track panel while casting: **Not available while casting** under an image subtitle track.
-- Direct AirPlay from the phone's player: **Playing on [device]** (**Playing on TV** without a name), with **These subtitles can’t show on the TV** while a provider subtitle is selected. Track panel: **Not available on the TV** under a provider subtitle, and **Subtitle styles don’t apply on the TV.** under the inline settings.
+- Direct AirPlay from the phone's player and AirPlay from the web player: **Playing on [device]** (**Playing on TV** without a name), with **These subtitles can’t show on the TV** while a provider subtitle is selected. Track panel: **Not available on the TV** under a provider subtitle, and **Subtitle styles don’t apply on the TV.** under the inline settings.
 - Receiver (TV): **Ready to cast from [device]** · **[Profile] · Cast from [device]**.
 - VIPTV to VIPTV (later): picker group **VIPTV apps** · **[TV] can't use [profile]** · TV notification **[Profile] wants to play [title]** with **Open**.
 

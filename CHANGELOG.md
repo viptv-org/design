@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — AirPlay from the web player
+
+[cast-to-tv.md § Web player AirPlay](specs/behavior/cast-to-tv.md#web-player-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): where WebKit offers its playback target picker, the web player's existing cast slot shows an **AirPlay** button while a target is available, with the accent on an accent disc while a TV plays. One video element stays while AirPlay is active across seeks, the next episode and another source, and playback returns to the page at the TV's position; a failed start or early drop shows **Couldn't play on the TV. Playing here.** While the TV plays the page shows **Playing on TV** on a plain background, with the note for provider subtitles, as the iPhone does. A gateway playlist subtitle goes to the TV, and a pause past the lease reopens at the kept position. Refs [app#1686](https://github.com/viptv-org/app/issues/1686).
+
 ## 2026-12-27 — In the download picker, Best match marks a source that can be saved
 
 [downloads.md § Download-mode source list](specs/behavior/downloads.md#download-mode-source-list) and [source-drawer.md](specs/behavior/source-drawer.md#download-mode-and-downloaded-sources) (proposed): a row that can't be saved never carries **Best match**. The mark is on the first row in ranking order that can be saved and passes the hard filters, or on none. The play picker is unchanged. Refs [design#484](https://github.com/viptv-org/design/issues/484), [app#2396](https://github.com/viptv-org/app/issues/2396).
