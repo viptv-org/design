@@ -156,7 +156,8 @@ the network, and never takes space while none is.
 |---|---|
 | Home, Live, My List headers (phone, tablet) | First of the header's round buttons, before the Watch on TV remote button and the avatar; same 44 round surface-1 disc, 20 glyph |
 | Details hero (phone, tablet, web) | Header top end |
-| Player (phone, tablet) | Top bar end, before the overflow; also in the web player's right group, before Fullscreen |
+| Player (phone, tablet) | Top bar end, before the overflow |
+| Web player | Right group, before picture in picture; below 1000 wide in the first row, also before picture in picture |
 | Web app title bar | The existing cast slot, left of the avatar |
 
 Its accessible name is **Cast**, **Connecting to [device]** and **Casting to
