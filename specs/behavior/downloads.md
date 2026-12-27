@@ -135,6 +135,13 @@ dimmed, disabled and show their reason:
 | HLS, M3U8, DASH or MPD delivery | `Needs the server to convert it, so it can't be saved to this device.` |
 | The same without an account | `Only streams, so it can't be saved to this device.` |
 
+A blocked row never carries the **Best match** mark in this list. When the best
+match is blocked, the mark is on the first row in ranking order that can be
+saved and passes the
+[hard filters](source-best-match.md#hard-filters-autoplay-and-grouping), also
+when that row is under **All sources**; with no such row there is no mark. The
+groups stay as ranked, and a filter does not move the mark.
+
 In both play and download mode, a completed download's source is pinned first
 under the **DOWNLOADED** group header (displayed uppercase as a group label),
 keeping its **Best match** flag when it has one. Its row carries the

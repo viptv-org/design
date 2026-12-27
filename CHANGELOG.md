@@ -1,5 +1,9 @@
 # Design changes
 
+## 2026-12-27 — In the download picker, Best match marks a source that can be saved
+
+[downloads.md § Download-mode source list](specs/behavior/downloads.md#download-mode-source-list) and [source-drawer.md](specs/behavior/source-drawer.md#download-mode-and-downloaded-sources) (proposed): a row that can't be saved never carries **Best match**. The mark is on the first row in ranking order that can be saved and passes the hard filters, or on none. The play picker is unchanged. Refs [design#484](https://github.com/viptv-org/design/issues/484), [app#2396](https://github.com/viptv-org/app/issues/2396).
+
 ## 2026-12-27 — A title can be marked and its place set without an account
 
 [WATCH-CORRECT-001](specs/behavior/correct-a-place.md) and [copy.md § History](viptv-design-system/copy.md#history) (proposed): **Mark watched**, **Mark unwatched** and **Resume at…** do the same with and without an account, and History no longer says that corrections need a server. The spec says what each one does to the place, History and Continue Watching. In both modes a title removed from Continue Watching stays removed when it is marked, until it is played again or a new episode comes out. Refs [design#482](https://github.com/viptv-org/design/issues/482), [app#2365](https://github.com/viptv-org/app/issues/2365).
