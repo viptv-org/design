@@ -4,6 +4,14 @@ Each section gives the rules first, then sizes per platform, then the states tha
 
 Platform keys: **P** = phone, **D** = desktop app and web, **T** = TV.
 
+**Native Android TV and Fire TV (proposed).** For buttons, pills, segmented
+controls, filters and action rows that turn off-white on focus, the fill
+and contrasting ink show focus. Omit the additional focus ring in the TV
+rules below. Keep the same shape, size, selection marks and pressed state.
+Cards and controls that rely on an outline keep it. The
+[seek thumb](../specs/behavior/player-playback-controls.md#native-tv-seek-bar--play-tv-seek-001)
+shows focus on the timeline.
+
 ---
 
 ## 1. Buttons
