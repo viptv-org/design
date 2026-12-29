@@ -92,7 +92,38 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Progress:** P/D 4 px (3 px on small tiles), T 6 px. The track is white at 0.22 and the fill is accent. The player timeline's track is white at 0.16 with the buffered range at white 0.32, so the played fill stays distinct with every accent, Silver included.
 - **Accent swatches:** the Display page's **Accent colour** picker (ACCT-SPLIT-001 § Display). P/D: six round swatches in `accent.options` order, each a 44 target and keyboard focus stop, 8 apart; a swatch fills 40 of its target and the current one draws a white 2 ring at the target's edge with a 3 gap around a 34 fill. The current name sits at the end of the **Accent colour** label row in `text.secondary`. T keeps the row's inline swatches (44 × scale, 18 apart, the current one ringed white with a dark gap) and cycles on OK.
 - **Live dot:** 8 px, or 12 px on TV.
-- **Carousel dots:** the active dot is an 18 × 6 pill, the others are 6 × 6.
+- **Carousel dots:** the active dot is an 18 × 6 pill, the others are 6 × 6. Premiere uses thumbnails in their place.
+
+### Premiere on Home — HOME-PREMIERE-001
+
+**Proposed for TV, TV Web and wide desktop/web.** Keep phone and tablet
+presentations, Details and the focused shelf summary unchanged. Use the
+existing featured titles, order, timing and pause/return rules. Scope all
+images to the current profile and slide. No new catalog calls.
+
+On the 1920 × 1080 TV canvas, retain navigation and the first shelf. Place
+the backdrop toward the right, fading into the background at the left,
+top and bottom. Keep faces bright. Align copy at x 96. Fit the transparent
+logo to 680 × 172 above metadata, badges, rating and two lines of synopsis.
+Use the readable title fallback. At y 662 show a 76-high Play pill, My List
+pill with plus or check, and round info control. Grow copy upward for larger
+type. A press, long hold, Back, and Up/Down from the actions keep their
+existing destinations. Exactly one action shows focus.
+
+Show up to five landscape previews at the lower right, ending at x 1824.
+Inactive tiles are about 148 × 84 with 14 gaps. The active tile is about
+164 × 92 with a progress line at the bottom. These indicators add no new
+D-pad stops. Omit them for a single feature. Main artwork takes priority.
+Keep preview decodes small and give missing art a fallback. Preserve title
+and controls on errors. Allow the text and preview row to reflow at smaller
+desktop sizes. Verify a long synopsis, wide and tall logos, absent art,
+busy/saved/retry states and navigation from the hero to a shelf and back.
+
+**Standalone carousels.** Double Feature pairs a large selection with a
+peek at the next card. The Lineup places a selected item beside a short
+vertical list. Filmstrip expands one selection among narrow poster panels.
+They are independent building blocks with their own navigation and host
+actions. No Home placement or hero selector is implied.
 - **Spinner:** 12 (P/D) or 18 (T). The track is `#45454B` and the arc is accent. The one exception is the pull-to-refresh indicator (§9, REFRESH-PULL-001).
 - **Buffering ring:** 48, centred over the video.
 - **Key hints:** D uses `kbd` keycaps. T uses a legend: bottom-right, keycaps with a 2 px 0.28 outline and radius 10, for example "OK Select · BACK Close".

@@ -226,6 +226,11 @@ repeats once per failed provider and never replaces the results that loaded.
 
 ## Home
 
+**Premiere (proposed).** On TV and wide Home, omit the eyebrow. Use
+**Play**, **My List** with plus or check and **More info** as the
+accessible name of the round info action. Keep the save action's accessible
+name, failure and pending states. Other layouts retain the following rules.
+
 Desktop and web draw the hero's eyebrow: **Featured**, and **Featured · [N] of
 [M]** while the carousel carries more than one slide. Phone, tablet and TV draw
 no eyebrow. The Continue Watching hover preview replaces the eyebrow with the
