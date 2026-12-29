@@ -5,6 +5,27 @@ Applies to phone, native desktop, Android TV and TV-web/Roku through their own
 immutable design pins. Existing reference boards remain extraction evidence;
 these scoped rules govern the changed states. No runtime/device parity is claimed.
 
+## Native TV seek bar — PLAY-TV-SEEK-001
+
+On Android TV and Fire TV, focus the thumb. The white thumb grows from 16
+to 32 on focus inside the same 44-unit target at 1920 × 1080. Never draw a
+border around the full track. Up returns to the action row. Down from an
+action returns to the bar. Preserve existing tap, hold, repeat, preview,
+commit and Back behavior. The live player has no seek bar.
+
+Use the [TV Web marker order](https://github.com/viptv-org/tv-web/blob/4705e93831c7e73d3de6c843ccef6b3bcc3fd885/src/tv-solid/remote/PlayerControlsView.tsx).
+On the 8-unit track, draw available intro, recap and credits ranges in
+their existing colours above buffering and played progress. Give each
+valid range at least 4 units of visible width, staying inside the track.
+Keep the actual timestamps for announcements and skip actions. Unknown
+length or missing ranges give no markers. Keep existing auto-skip settings.
+
+**Acceptance.** Move between a focused action and the bar. Only the
+current control shows focus. Scrub both ways, commit and cancel. Check a
+played recap, a buffered intro and short credits at the far edge. Markers
+stay visible after a skip and add no focus stops. Check a live channel
+and an item without range information. No new copy or assets.
+
 ## Subtitles & audio settings — SUB-SETTINGS-001
 
 Keep one page with three visibly separated groups in order:

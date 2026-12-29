@@ -1,5 +1,13 @@
 # Design changes
 
+## 2026-12-29 — One focus cue on native TV controls
+
+[Buttons](viptv-design-system/components.md) and
+[PLAY-TV-SEEK-001](specs/behavior/player-playback-controls.md#native-tv-seek-bar--play-tv-seek-001)
+(proposed) use the focused fill on actions and the thumb on the timeline.
+Intro, recap and credits remain visible across played time.
+Refs [app#2440](https://github.com/viptv-org/app/issues/2440).
+
 ## 2026-12-29 — Direct playback on native clients
 
 [PLAY-NATIVE-001](specs/behavior/player-playback-controls.md#native-direct-play--play-native-001)
