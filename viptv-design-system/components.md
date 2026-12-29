@@ -324,6 +324,15 @@ commit and Back keep their transport behavior. No frame decoding, new
 focus stops or changes to live TV. Check both directions, edges, hour-long
 titles, unknown duration, seek cancellation and a rapid track change.
 
+**TV Web control row for review.** In Tv3PlayerControls use a single
+light pill for the focused action. Keep Play or Pause, Episodes, Audio
+& subtitles, Source and Fit or Fill in a compact icon group at the left.
+Reveal the focused name in place. Keep Next episode and Skip intro or
+Skip recap labelled on the right while offered. Preserve available
+actions, order, 700 ms hold behavior, Up and Down restoration, edges
+and Back. No focus outline around the pill. Allow reduced motion.
+Check the full row, film and live layouts and a disappearing skip.
+
 ### Catalog collections — TV-COLLECTIONS-001
 
 **Proposed for TV Web and wide app layouts.** Use Double Feature for
