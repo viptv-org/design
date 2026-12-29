@@ -1,5 +1,12 @@
 # Design changes
 
+## 2026-12-29 — Direct playback on native clients
+
+[PLAY-NATIVE-001](specs/behavior/player-playback-controls.md#native-direct-play--play-native-001)
+(proposed) keeps playback, source changes and recovery on the viewing device
+for native Android TV, phones, tablets and desktop. Only App Web and TV Web
+may use gateway playback. Refs [design#493](https://github.com/viptv-org/design/issues/493).
+
 ## 2026-12-27 — AirPlay from the web player
 
 [cast-to-tv.md § Web player AirPlay](specs/behavior/cast-to-tv.md#web-player-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): where WebKit offers its playback target picker, the web player's existing cast slot shows an **AirPlay** button while a target is available, with the accent on an accent disc while a TV plays. One video element stays while AirPlay is active across seeks, the next episode and another source, and playback returns to the page at the TV's position; a failed start or early drop shows **Couldn't play on the TV. Playing here.** While the TV plays the page shows **Playing on TV** on a plain background, with the note for provider subtitles, as the iPhone does. A gateway playlist subtitle goes to the TV, and a pause past the lease reopens at the kept position. Refs [app#1686](https://github.com/viptv-org/app/issues/1686).

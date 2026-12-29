@@ -97,6 +97,38 @@ retained. Close/×/scrim/Escape/Back restores the transport Episodes control and
 the prior playing state. After successful replacement, subsequent opening marks
 the new current episode and never leaks the old episode's progress.
 
+## Native direct play — PLAY-NATIVE-001
+
+**Proposed** for native Android TV (including Fire TV), Android phones and
+tablets, iOS and installed desktop. Only App Web and the
+[TV Web player and its hosts](source-best-match.md#verified-tv-delivery--tv-play-delivery-001)
+may use playback-gateway. The viewing client determines the rule. A browser
+on a laptop is App Web. Sending a title explicitly to a web receiver starts
+a separate receiver session.
+
+Play, Best match, Resume, Next, live channels, source changes and prepared
+starts use the original stream or an authorized on-device transport.
+The server still authorizes the viewer and resolves sources. Neither client
+nor server may request gateway capabilities, media inspection, conversion,
+outputs or viewer leases for native playback. Missing labels, incompatible
+tracks, a saved preference and an explicit gateway flag cannot change that
+rule. Never open a gateway URL returned by an older server. Release that
+lease and report an unsupported delivery.
+
+Check the available tracks locally. Keep seek, track selection and retries
+on-device. If playback fails, preserve the title position and pause intent.
+Use the existing failure controls and error for the observed cause. Retry
+the same source locally or choose another source. Back cancels and restores
+the originating control. Existing input, hold and repeat handling stays the
+same. A failed local attempt never initiates casting.
+
+**Acceptance.** On each native client, test a playable original, absent
+codec labels, unsupported audio, a failed start, a seek and a retry with a
+gateway both present and absent. Assert zero gateway requests in either
+case. Include legacy Android TV identity, a forced request, a failed native
+torrent and an unexpected gateway reply. Verify permitted web playback
+separately. No new artwork, copy or controls.
+
 ## Local desktop and same-source recovery — PLAY-RECOVERY-001
 
 Native desktop ordinary Play stays on-device: original input → qualified local
