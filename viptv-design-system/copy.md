@@ -226,12 +226,18 @@ repeats once per failed provider and never replaces the results that loaded.
 
 ## Home
 
-**Premiere (proposed).** On TV and wide Home, omit the eyebrow. Use
+**Horizon and Full bleed (proposed).** On wide app and phone Home use
+**Play**, **My List** and a round **More info** action. Use **Up next**
+for the next desktop feature, and keep **Search movies and series** in the
+custom desktop title bar. Continue Watching shows **[N]m left** when
+available. Hero and card controls keep their existing accessible names.
+
+**Premiere (proposed).** On TV Home, omit the eyebrow. Use
 **Play**, **My List** with plus or check and **More info** as the
 accessible name of the round info action. Keep the save action's accessible
 name, failure and pending states. Other layouts retain the following rules.
 
-Desktop and web draw the hero's eyebrow: **Featured**, and **Featured · [N] of
+Narrow desktop and web layouts using the compact desktop hero draw the eyebrow: **Featured**, and **Featured · [N] of
 [M]** while the carousel carries more than one slide. Phone, tablet and TV draw
 no eyebrow. The Continue Watching hover preview replaces the eyebrow with the
 shelf's own heading — **Continue watching** when the snapshot sends none — and

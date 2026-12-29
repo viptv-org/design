@@ -1,5 +1,12 @@
 # Design changes
 
+## 2026-12-29 — Desktop and phone Home
+
+[HOME-HORIZON-001](viptv-design-system/components.md#horizon-and-full-bleed-on-home--home-horizon-001)
+proposes Horizon, Full bleed and Continue Watching progress cards.
+Desktop search belongs in the custom title bar.
+Refs [design#499](https://github.com/viptv-org/design/issues/499).
+
 ## 2026-12-29 — TV Web player and catalog collections
 
 [PLAY-WEB-LOGO-001](viptv-design-system/components.md#tv-web-playback-identity-and-seeking--play-web-logo-001)
