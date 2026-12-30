@@ -147,6 +147,106 @@ Render: `a-grid-tv-banner-with-guide.png`.
   fourth digit; a number with no channel reads **No channel [n]** and tunes
   nothing. Back clears it.
 
+## Android TV fullscreen favourite — LIVE-TV-FAVOURITE-001
+
+**Baseline** (app `2e50108d9dd52997f16a89e2529d37af9637b538`,
+`features/player/PlayerRoute.kt`, `TvPlayerScreen.kt`, `TvPlayerControls.kt`):
+fullscreen Live controls show **Audio & subtitles**, then **Source** (with its
+quality suffix when known) if the source action is available. Horizontal focus
+walks the visible row. The Live guide owns a separate favourite action on its
+selected channel.
+
+**Proposed.** Save or remove the channel you're watching without leaving
+fullscreen Android TV playback.
+
+- **Placement.** Put one icon-only star directly to the right of **Source** in
+  the same row. With no **Source**, it follows **Audio & subtitles** (or the
+  last remaining control). It needs neither a source switcher nor guide data.
+  Reuse the [TV player glass action and star geometry](../../viptv-design-system/components.md#10-player-controls).
+- **Target.** Read and write the guide's favourite for the active profile and
+  the channel whose stream has presented. A guide highlight, surf banner,
+  submitted channel number or source request is not proof of playback. If a
+  candidate is pending or fails but the previous channel still plays, the star
+  can only act on the previous channel, and only while the fullscreen chrome
+  identifies that channel. Omit the star when there is no such channel, on
+  initial opening or a playback failure screen, and while favourite state is
+  unknown or unavailable. A replacement gets its own star state once it
+  presents. Changing sources for the same channel does not change the favourite.
+  The star does not appear in on-demand playback, the guide preview, the surf
+  banner, or any other platform's player.
+- **Focus and input.** Opening the controls still lands on **Audio & subtitles**.
+  Right and Left walk the visible row in both directions and stop at its ends;
+  Down from the star returns to **Audio & subtitles**, as from **Source**.
+  Up does not start surfing while the row is open and gains no new destination.
+  Standard OK/Enter or a click on the star shows the pressed state and toggles
+  once on release. A cancelled press does nothing; holding or repeating the
+  key does not toggle again or open a menu. If the channel changes or stops
+  being eligible between press and release, that press does nothing. Keep the
+  same focus target on activation, while saving and on completion or rollback.
+  If the star disappears while focused and the row stays open, move focus to
+  **Source** if present, otherwise to **Audio & subtitles** or the last visible
+  control. The row still hides after 5 s of idle during normal playback or on
+  Back. Back with the row hidden, or Guide directly, opens the Live guide.
+  Dismissing the audio or source panel returns to its own opener; the next
+  time the row opens after leaving the guide, focus starts on Audio.
+- **Feedback.** Change the star's fill and on/off state on activation before
+  the write returns. Expose one accessible toggle with its state and the
+  localized action name from [Copy § Live](../../viptv-design-system/copy.md#live).
+  Keep the star visible and announce **Saving…** as status. The fullscreen
+  player and guide share the optimistic value and pending write by profile and
+  channel: both reflect the change immediately and ignore another activation
+  for that target until the write settles. On failure, restore the known-good
+  state and use the existing non-modal player notice for the reason, announced
+  without moving focus. Even a refusal uses the player's 4 s notice so the
+  message does not stay over the video; the guide keeps its existing failure
+  treatment. For a retryable failure, a new press on the same star retries;
+  do not add a Retry stop or retry automatically. A late result belongs to
+  the original profile and channel, not a new tune; do not put its notice
+  over a different channel. No pause, retune, overlay dismissal or success toast.
+
+### Fullscreen favourite acceptance
+
+Use synthetic Live channels A and B and a synthetic film or episode.
+
+- **LIVE-TV-FAVOURITE-001a — Entry and geometry.** Open the fullscreen controls
+  while A plays. At 1920 × 1080 and 1280 × 720, the star is in the same row,
+  directly after Source and clear of clipping. Audio still takes entry focus;
+  Right reaches Source then star, Right stops there, and Left reverses the
+  path. With Source hidden in the fixture, Right from Audio reaches star in
+  one step and Left returns to Audio. Back closes the row, then opens the
+  guide. Guide opens it directly. Close the Audio and Source panels and check
+  focus returns to the respective opener, not the star.
+- **LIVE-TV-FAVOURITE-001b — Add, remove and return.** With A unsaved, one OK
+  fills the star immediately; its name becomes **Remove favourite channel**
+  and its state becomes on. Hold OK, repeat during a delayed write and release
+  a cancelled press; none sends an extra mutation. A separate press after
+  completion removes A and restores the outline, off state and **Favourite
+  channel** name. Playback, row bounds and focus stay put. Open the guide
+  before a delayed add or remove settles: its star and **Favourites** filter
+  already use the new value, and a guide press cannot send a second write.
+  Check both surfaces again after settlement. Change A in the guide and reopen
+  the player to check the reverse direction.
+- **LIVE-TV-FAVOURITE-001c — Save failure.** Refuse or time out a write for A.
+  The star rolls back, focus and playback stay put, the existing reason is
+  announced, and nothing retries on its own. After a timeout, a fresh OK on
+  the same star can succeed. Verify both add and remove failure, including
+  rollback in the guide when it opened before the failure. A late failure for
+  A does not draw a notice or change B's star after tuning B.
+- **LIVE-TV-FAVOURITE-001d — Source and channel changes.** While A plays,
+  highlight B in the guide, then exercise a pending surf/number tune and a
+  failed tune to B. No activation can write B until its stream presents. If
+  the active controls still identify A, only A can change. A press started
+  on A and released after B takes over changes neither. Once B presents, its
+  own saved state is shown. A same-channel Source change preserves that state.
+- **LIVE-TV-FAVOURITE-001e — Unavailable.** No star or hidden focus stop before
+  any Live stream presents, on a playback failure screen, while favourites
+  cannot be read, or in a film or episode. If eligibility is lost while the
+  star is focused and the row remains, focus lands on the last visible control.
+
+**Unverified:** Android TV layout, D-pad and screen-reader behaviour require
+implementation evidence. The control-row geometry is specified at reference
+scale; it is not a measured app render.
+
 ## Phone grid guide
 
 Phone Live is the web/desktop Live page laid out for a phone (owner,
