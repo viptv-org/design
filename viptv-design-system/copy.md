@@ -226,7 +226,18 @@ repeats once per failed provider and never replaces the results that loaded.
 
 ## Home
 
-Desktop and web draw the hero's eyebrow: **Featured**, and **Featured · [N] of
+**Horizon and Full bleed (proposed).** On wide app and phone Home use
+**Play**, **My List** and a round **More info** action. Use **Up next**
+for the next desktop feature, and keep **Search movies and series** in the
+custom desktop title bar. Continue Watching shows **[N]m left** when
+available. Hero and card controls keep their existing accessible names.
+
+**Premiere (proposed).** On TV Home, omit the eyebrow. Use
+**Play**, **My List** with plus or check and **More info** as the
+accessible name of the round info action. Keep the save action's accessible
+name, failure and pending states. Other layouts retain the following rules.
+
+Narrow desktop and web layouts using the compact desktop hero draw the eyebrow: **Featured**, and **Featured · [N] of
 [M]** while the carousel carries more than one slide. Phone, tablet and TV draw
 no eyebrow. The Continue Watching hover preview replaces the eyebrow with the
 shelf's own heading — **Continue watching** when the snapshot sends none — and
@@ -339,6 +350,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Still loading, slower than usual. / This device needs a little longer. (player notice after 10 s of waiting, proposed, [PLAY-LONG-WAIT-001](../specs/behavior/long-wait.md))
 - Closed after 30 minutes paused / Closed after 30 minutes without activity (Home notice after an idle player closes: the first when it was paused, the second when it was buffering, before its first frame or on a failure; [PLAY-IDLE-CLOSE-001](../specs/behavior/idle-player-close.md))
 - Error-slate notice ([SRC-ERROR-SLATE-001](../specs/behavior/error-slate-detect.md)): **This source might not be working.** Then **[Add-on] handed back this video. Its settings may need a new key.** (no provider name: **This source's settings may need a new key.**) with **Configure source** and **Choose another source**.
+- **TV Web opening (proposed).** Keep the episode caption below the clearlogo. The artwork slot contains no episode text.
 - Preparing playback…
 - Player opening screen (proposed, [SRC-BEST-MATCH-001](../specs/behavior/source-best-match.md) and [components §9](components.md#9-feedback)): the muted title art fills left to right with real startup progress before the first frame and the status line under it names the stage. It reuses the existing lines — **Finding sources**, **Still checking sources**, **Opening [provider] [quality]…** — and never shows a percentage or a byte counter. On TV (app TV layout and tv-web), which has no visible close control, the line **Press Back to cancel** sits under the status line until the first frame; phone, desktop and web keep their visible close control and show no such line.
 - Loading more titles… / Loading more channels… / Loading more channels… [120] of [860]

@@ -1,5 +1,26 @@
 # Design changes
 
+## 2026-12-29 — Desktop and phone Home
+
+[HOME-HORIZON-001](viptv-design-system/components.md#horizon-and-full-bleed-on-home--home-horizon-001)
+proposes Horizon, Full bleed and Continue Watching progress cards.
+Desktop search belongs in the custom title bar.
+Refs [design#499](https://github.com/viptv-org/design/issues/499).
+
+## 2026-12-29 — TV Web player and catalog collections
+
+[PLAY-WEB-LOGO-001](viptv-design-system/components.md#tv-web-playback-identity-and-seeking--play-web-logo-001)
+and [TV-COLLECTIONS-001](viptv-design-system/components.md#catalog-collections--tv-collections-001)
+cover TV Web opening artwork, a seek preview for review and three catalog placements.
+Refs [design#498](https://github.com/viptv-org/design/issues/498).
+
+## 2026-12-29 — Premiere on TV and wide Home
+
+[HOME-PREMIERE-001](viptv-design-system/components.md#premiere-on-home--home-premiere-001)
+(proposed) gives the featured art more room, keeps one focused action and
+shows slide progress in a row of previews. Double Feature, The Lineup and
+Filmstrip are independent carousels. Refs [design#497](https://github.com/viptv-org/design/issues/497).
+
 ## 2026-12-29 — One focus cue on native TV controls
 
 [Buttons](viptv-design-system/components.md) and

@@ -92,7 +92,71 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Progress:** P/D 4 px (3 px on small tiles), T 6 px. The track is white at 0.22 and the fill is accent. The player timeline's track is white at 0.16 with the buffered range at white 0.32, so the played fill stays distinct with every accent, Silver included.
 - **Accent swatches:** the Display page's **Accent colour** picker (ACCT-SPLIT-001 § Display). P/D: six round swatches in `accent.options` order, each a 44 target and keyboard focus stop, 8 apart; a swatch fills 40 of its target and the current one draws a white 2 ring at the target's edge with a 3 gap around a 34 fill. The current name sits at the end of the **Accent colour** label row in `text.secondary`. T keeps the row's inline swatches (44 × scale, 18 apart, the current one ringed white with a dark gap) and cycles on OK.
 - **Live dot:** 8 px, or 12 px on TV.
-- **Carousel dots:** the active dot is an 18 × 6 pill, the others are 6 × 6.
+- **Carousel dots:** the active dot is an 18 × 6 pill, the others are 6 × 6. Premiere uses thumbnails in their place.
+
+### Premiere on Home — HOME-PREMIERE-001
+
+**Proposed for TV and TV Web.** Keep tablet, Details and the focused
+shelf summary unchanged. For phones and wide app layouts see HOME-HORIZON-001. Use the
+existing featured titles, order, timing and pause/return rules. Scope all
+images to the current profile and slide. No new catalog calls.
+
+On the 1920 × 1080 TV canvas, retain navigation and the first shelf. Place
+the backdrop toward the right, fading into the background at the left,
+top and bottom. Keep faces bright. Align copy at x 96. Fit the transparent
+logo to 680 × 172 above metadata, badges, rating and two lines of synopsis.
+Use the readable title fallback. At y 662 show a 76-high Play pill, My List
+pill with plus or check, and round info control. Grow copy upward for larger
+type. A press, long hold, Back, and Up/Down from the actions keep their
+existing destinations. Exactly one action shows focus.
+
+Show up to five landscape previews at the lower right, ending at x 1824.
+Inactive tiles are about 148 × 84 with 14 gaps. The active tile is about
+164 × 92 with a progress line at the bottom. These indicators add no new
+D-pad stops. Omit them for a single feature. Main artwork takes priority.
+Keep preview decodes small and give missing art a fallback. Preserve title
+and controls on errors. Verify a long synopsis, wide and tall logos, absent art,
+busy/saved/retry states and navigation from the hero to a shelf and back.
+
+**Standalone carousels.** Double Feature pairs a large selection with a
+peek at the next card. The Lineup places a selected item beside a short
+vertical list. Filmstrip expands one selection among narrow poster panels.
+They are independent building blocks with their own navigation and host
+actions. No Home placement or hero selector is implied.
+
+### Horizon and Full bleed on Home — HOME-HORIZON-001
+
+**Proposed for the shared app.** Keep the featured order, profile,
+rotation clock and pause rules. Use the current title artwork, logo,
+metadata, rating preference, description and badges. A title without a
+logo uses readable text. Failed background art keeps the summary and
+actions. Respect reduced motion, text scaling and a single focus cue.
+
+- **D1 Horizon** fills the width of the desktop content pane with a
+  right-aligned landscape image, left and lower fades and a left column
+  of copy. Keep **Play**, **My List**, then a round **More info**.
+  At the lower right, **Up next** previews just the next feature with
+  a small landscape still and title. A click or keyboard activation selects
+  the title without starting playback. Show the current position, a
+  segmented indicator and total. Keep the controls clear of the preview
+  at smaller widths. Defer the thumbnail until the main image settles.
+- **M1 Full bleed** runs edge to edge under the existing phone header.
+  Keep the logo, metadata and synopsis left-aligned, followed by the same
+  three actions and a centred page indicator. Swiping horizontally moves
+  one feature. Vertical scrolling still moves the page. Allow text to
+  grow. Both heroes let the viewer open the full synopsis in Details.
+- **R1 Progress cards** apply to Continue Watching on those two surfaces.
+  Each 16:9 still carries actual resumable progress at the lower edge
+  and a time-left label when duration and progress are known. Keep
+  title, episode information and actions below. Preserve resume,
+  click, long press, context menu, retry, removal and focus restoration.
+  Never guess a time for unknown or completed progress.
+
+Omit paging for one feature. Check the last-to-first transition, a saved
+title, a failed image, tapping More info then Back, a wide logo, a long
+synopsis and a title without duration. Search stays in the navigation
+owned by the host. No hero duplicates search or profile controls.
+
 - **Spinner:** 12 (P/D) or 18 (T). The track is `#45454B` and the arc is accent. The one exception is the pull-to-refresh indicator (§9, REFRESH-PULL-001).
 - **Buffering ring:** 48, centred over the video.
 - **Key hints:** D uses `kbd` keycaps. T uses a legend: bottom-right, keycaps with a 2 px 0.28 outline and radius 10, for example "OK Select · BACK Close".
@@ -181,7 +245,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Phone headers:** a wordmark + avatar (Home), a screen title, back + sub-page title, or a glass back button over art.
 - **Phone browse header (Home, Movies, Series, Anime, Discover):** a 44 dp wordmark/avatar row. On the pill scopes (Home, Movies, Series, Anime) the All / Movies / Series / Anime pills sit directly beneath it at the same spot on every scope. The page title sits 8 dp below the pills (a Discover page with no pills sits the title below the wordmark instead). The wordmark row and the pills stay pinned while the page scrolls; the page title collapses — its height shrinks and it fades, about 200 ms — as soon as the list scrolls, and returns at the top with no jump. Home has no separate title (the wordmark names it).
 - **Back control (P, tablet, D and web):** a page or sub-page back is always the `Lucide.ChevronLeft` icon, plus an optional label, in a fixed top-left header slot — never a bare text "Back" button. P and tablet: 24 icon in a 44×44 hit target. D and web: 20 icon in a 44-tall hit target, with a 14/600 label when one is shown. The chevron glyph's left edge aligns with the page content edge (P/tablet 16 dp gutter); the hit target extends outward so the glyph never sits inset. The same control, size and slot appear on a page and on every page it opens.
-- **Desktop title bar (Tauri):** 40 tall + hairline. It holds the wordmark, Back / Forward, a centred 460 search, and window controls. It is hidden in the fullscreen player. It has a pairing variant for sign-in (no search).
+- **Desktop title bar:** 48 dp high with Back and Forward, the wordmark where space permits, centred search (36% of window width up to 460 dp, 32 dp high) and native window actions. Below 720 dp, use the centred Search button. Sign-in and profile setup use a simple 40 dp bar. Keep the existing platform drag regions and hide the bar in the fullscreen player.
 - **Rail (D):** 84 wide. Items are 64 × 58 with radius 14: Home, Discover, Live, My List (web adds Search). The bottom holds Settings and the avatar. The current item has a surface-2 fill. No rail, on tablet or desktop, has a Downloads item.
 - **Profile menu (DOWNLOADS-001):** the avatar on phone headers, the tablet and desktop rails and the web title bar opens one anchored popover menu (§8): the profile header (avatar, **Watching as**, name), a divider, then **Downloads** (`Lucide.Download`, only where the platform has downloads), **Switch profile** and **Settings**. It opens below a header avatar and beside a rail avatar, bottom-aligned. The trigger is named **Profile menu**. Layouts, rows and dismissal are in [downloads.md](../specs/behavior/downloads.md#profile-menu).
 - **TV top bar:** a 132 × scale band across the top over a vertical scrim (ground at 0.94, 0.82 at 72 %, then clear). The wordmark sits at 96, 44 × scale; from x 300 × scale one row 56 × scale tall with 8 × scale gaps holds **Search** (a 30 search glyph, a 10 × scale gap, then the label), then the text items **Home**, **Movies**, **Series**, **Anime** (only where anime is available), **Live**, **Calendar**, **My List**; the profile item sits 96 × scale from the right: a round 48 avatar (a 30 user glyph without a profile), a 10 × scale gap, then the profile name, one line up to 240 × scale that reads in full while focused (**Profile** without a profile). Every item names itself in text; no item is an icon alone. Items are 26/32 with 18 × scale side padding, `text.body` at rest; the current item is bold `text.primary` with a 3 × scale underline, and the focused item gets a `raised` fill with radius 8 and the 3 px TV ring. Left/Right walk the row and stop at Search and the profile item; Up from the page lands on the current item, and Up from the bar reaches an outage banner's Retry. The profile item opens a menu with **Switch profile** and **Settings**. At large text, once the wordmark no longer clears the tab row it hides; the row starts at the 96 gutter, ends 16 before the profile item and scrolls horizontally only if it still overflows. A scrolling row fades out over 96 × scale at each edge it can still scroll towards, and the focused item always sits clear of the fade. At 1× and 1.3× text nothing changes.
@@ -272,6 +336,57 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 **Where the failure line sits.** The one line — alert icon, `copy.md`'s message and, where rule 5 offers it, **Retry** — sits beside the control that failed: under a hero's save control, on the title menu row that was pressed, under a profile's avatar, and under the card or row itself, which keeps it once the preview or menu that triggered the write has closed. A surface narrower than a menu row drops **Retry** under the message instead of squeezing both onto one line. On TV the failed control becomes a **Retry** pill in the Home and Details heroes, or keeps its own label after a refusal; a title card's failed change is said in the TV toast (REFUSED-WRITE-001 below), and a TV surface that keeps its own control on screen, such as the Details buttons, keeps the line in place and does not also toast. A card that left its list comes back with the line, scrolled into view. The TV full guide has no room in a channel's cell: the selected channel's line stands beside **Show preview**, and **Retry** in the channel's menu.
 
 ---
+
+### TV Web playback identity and seeking — PLAY-WEB-LOGO-001
+
+**Proposed for Tv3PlayerBuffer.** On TV Web the 800 × 220 loading area
+centred at (960, 420) always contains transparent artwork. Prefer the
+matching series logo for episodes and the movie logo for movies. The
+bundled transparent VIPTV mark covers pending, missing and failed art.
+Keep the episode caption below, the real startup stage, the progress
+fill and **Press Back to cancel**. A new item clears the old artwork.
+Sound-only retains the mark without loading copy. Keep source choice,
+cancel, retry, first frame and return focus as defined in §9.
+
+**Review only for Tv3PlayerScrub.** During a preview keep the played
+edge visible and place a single thumb at the destination. Above it show
+the target clock with a signed offset from the current position.
+Clamp the readout to the safe insets. Preserve intro, recap, credits,
+buffer ranges, elapsed and remaining time. Left, Right, repeat, release,
+commit and Back keep their transport behavior. No frame decoding, new
+focus stops or changes to live TV. Check both directions, edges, hour-long
+titles, unknown duration, seek cancellation and a rapid track change.
+
+**TV Web playback header.** For on-demand video the same transparent
+artwork identifies the series or movie above the player controls and
+during seeking. Fit the logo in a 440 × 108 slot at (96, 54) and put
+the episode caption below. Keep the delivery badge, live channel names
+and live status. If the artwork is unavailable, use the transparent
+VIPTV mark and retain the title in the smaller information line.
+
+**TV Web control row.** In Tv3PlayerControls use a single
+light pill for the focused action. Keep Play or Pause, Episodes, Audio
+& subtitles, Source and Fit or Fill in a compact icon group at the left.
+Reveal the focused name in place. Keep Next episode and Skip intro or
+Skip recap labelled on the right while offered. Preserve available
+actions, order, 700 ms hold behavior, Up and Down restoration, edges
+and Back. No focus outline around the pill. Allow reduced motion.
+Keep the button transitions on the browser compositor and respect
+reduced motion. If a rapid sequence competes with video, apply focus
+immediately until the sequence ends. Check the full row, film and live
+layouts and a disappearing skip.
+
+### Catalog collections — TV-COLLECTIONS-001
+
+**Proposed for TV Web and wide app layouts.** Use Double Feature for
+movies, The Lineup for series and Filmstrip for saved titles within
+catalog browsing. Preserve Home, hero rotation, profile scope, filters,
+item order, full grid access, Back and return focus. Skip empty or
+unavailable collections. Reuse the current page of cards, keep a bounded
+window, and retain the selected item while its replacement loads.
+Keep transitions brief, honour reduced motion and avoid offscreen images.
+Check empty lists, long titles, both edges, held keys and returning
+from details. Phone and tablet layouts stay as they are.
 
 ## 10. Player controls
 
