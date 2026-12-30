@@ -1,5 +1,12 @@
 # Design changes
 
+## 2026-12-30 — Favourite the channel from the Android TV player
+
+[LIVE-TV-FAVOURITE-001](specs/behavior/live-native-tv.md#android-tv-fullscreen-favourite--live-tv-favourite-001)
+(proposed) puts a star next to **Source** in fullscreen Live controls, or
+at the end of the row without **Source**. It updates the same favourite as
+the guide for the channel that is actually playing, without leaving playback.
+
 ## 2026-12-29 — Desktop and phone Home
 
 [HOME-HORIZON-001](viptv-design-system/components.md#horizon-and-full-bleed-on-home--home-horizon-001)
