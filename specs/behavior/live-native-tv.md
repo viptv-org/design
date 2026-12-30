@@ -104,13 +104,18 @@ rules below. Render reference: the browser Live page at 1920 × 1080.
   first row and focuses **Group**; on the panel it focuses **Group**; on the
   controls it focuses the Live tab; on the navigation it is unchanged.
 - **Focus:** Down from the Live tab lands on **Group**, never in the grid.
-  Left from **Group** reaches **Search channels**. Down from the controls
+  Left from **Group** reaches **Search channels** when the field is visible.
+  Down from **Search channels** returns to **Group**. Down from the chip row
   lands on **Watch**; Left/Right walk the panel's actions; Down from the
   panel enters the grid's first row. Up/Down move rows and keep the focused
   time; Left/Right move between blocks, scrolling the window; Left at the
-  current half hour focuses the channel cell, where OK tunes it. Up from the
-  first row and from the panel reaches **Group**, and Up from the controls
-  reaches the Live tab. Channel Up/Down page the rows.
+  current half hour focuses the channel cell, where OK tunes it.
+  Up from the first row and from the panel reaches **Group**. Channel Up/Down
+  page the rows.
+- **Live tab page, Up from the controls (proposed):** Up from **Group** focuses
+  **Search channels** when the field is visible, or the Live tab if it is hidden.
+  Up from **Search channels** or another filter chip focuses the Live tab.
+  This rule does not apply to the guide over playback.
 
 ## TV channel banner and surfing
 
@@ -233,8 +238,13 @@ guide](#tv-grid-guide), at phone size and for touch. Render references: 390 ×
   Live tab; Back again does what Back on the navigation does.
 - Down from the Live tab focuses **Group**; Down again focuses **Watch**;
   Down again enters the grid's first row.
-- Up from the first row focuses **Group**; Up again focuses the Live tab.
-  Left from **Group** focuses **Search channels**.
+- Up from either the first row's channel cell or a programme block focuses
+  **Group**, skipping the panel. Up from **Watch** focuses **Group**.
+- On the Live tab page with **Search channels** visible, Up from **Group**
+  focuses the field, and Up again focuses the Live tab. Left from **Group**
+  also focuses the field; Down from the field returns to **Group**.
+- On the Live tab page with the search field hidden and **Group** still
+  visible, Up from **Group** goes straight to the Live tab.
 - **Full guide** on the panel opens the focused channel's guide; **Watch**
   plays it full screen.
 - At 1920 × 1080 the TV Live page reads the same as the browser Live page:
