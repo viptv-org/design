@@ -17,12 +17,13 @@ From **Live › Organize**, place **Review missing channels** above **Curated
 Lineup Presets** on **Rebuild Lineup**. On TV put it above **Lineup Presets
 & Sensitivity** in **Mode & Lineup**. Keep the organizer's entry focus.
 
-Show the action only when this signed-in profile can use the organizer,
-the server advertises review and the active saved **Rebuilt lineup** is
-**US Combined**. A highlighted preset, a preview or **Combined sources**
-never qualifies on its own. Keep the old server's controls and requests
-unchanged. Review ignores sensitivity and preserve settings. Disable entry
-while the organizer is busy.
+Show the action only when the signed-in profile has
+[organizer access](integration-permissions.md#authority), the server
+advertises review and the active saved **Rebuilt lineup** is **US Combined**.
+Use the saved preset ID. Highlighting a preset, previewing it or selecting
+**Combined sources** never enables review. Keep preview and explicit rebuild
+available as usual. Review ignores sensitivity and preserve settings.
+Disable entry while the organizer is busy.
 
 ## Review
 
@@ -30,10 +31,12 @@ while the organizer is busy.
   number order, at most 463 groups and eight suggestions per group. A hidden
   channel, a failed stream or a missing programme leaves its number occupied.
   Never infer gaps from the filtered guide or preview.
-- Count missing numbers and numbers with suggestions. Show the latter
-  first. **Show all missing** includes the rest in place, still in number
-  order. Offer the chip only when both kinds exist. With no suggestions,
-  show every group with its reason. A complete lineup gets its own message.
+- Count missing numbers and numbers with suggestions. Initially list only
+  groups with suggestions. **Show all missing** includes the rest in number
+  order without another request. Keep focus on the chip. Offer it only when
+  both kinds exist. With no suggestions, show every group with its reason.
+  A complete lineup gets its own message. In both empty states omit the
+  instructions and Add.
 - Each group names the number, station and category. Each choice shows the
   original stream label after sanitizing, the configured source name, the
   server's match evidence and guide status. Show why the server withheld
@@ -43,45 +46,48 @@ while the organizer is busy.
   claims a confidence percentage, working playback or spoken language.
 - Start with no checks, even for a single suggestion. Activate a source
   to check it, another in that group to replace it, or the checked one to
-  clear it. Keep focus there. Update the count immediately. Scrolling,
-  resizing and toggling the chip preserve choices by number and source
-  identity. At 50, disable only new numbers. Replacing or clearing still
-  works. No bulk selection.
+  clear it. Keep focus there and the panel open. Update the Add count
+  immediately. Keep choices by number and source identity across scrolling,
+  resizing and filter changes. At 50, disable only new numbers. Replacing
+  or clearing still works. No bulk selection.
 
 ## Add and undo
 
-**Add** requires at least one choice. Send only those number and source
-pairs against the reviewed lineup. The server rechecks eligibility and
-vacancy and saves the whole set or none. No fallback to rebuild. Keep all
-existing channels, their numbers, source order, manual choices, guide pins,
-categories and favourites intact.
+Only pressing **Add** saves. Disable it at zero. Send only the chosen
+numbers and their exact source identities against the reviewed lineup.
+The server rechecks access, eligibility and vacancy and saves the whole
+set or none. Never fall back to rebuild. Keep all existing channels, their
+numbers, source order, manual choices, guide pins, categories and favourites
+intact.
 
 On success clear the checks, announce the count and refresh the review and
 Live directory. Keep the organizer open and the guide's filters intact.
 Show **Undo last addition** beside the result even if no gaps remain. It
 applies only to this session's latest successful addition for this profile
-and preset. Keep it on reopening the panel with no draft choices. A later
-save replaces it. The server must still recognize that exact batch and its
-unchanged additions. Undo removes only those additions, consumes the action
-and refreshes both views. It never restores a saved copy of the lineup or
+and preset. Keep it on reopening the panel. Hide it while new choices are
+checked. Clearing them brings it back. A later save replaces it.
+The server must still recognize that exact batch and its unchanged
+additions. Undo removes only those additions, consumes the action and
+refreshes both views. It never restores a saved copy of the lineup or
 exposes an older undo.
 
 ## Waiting and recovery
 
 | State | Response |
 |---|---|
-| Opening or refreshing | Show skeleton rows in place. A failed or invalid read offers **Try again** for the read alone. Keep any confirmed save result separate. |
+| Opening or refreshing | Show skeleton rows in place. A failed or invalid read offers **Try again** for the read alone. Keep any confirmed save result separate. Ignore a read that arrives after dismissal or a newer request. |
 | Adding or undoing | Show pending feedback on that button immediately. Lock changes and ignore duplicates until the request settles. Back can leave. A sent write may still finish. Report it in the same organizer without reopening the panel. |
 | Confirmed failure with no change | Keep choices and focus. Show the reason inline. A fresh press retries only a retryable action. |
-| Stale review, changed batch or uncertain outcome | Retire unsafe actions and clear the draft. Offer **Refresh** to read the current lineup. Never replay a write, silently substitute a source or claim success after a timeout. |
-| Unsupported or forbidden | Remove review data and actions, explain the refusal and allow return. Follow the existing sign-in flow on expiry. |
+| Stale review, changed batch or uncertain outcome | Clear the choices and withdraw Add and Undo. **Refresh** reads the current lineup and starts a fresh review. Never replay a write, silently substitute a source or claim success after a timeout. |
+| Unsupported or forbidden after entry | Remove review data and actions, explain the refusal and allow return. Follow the existing sign-in flow on expiry. |
 | Account, connection, profile or active lineup changes | Close review, discard the draft, results and undo, and ignore late replies. Recheck access before another review. |
 
 ## Input and return
 
 - Start on **Close**. Tab and Shift+Tab stay inside the panel in reading
   order. TV Up/Down walk Close, any result action, filter, list and footer
-  in order, stopping at the ends. Keep read-only groups reachable on TV.
+  in order, stopping at the ends. TV can focus read-only rows to scroll
+  and read their reasons. OK there does nothing.
   Right from a row jumps to enabled **Add**. Left from Add restores that
   row, scrolling it into view. Left from a row returns to the filter or
   Close. Other horizontal moves do nothing. Direction keys repeat at the
@@ -89,9 +95,10 @@ exposes an older undo.
 - Press shows feedback. Tap, click, OK, Enter and Space activate once on
   release on the same eligible target. A drag, cancelled press or changed
   target does nothing. No hold threshold or repeat action. Show a check
-  independently of focus. Announce the group, source, evidence, listing
-  and checked state as one choice. Announce counts, errors and results
-  without stealing focus. If the focused action disappears, focus Close.
+  independently of focus. Announce the group, both labels, evidence,
+  listing and checked state as one toggle. Announce counts, errors and
+  results without stealing focus. If the focused action disappears, focus
+  Close.
 - Close, scrim, sheet dismissal, system or browser Back and Escape dismiss
   only review and discard unsaved choices. Consume the key through release
   and ignore repeats. Restore the organizer's scroll and focus to the
@@ -107,13 +114,15 @@ Use synthetic data on each layout.
    highlight, preview, rebuild options and focus. No review action, focus
    stop or request on an older server, in local mode or without that active
    saved lineup and permission.
-2. **LIVE-LINEUP-REVIEW-02** — Give **214 · Harbour News** two sources with
-   different guide states, **215 · Orchard Sport** conflicting labels only
-   and **216 · Lantern** no matches. Check counts, filter, reasons and
-   original safe labels. Test zero suggestions and zero gaps separately.
+2. **LIVE-LINEUP-REVIEW-02** — For **214 · Harbour News** in **Local**, show
+   **Harbour News HD** from **Blue** and **HBR News** from **Green** with
+   different guide states and neither checked. With conflicts only for
+   **215 · Orchard Sport** and no matches for **216 · Lantern**, expect
+   **3 missing · 1 with suggestions**. Show all to read the two reasons.
+   Test zero suggestions and zero gaps separately.
 3. **LIVE-LINEUP-REVIEW-03** — With 463 gaps, scroll, choose, replace and
-   clear. At 50 choices verify the cap and TV shortcut. Hold OK through
-   a delayed save. Exactly one batch lands. A neighbouring occupied channel
+   clear. At 50 choices verify the cap and TV shortcut. Hold and release
+   OK, then repeat during a delayed save. Exactly one batch lands. An occupied channel
    keeps its favourite, guide pin and ordered sources. Add a second batch,
    reopen and undo it. The first batch stays.
 4. **LIVE-LINEUP-REVIEW-04** — Fail a read, retry, fill a chosen number

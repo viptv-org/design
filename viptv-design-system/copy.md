@@ -312,13 +312,13 @@ Proposed for [LIVE-LINEUP-REVIEW-001](../specs/behavior/live-lineup-review.md).
 | Match | **Exact name**, **Alternate name** or **Platform label** |
 | Guide | **Listing now** or **No current listing** |
 | Conflicts or no match | **Sources with conflicting labels are hidden.** or **No clear match.** |
-| Empty | **No channels are missing.** or **No suggestions for the missing channels.** |
+| Empty | **No channels are missing.** or **No suggestions available.** |
 | Add | **Add channels** at zero, **Add 1 channel** or **Add [n] channels**. At the limit, **You can add up to 50 channels at a time.** |
 | Saving and result | **Adding…** then **Added 1 channel.** or **Added [n] channels.** |
 | Undo | **Undo last addition**, **Undoing…** then **Removed 1 channel.** or **Removed [n] channels.** |
 | Read failure | **Could not load missing channels.** and **Try again** |
 | Write failure | **Could not add channels. Try again.** or **Could not undo the last addition. Try again.** |
-| Stale | **The lineup changed. Review it again.** or **The last addition changed and can’t be undone.** with **Refresh** |
+| Stale | **The lineup changed. Review it again.** or **This addition can’t be undone.** with **Refresh** |
 | Uncertain outcome | **Could not confirm the change. Refresh to check your lineup.** with **Refresh** |
 | Unavailable or refused | **Channel review is unavailable.** or **You don’t have permission to change this lineup.** |
 | Close action and accessible name | **Close** |
