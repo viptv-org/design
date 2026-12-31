@@ -297,6 +297,32 @@ Live preview (LIVE-PREVIEW-001): the preview frames the programme the guide pick
 - **Favourites with nothing to show:** **No favourite channels from [source].**, **No favourite channels from this source.** when the server named no source, or **Loading favourite channels…** while the first read is still open, with the **All channels** action.
 - **Channel search:** the field's placeholder and its accessible name are **Search channels**; the server matches channel names only. **Clear search** empties it and asks for the whole directory again, keeping the chosen source and group. A term that matches nothing draws **No channels match your search.** (the §Empty states row) with **Clear search** as its action, and the chip row stays on the page.
 
+### Review missing channels
+
+Proposed for [LIVE-LINEUP-REVIEW-001](../specs/behavior/live-lineup-review.md).
+
+| Place | Copy |
+|---|---|
+| Organizer action and panel title | **Review missing channels** |
+| Summary and filter | **[preset] · [n] missing · [m] with suggestions** and **Show all missing** |
+| Instructions | **Choose one source per channel. Select it again to clear it. Existing channels stay as they are.** |
+| Guide note | **A listing doesn’t confirm playback or audio language.** |
+| Group | **[number] · [station]** and **[category]** |
+| Source | **[stream label]**, **[source name]**, **[match] · [guide]** |
+| Match | **Exact name**, **Alternate name** or **Platform label** |
+| Guide | **Listing now** or **No current listing** |
+| Conflicts or no match | **Sources with conflicting labels are hidden.** or **No clear match.** |
+| Empty | **No channels are missing.** or **No suggestions available.** |
+| Add | **Add channels** at zero, **Add 1 channel** or **Add [n] channels**. At the limit, **You can add up to 50 channels at a time.** |
+| Saving and result | **Adding…** then **Added 1 channel.** or **Added [n] channels.** |
+| Undo | **Undo last addition**, **Undoing…** then **Removed 1 channel.** or **Removed [n] channels.** |
+| Read failure | **Could not load missing channels.** and **Try again** |
+| Write failure | **Could not add channels. Try again.** or **Could not undo the last addition. Try again.** |
+| Stale | **The lineup changed. Review it again.** or **This addition can’t be undone.** with **Refresh** |
+| Uncertain outcome | **Could not confirm the change. Refresh to check your lineup.** with **Refresh** |
+| Unavailable or refused | **Channel review is unavailable.** or **You don’t have permission to change this lineup.** |
+| Close action and accessible name | **Close** |
+
 ## Calendar
 
 - **Chip row:** **Type: All** (default), **Type: TV**, **Type: Anime** or **Type: Movies**; **Shows: Your shows** (default) or **Shows: All**; then the month bar: **‹**, the month and year in the device's locale (**October 2026**; French **octobre 2026**), **›** and **Today**. The arrows have no visible text, and assistive technology reads them as **Previous month** and **Next month**. They are disabled at the 12-month ends. One row filters first on tablet, desktop, web and TV. Phone pins the month bar above the filters and puts **Clear** with the filters. With the month grid, the arrows sit in the grid header around the month label, beside **All month**. A server without month support shows the week actions **Previous week**, **This week** and **Next week**, then the week's range (**Nov 6, 2026 – Nov 12, 2026**).

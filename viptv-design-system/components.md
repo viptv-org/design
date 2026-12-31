@@ -265,6 +265,26 @@ owned by the host. No hero duplicates search or profile controls.
 
 - **Motion:** on P, tablet and D a sheet rises its own height over 300 ms (`motion.panel`), a drawer travels its own width in from its edge over the same 300 ms, and a dialog or popover fades in from 0.98 scale over 200 ms (`motion.arrive`). Every exit takes 200 ms (`motion.leave`) with `motion.easing-exit`. The scrim fades with its container; the page behind it never moves. A pick applies in the frame it is made and focus is set at the start of an exit, so nothing waits on the motion. Durations, reduced motion and the per-container table are in [MOTION-001](../specs/behavior/motion.md#4-opening-and-closing-sheets-drawers-popovers-and-filter-chips).
 - A destructive action uses danger text on surface-3. Cancel stays neutral and gets default focus on D and T.
+- **Review missing channels** (proposed, [LIVE-LINEUP-REVIEW-001](../specs/behavior/live-lineup-review.md)).
+  Use one outline action in the Live TV Organizer, aligned to the preset
+  controls at the existing 16 dp phone, 40 dp wide or 96 × scale TV inset.
+  Open the §8 bottom sheet below 640 dp, the 460 right drawer on wider
+  layouts including tablet, or the 820 right panel on Android TV. Scale TV
+  dimensions by width / 1920. Keep the scrim, timing and reduced motion
+  of the container.
+  - Title and Close first (× on touch and pointer, labelled on TV).
+    Use one lazy vertical list for the preset and counts, instructions,
+    guide note, any result with Undo, the §2 toggle chip and the groups.
+    Keep Add below the list, clear of system bars. If a row cannot fit,
+    scroll the header and footer with the list. Keep focus in view.
+  - Inset 16 on phone, 24 in the drawer, the panel padding above on TV.
+    Separate groups by 16 (TV 24 × scale). Use the section heading for
+    number and station, meta for category. Each source uses the §5 choice
+    row layout, full width and at least 48 high (TV 80 × scale). Stack
+    stream label, source name and evidence with guide status. Use row and meta type,
+    a trailing check when selected and a meta line for any withheld sources.
+    Wrap text and grow rows. Keep the standard focus fill on TV and keyboard
+    ring on desktop and web. No new assets.
 - **Add-on details (proposed, [TRACK-CONSENT-001](../specs/behavior/tracking-addon-consent.md)):** uses the existing containers — P and tablet bottom sheet, D and web 460 dialog, TV **Manage [Addon]** right panel — with the add-on's track-consent status, control, native-overlap warning and kids note inside the **Watch activity** section. Close/Back/Escape/scrim dismisses and returns focus to the add-on row; a failed consent write keeps the details open with the inline error and **Try again**.
 - **Source drawer (proposed, SRC-DRAWER-001):** on desktop and web the source drawer is min(720, 55 % of the window) wide, never under 460 (a window under 640 gets the phone sheet). Other D drawers and the tablet source drawer stay 460. On web, a drawer opened from the Details dialog opens over it behind the 0.55 scrim, and closing it returns to the unchanged dialog. **Streams** in the player opens the picker over the player on every layout: playback keeps going behind the scrim, closing it returns to playback untouched, and a different pick replaces the stream in place. No layout shows a hint about how Play picks a source; TV keeps its status line only while add-ons answer or a stream opens. Geometry, focus, Escape, scrim, return paths, acceptance and the superseded `D3Sources`, `D3SourcesEmpty`, `D3SourcesTorrent`, `CmpDesk3`, `M3Sources`, `Tv3Sources` and `Tv3SourcesLoading` boards are in [source-drawer.md](../specs/behavior/source-drawer.md).
 - **TV Play source panel (proposed, [TV-PLAY-DELIVERY-001](../specs/behavior/source-best-match.md#verified-tv-delivery--tv-play-delivery-001)):** keep the shared TV client's existing 800 × 430 panel in the source picker, with three 752 × 64 rows, 12 between rows, and the footer below. Use the existing TV scale, source summary and focus fill. The delivery contract defines the initial focus and return to the source row.

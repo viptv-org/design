@@ -1,5 +1,12 @@
 # Design changes
 
+## Review missing channels in the Live TV Organizer
+
+[LIVE-LINEUP-REVIEW-001](specs/behavior/live-lineup-review.md) proposes an
+optional review for the active US Combined lineup. Viewers choose one source
+per missing number and can undo the last addition. Existing channels keep
+their sources and order.
+
 ## 2026-12-30 — Favourite the channel from the Android TV player
 
 [LIVE-TV-FAVOURITE-001](specs/behavior/live-native-tv.md#android-tv-fullscreen-favourite--live-tv-favourite-001)
