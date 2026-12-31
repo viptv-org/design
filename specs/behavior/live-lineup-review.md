@@ -17,9 +17,10 @@ From **Live › Organize**, place **Review missing channels** above **Curated
 Lineup Presets** on **Rebuild Lineup**. On TV put it above **Lineup Presets
 & Sensitivity** in **Mode & Lineup**. Keep the organizer's entry focus.
 
-Show the action only when the signed-in profile has
-[organizer access](integration-permissions.md#authority), the server
-advertises review and the active saved **Rebuilt lineup** is **US Combined**.
+**US Combined** is the only preset supported initially. Show the action
+only when it is the active saved **Rebuilt lineup**, the signed-in profile
+has [organizer access](integration-permissions.md#authority) and the server
+advertises review.
 Use the saved preset ID. Highlighting a preset, previewing it or selecting
 **Combined sources** never enables review. Keep preview and explicit rebuild
 available as usual. Review ignores sensitivity and preserve settings.
@@ -76,8 +77,9 @@ exposes an older undo.
 | State | Response |
 |---|---|
 | Opening or refreshing | Show skeleton rows in place. A failed or invalid read offers **Try again** for the read alone. Keep any confirmed save result separate. Ignore a read that arrives after dismissal or a newer request. |
-| Adding or undoing | Show pending feedback on that button immediately. Lock changes and ignore duplicates until the request settles. Back can leave. A sent write may still finish. Report it in the same organizer without reopening the panel. |
-| Confirmed failure with no change | Keep choices and focus. Show the reason inline. A fresh press retries only a retryable action. |
+| Adding or undoing | Show pending feedback on that button immediately. Lock changes and ignore duplicates until the request settles. Back can leave. |
+| Confirmed failure with no change while review is open | Keep choices and focus. Show the reason inline. A fresh press retries only a retryable action. |
+| Review dismissed during a write | The write may still finish. Report its result in the same organizer without restoring the draft, moving focus or reopening the panel. |
 | Stale review, changed batch or uncertain outcome | Clear the choices and withdraw Add and Undo. **Refresh** reads the current lineup and starts a fresh review. Never replay a write, silently substitute a source or claim success after a timeout. |
 | Unsupported or forbidden after entry | Remove review data and actions, explain the refusal and allow return. Follow the existing sign-in flow on expiry. |
 | Account, connection, profile or active lineup changes | Close review, discard the draft, results and undo, and ignore late replies. Recheck access before another review. |
@@ -129,9 +131,12 @@ Use synthetic data on each layout.
    elsewhere, then submit. No partial save. Change an addition before
    undo and verify nothing is removed. Lose a write reply and refresh.
    No retry sends another write without a fresh choice and activation.
-5. **LIVE-LINEUP-REVIEW-05** — Back during reads and writes, revoke access
-   and switch profiles with replies pending. No leaked state, focus jump
-   into rebuild or repeated dismissal. Check long labels and large text at
+5. **LIVE-LINEUP-REVIEW-05** — Fail a save with review open. Choices and
+   focus stay put. Retry, press Back and move focus before the failure
+   arrives. The organizer reports it once and keeps focus. Review stays
+   closed and the draft stays cleared. Press Back during a read, revoke
+   access and switch profiles with replies pending. No leaked state or
+   repeated dismissal. Check long labels and large text at
    360 and 390 wide, 844 × 390, tablet, 1280 and 1440 desktop/web, and TV
    at 1280 × 720 and 1920 × 1080.
 
