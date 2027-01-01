@@ -116,9 +116,10 @@ decides where the new connection starts. Sound track, subtitles and volume stay.
 
 - **The next connection is refused, or says that it ends:** it isn't shown. The
   media in hand plays out, then the rules below apply.
-- **It starts with the same data as the one before:** a clip that repeats, not a
-  channel. It isn't played again. Its end uses a try, or shows the page below when
-  it is a minute or more long.
+- **It starts with the same data as the one that ended:** a clip that repeats, not
+  a channel. It isn't played again, unless the app only sees this in the last 3 s:
+  then it plays once more. Its end uses a try, or shows the page below when it is a
+  minute or more long.
 - **Paused:** nothing is opened until **Play**.
 
 A channel has no end. When its stream ends without a failure and no next
@@ -137,7 +138,7 @@ sources.
   says that [the recording has ended](#what-the-viewer-sees).
 - **A recording that doesn't say so** gives itself away by repeating. A minute
   or more long: the same page. A shorter one uses up its tries.
-- **What repeats:** a connection that starts with the same data as the one before.
+- **What repeats:** a connection that starts with the same data as the one that ended.
   Equal length proves nothing there, since servers can cut a live channel into
   equal pieces. A player that can't compare the data goes by two ends at the same
   place.
