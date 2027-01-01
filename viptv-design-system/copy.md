@@ -781,3 +781,27 @@ starts from until it ships (`components.md` §11). A TV signs in with
   couldn’t load" with a Go back action.
 - Server-originated messages are mapped to human copy before display; a raw
   backend string ("API route not found") never reaches the UI.
+
+## Automatic live lineup
+
+Proposed for KMP phone, tablet, desktop, web and Android TV
+([LIVE-AUTO-001](../specs/behavior/live-automatic-lineup.md)).
+
+- Mode label: **Automatic** · description **Builds a clean multi-country guide
+  for your area automatically. Updates as sources sync.**
+- Section heading: **Automatic setup**
+- Primary location fields: **Primary country**, **Postal code or area** (US:
+  **ZIP code**; Canada: **Postal code**; UK: **Postcode or region**),
+  IP hint chip **Detected: [Location]** · **Use detected location**.
+- Local station scope chips (US and Canada): **Local market**, **Nearby (65 mi)**,
+  **Whole state** (Canada: **Whole province**).
+- Additional countries heading: **More countries** · empty hint **Add any other
+  countries from your IPTV sources.**
+- Filter switches: **Active live events**, **FAST channels**, **24/7 loops**,
+  **Hide channels without guide**.
+- Preview summary: **[N] local · [M] channels · [P]% with guide** (with
+  **Previewing…** while loading).
+- Actions: **Preview**, **Save** (pending **Saving…**).
+- Errors: **Postal code not found. Try a nearby postal code or switch to Whole
+  state.**, **Couldn't load automatic lineup settings. Try again.**,
+  **Couldn't save automatic lineup settings. Try again.**
