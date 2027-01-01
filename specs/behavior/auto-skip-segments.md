@@ -56,6 +56,21 @@ Markers that arrive after playback started follow the same rule: playback
 that ran from before the segment skips it when the markers arrive. A segment
 that has already passed by then is left alone; playback never jumps back.
 
+**Recap and intro together.** A recap and an intro that overlap, touch or are
+at most 3 s apart are one skip, in either order. Playback jumps once, from the
+part it ran into to the end of whichever ends last, with one notice and one
+**Undo**. The prompt does the same with one press. Neither jumps back.
+
+- Each part keeps its own rule for being run into: a viewer who seeks into the
+  recap watches it, and the intro after it still skips.
+- A `mixed` part is never included: the skip ends where the other part ends.
+- Further apart, they are two skips and the video between them plays.
+- Credits are never part of such a skip.
+
+Why 3 s: in 68 sampled episodes, 17 had both markers. In 14 of them the two
+belonged together, from a 17.6 s overlap to a 2.5 s gap. In the other three
+they were 48 s or more apart.
+
 **Credits.** Credits that end more than 10 s before the media's end (a
 post-credits scene or a next-episode preview follows) skip like an intro:
 playback jumps to the segment's end and plays on, and Up next opens when the
@@ -72,7 +87,10 @@ prompt seeks to the segment's end.
 
 With a setting off, its segments only show the **Skip intro**, **Skip recap**
 or **Skip credits** prompt, as today. The prompt also shows while a segment
-plays on purpose.
+plays on purpose. For a recap and an intro that are one skip it names what is
+left: **Skip recap and intro** (or **Skip intro and recap**, in playing order)
+during the first part, then the last part's own prompt, without moving or
+taking focus again. It stays through the gap between them.
 
 ## Reading the markers
 
@@ -90,7 +108,9 @@ playback: another source, or the next episode.
 ## Skipped notice
 
 After an automatic skip, a notice takes the skip prompt's place for 5 s:
-`Skipped intro` (`Skipped recap`, `Skipped credits`) and **Undo**.
+`Skipped intro` (`Skipped recap`, `Skipped credits`) and **Undo**. A recap and
+an intro skipped together read `Skipped recap and intro`, or `Skipped intro and
+recap` when the intro plays first.
 
 - **Phone, tablet, desktop, web:** a 44 high bar at the bottom end, 24 from
   the end, in the skip prompt's place: 12 above the timeline and at least 104
@@ -104,7 +124,9 @@ After an automatic skip, a notice takes the skip prompt's place for 5 s:
   a 72 tall primary action. While the controls are hidden **Undo** takes focus;
   Back dismisses the notice. Showing the controls hides it.
 - **Undo** seeks to the segment's start, which plays it, and the segment
-  never skips again in this playback. The notice closes.
+  never skips again in this playback. The notice closes. After a recap and an
+  intro were skipped together it seeks to the start of the first one skipped,
+  and both play.
 - A new automatic skip replaces the notice. It never pauses or reveals the
   controls.
 
@@ -137,3 +159,12 @@ After an automatic skip, a notice takes the skip prompt's place for 5 s:
 13. The first request for the markers fails and the second succeeds: the intro
     skips as in 1, and no message shows. After an empty answer nothing more is
     asked.
+14. Setting on, a recap at 0:17–2:09 and an intro at 2:02–3:32, playback from
+    0:00: the player seeks once, from 0:17 to 3:32, and shows `Skipped recap
+    and intro` · **Undo**. **Undo** seeks to 0:17 and both play.
+15. The same with the intro at 2:11–3:41: one seek, to 3:41. With the intro at
+    2:20–3:50: two skips, and 2:09–2:20 plays.
+16. Setting off, the same as 14: **Skip recap and intro** shows at 0:17, and
+    one press seeks to 3:32.
+17. Setting on, the viewer seeks to 1:00 in 14: the recap plays to 2:02, where
+    the intro skips itself.
