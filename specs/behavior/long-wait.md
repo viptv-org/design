@@ -5,7 +5,8 @@ Status: **proposed** ([app#2206](https://github.com/viptv-org/app/issues/2206),
 [app#2302](https://github.com/viptv-org/app/issues/2302),
 [app#2315](https://github.com/viptv-org/app/issues/2315),
 [app#2391](https://github.com/viptv-org/app/issues/2391),
-[app#2411](https://github.com/viptv-org/app/issues/2411)).
+[app#2411](https://github.com/viptv-org/app/issues/2411),
+[app#2497](https://github.com/viptv-org/app/issues/2497)).
 Source revision: app `2de66e2e9` on `edge`: `state/ControllerPlayback.kt`,
 `state/ControllerBestMatch.kt`, `features/player/PlayerFailurePage.kt`.
 
@@ -103,23 +104,43 @@ doesn't count, and waiting for media begins the minute anew. Until then a source
 that was given up isn't tried again as a backup either. A channel that shows a
 few seconds and dies, over and over, so comes to an end.
 
-A channel has no end. When its stream ends without a failure, because the
-connection was closed or its playlist says it is over, it reconnects like after
-a failure, with the same waits, tries and backup sources.
+A live server may send several seconds at once and then nothing for up to 20 s.
+That connection is healthy. On Android and Android TV, a channel played straight
+from its stream, without a playlist, keeps it for 25 s without data.
+
+When such a connection ends after 20 s or more of the channel, the app opens the
+next one while the media in hand still plays, once 10 s or less of it are left.
+The channel goes on without a stop, without **Reconnecting** and without using a
+try. A few seconds can be missing or show twice at the change, because the server
+decides where the new connection starts. Sound track, subtitles and volume stay.
+
+- **The next connection is refused, or says that it ends:** it isn't shown. The
+  media in hand plays out, then the rules below apply.
+- **It starts with the same data as the one before:** a clip that repeats, not a
+  channel. It isn't played again. Its end uses a try, or shows the page below when
+  it is a minute or more long.
+- **Paused:** nothing is opened until **Play**.
+
+A channel has no end. When its stream ends without a failure and no next
+connection follows, because the connection was closed or its playlist says it is
+over, it reconnects like after a failure, with the same waits, tries and backup
+sources.
 
 - **It had played for 20 s or more without a break:** it reconnects at once and
   the end uses no try, however often this happens. Some providers close every
-  connection after less than a minute. An end at the same place as the end before
-  is a clip that repeats, and does use a try.
+  connection after less than a minute. A clip that repeats does use a try.
 - **It comes back with the end of what already played,** in a playlist that is
   over: still down. The old seconds aren't shown, and it counts as a try.
 - **A recording listed as a channel** does end. It says so when it starts: its
   length or size is known, or its playlist is complete. At its end, a minute or
   more from its start, it isn't opened again and no backup source starts. The page
   says that [the recording has ended](#what-the-viewer-sees).
-- **A recording that doesn't say so** gives itself away by ending twice at the
-  same place, a minute or more from its start: the same page. A shorter one uses
-  up its tries.
+- **A recording that doesn't say so** gives itself away by repeating. A minute
+  or more long: the same page. A shorter one uses up its tries.
+- **What repeats:** a connection that starts with the same data as the one before.
+  Equal length proves nothing there, since servers can cut a live channel into
+  equal pieces. A player that can't compare the data goes by two ends at the same
+  place.
 - **Paused, or the app is away:** nothing is opened and no try is used, after an
   end and after a failure. The last picture stays. **Play**, or coming back,
   reconnects at once.
@@ -247,3 +268,12 @@ failed. It adds the number of decoded frames, and no title or address.
 24. A live channel plays 10 s and ends, over and over: after five tries the next
     backup source starts, or the failure page shows. One that plays for more than
     a minute between two ends goes on reconnecting to the same source.
+25. On Android TV, a live channel without a playlist whose server sends nothing for
+    10 s, over and over, with enough media in hand: one connection, no stop, no
+    repeat.
+26. The same channel closes each connection after 45 s with 20 s of media in hand:
+    the next one follows without a stop and without **Reconnecting**. The next one
+    is refused: the media in hand plays out, then **Reconnecting**.
+27. The same channel closes each connection after exactly 72 s: it goes on. A
+    72 s clip without a stated length: **This recording has ended** after it has
+    played once.
