@@ -1,5 +1,12 @@
 # Design changes
 
+## 2027-01-01 — Focus, timing and clicks of the collection heroes
+
+[TV-COLLECTIONS-001](viptv-design-system/components.md#catalog-collections--tv-collections-001)
+(proposed): on Movies, Series and My List only Play, My List and Details take
+focus, the first five titles change every 8 s, and a pointer opens the shown
+title or picks a preview. Refs [design#511](https://github.com/viptv-org/design/issues/511).
+
 ## 2027-01-01 — A recap and an intro skip in one go
 
 [PLAY-AUTO-SKIP-001](specs/behavior/auto-skip-segments.md#when-a-segment-skips)

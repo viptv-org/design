@@ -408,6 +408,32 @@ Keep transitions brief, honour reduced motion and avoid offscreen images.
 Check empty lists, long titles, both edges, held keys and returning
 from details. Phone and tablet layouts stay as they are.
 
+**Heroes in the shared app (proposed).** TV, desktop and web from 960 wide.
+
+- **Titles.** The first five titles of the list. The full list stays in the
+  grid below.
+- **Timing.** The next title appears 8 s after the last change and wraps after
+  the fifth, also while a button has focus. Focus stays on the same button.
+  A hero scrolled out of view waits, then starts a full 8 s. A single title
+  stays still. Between changes the page draws nothing. Reduced motion does not
+  stop the change.
+- **Focus.** Play, My List and Details are the only stops. Entering the hero
+  lands on Play. Left and Right stop at the first and last button. Up goes to
+  the control above the hero and Down to the first card, from every button.
+  Pictures, Up next, the lineup list and the filmstrip panels never take focus.
+- **Loading again.** When a retry or a reload brings the list back and the
+  remote was waiting on it, focus lands on Play of the first title.
+- **Press.** A button acts on the title shown when it is released. Saving stays
+  with the title it was started on. Back from Details returns to the same title
+  with focus on Play.
+- **Pointer.** A click on the Double Feature picture or on the open filmstrip
+  panel opens that title's details. A click on Up next, a lineup row or a closed
+  filmstrip panel shows that title and starts a full 8 s.
+
+Check each hero with a remote, a keyboard and a pointer: both ends of the
+button row, one Up and one Down, a change while Details has focus, a save
+across a change, and a page left untouched for a minute.
+
 ## 10. Player controls
 
 | | P (portrait) | D | T |
