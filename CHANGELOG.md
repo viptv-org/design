@@ -1,5 +1,59 @@
 # Design changes
 
+## Review missing channels in the Live TV Organizer
+
+[LIVE-LINEUP-REVIEW-001](specs/behavior/live-lineup-review.md) proposes an
+optional review for the active US Combined lineup. Viewers choose one source
+per missing number and can undo the last addition. Existing channels keep
+their sources and order.
+
+## 2026-12-30 — Favourite the channel from the Android TV player
+
+[LIVE-TV-FAVOURITE-001](specs/behavior/live-native-tv.md#android-tv-fullscreen-favourite--live-tv-favourite-001)
+(proposed) puts a star next to **Source** in fullscreen Live controls, or
+at the end of the row without **Source**. It updates the same favourite as
+the guide for the channel that is actually playing, without leaving playback.
+
+## 2026-12-29 — Desktop and phone Home
+
+[HOME-HORIZON-001](viptv-design-system/components.md#horizon-and-full-bleed-on-home--home-horizon-001)
+proposes Horizon, Full bleed and Continue Watching progress cards.
+Desktop search belongs in the custom title bar.
+Refs [design#499](https://github.com/viptv-org/design/issues/499).
+
+## 2026-12-29 — TV Web player and catalog collections
+
+[PLAY-WEB-LOGO-001](viptv-design-system/components.md#tv-web-playback-identity-and-seeking--play-web-logo-001)
+and [TV-COLLECTIONS-001](viptv-design-system/components.md#catalog-collections--tv-collections-001)
+cover TV Web opening artwork, a seek preview for review and three catalog placements.
+Refs [design#498](https://github.com/viptv-org/design/issues/498).
+
+## 2026-12-29 — Premiere on TV and wide Home
+
+[HOME-PREMIERE-001](viptv-design-system/components.md#premiere-on-home--home-premiere-001)
+(proposed) gives the featured art more room, keeps one focused action and
+shows slide progress in a row of previews. Double Feature, The Lineup and
+Filmstrip are independent carousels. Refs [design#497](https://github.com/viptv-org/design/issues/497).
+
+## 2026-12-29 — One focus cue on native TV controls
+
+[Buttons](viptv-design-system/components.md) and
+[PLAY-TV-SEEK-001](specs/behavior/player-playback-controls.md#native-tv-seek-bar--play-tv-seek-001)
+(proposed) use the focused fill on actions and the thumb on the timeline.
+Intro, recap and credits remain visible across played time.
+Refs [app#2440](https://github.com/viptv-org/app/issues/2440).
+
+## 2026-12-29 — Direct playback on native clients
+
+[PLAY-NATIVE-001](specs/behavior/player-playback-controls.md#native-direct-play--play-native-001)
+(proposed) keeps playback, source changes and recovery on the viewing device
+for native Android TV, phones, tablets and desktop. Only App Web and TV Web
+may use gateway playback. Refs [design#493](https://github.com/viptv-org/design/issues/493).
+
+## 2026-12-27 — AirPlay from the web player
+
+[cast-to-tv.md § Web player AirPlay](specs/behavior/cast-to-tv.md#web-player-airplay), [components.md § Player controls](viptv-design-system/components.md#10-player-controls) and [copy.md](viptv-design-system/copy.md) (proposed): where WebKit offers its playback target picker, the web player's existing cast slot shows an **AirPlay** button while a target is available, with the accent on an accent disc while a TV plays. One video element stays while AirPlay is active across seeks, the next episode and another source, and playback returns to the page at the TV's position; a failed start or early drop shows **Couldn't play on the TV. Playing here.** While the TV plays the page shows **Playing on TV** on a plain background, with the note for provider subtitles, as the iPhone does. A gateway playlist subtitle goes to the TV, and a pause past the lease reopens at the kept position. Refs [app#1686](https://github.com/viptv-org/app/issues/1686).
+
 ## 2026-12-27 — In the download picker, Best match marks a source that can be saved
 
 [downloads.md § Download-mode source list](specs/behavior/downloads.md#download-mode-source-list) and [source-drawer.md](specs/behavior/source-drawer.md#download-mode-and-downloaded-sources) (proposed): a row that can't be saved never carries **Best match**. The mark is on the first row in ranking order that can be saved and passes the hard filters, or on none. The play picker is unchanged. Refs [design#484](https://github.com/viptv-org/design/issues/484), [app#2396](https://github.com/viptv-org/app/issues/2396).

@@ -4,6 +4,14 @@ Each section gives the rules first, then sizes per platform, then the states tha
 
 Platform keys: **P** = phone, **D** = desktop app and web, **T** = TV.
 
+**Native Android TV and Fire TV (proposed).** For buttons, pills, segmented
+controls, filters and action rows that turn off-white on focus, the fill
+and contrasting ink show focus. Omit the additional focus ring in the TV
+rules below. Keep the same shape, size, selection marks and pressed state.
+Cards and controls that rely on an outline keep it. The
+[seek thumb](../specs/behavior/player-playback-controls.md#native-tv-seek-bar--play-tv-seek-001)
+shows focus on the timeline.
+
 ---
 
 ## 1. Buttons
@@ -51,7 +59,7 @@ Platform keys: **P** = phone, **D** = desktop app and web, **T** = TV.
 - **Every shape is the same chip.** A set of 2–3 options is the chip, never segments. An on/off filter is a chip that toggles, with a check while on. A text, number or date filter is a chip whose list holds one field and applies on Enter, or Done on a soft keyboard; a set value leaves an "Any" row that clears it.
 - **Filled means changed.** A chip is filled (surface-3 with a 0.22 border and primary text) while its value differs from the page default, and unfilled (transparent, 0.10 border, secondary text) while it is at the default. A catalog or list chip always has a value, so it is never filled.
 - **Clear resets the filters, not the page.** Browse keeps the chosen catalog and drops every facet; My List keeps its list and returns to the default query; the source picker clears Quality and Source; Live returns to Group: All, Source: [feed] and Favourites off; Calendar returns to Type: All and Shows: Your shows without changing the selected month.
-- **Live's channel search.** Live carries the page's search field above the chip row — the §4 search field at the page gutter, capped at 460 wide off phone — and it filters as the viewer types, asking the server for the same source and group with the term. On T the field is the first stop of the chip row (the §4 TV text field), so Left from **Group: All** reaches it and Down leaves it for the selected-channel panel ([LIVE-TV-001](../specs/behavior/live-native-tv.md#tv-grid-guide)). A term that matches nothing draws the page state block with **No channels match your search.** and **Clear search**, and the chip row stays visible. It is not a chip: no value of it is a filter the row reports.
+- **Live's channel search.** Live carries the page's search field above the chip row — the §4 search field at the page gutter, capped at 460 wide off phone — and it filters as the viewer types, asking the server for the same source and group with the term. On T it uses the §4 TV text field; follow the [Live guide focus rules](../specs/behavior/live-native-tv.md#tv-grid-guide). A term that matches nothing draws the page state block with **No channels match your search.** and **Clear search**, and the chip row stays visible. It is not a chip: no value of it is a filter the row reports.
 - **Live and Calendar actions.** Live's Group and Source chips open their choice lists; Favourites toggles in place. Calendar's Type and Shows chips open their choice lists. Each month action applies immediately and leaves focus on that chip while the row remains visible. Returning from a release restores the same month, filters and focused release. Acceptance: All Type shows TV, anime and movie releases together; Your shows shows matching profile releases; an empty matching week shows all public releases and the fallback line while retaining Your shows; Shows switches between both values; Clear restores All + Your shows and keeps the week. Previous month and Next month each load their month, Today returns to the current month and day, an arrow at a ±12-month end is disabled in place, and return navigation restores the prior selection. Failed reloads retain the chosen range and filters beside the error line.
 - **Applying reloads from the first item.** A failed reload keeps the bar, the chosen values and the rows already shown beside the page's error line. An empty result keeps the bar and offers the page's clear action ("Clear all filters" on Browse).
 - **Return keeps the filters.** Coming back from a title or playback returns to the page with the same values, so the bar still shows them.
@@ -84,7 +92,71 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Progress:** P/D 4 px (3 px on small tiles), T 6 px. The track is white at 0.22 and the fill is accent. The player timeline's track is white at 0.16 with the buffered range at white 0.32, so the played fill stays distinct with every accent, Silver included.
 - **Accent swatches:** the Display page's **Accent colour** picker (ACCT-SPLIT-001 § Display). P/D: six round swatches in `accent.options` order, each a 44 target and keyboard focus stop, 8 apart; a swatch fills 40 of its target and the current one draws a white 2 ring at the target's edge with a 3 gap around a 34 fill. The current name sits at the end of the **Accent colour** label row in `text.secondary`. T keeps the row's inline swatches (44 × scale, 18 apart, the current one ringed white with a dark gap) and cycles on OK.
 - **Live dot:** 8 px, or 12 px on TV.
-- **Carousel dots:** the active dot is an 18 × 6 pill, the others are 6 × 6.
+- **Carousel dots:** the active dot is an 18 × 6 pill, the others are 6 × 6. Premiere uses thumbnails in their place.
+
+### Premiere on Home — HOME-PREMIERE-001
+
+**Proposed for TV and TV Web.** Keep tablet, Details and the focused
+shelf summary unchanged. For phones and wide app layouts see HOME-HORIZON-001. Use the
+existing featured titles, order, timing and pause/return rules. Scope all
+images to the current profile and slide. No new catalog calls.
+
+On the 1920 × 1080 TV canvas, retain navigation and the first shelf. Place
+the backdrop toward the right, fading into the background at the left,
+top and bottom. Keep faces bright. Align copy at x 96. Fit the transparent
+logo to 680 × 172 above metadata, badges, rating and two lines of synopsis.
+Use the readable title fallback. At y 662 show a 76-high Play pill, My List
+pill with plus or check, and round info control. Grow copy upward for larger
+type. A press, long hold, Back, and Up/Down from the actions keep their
+existing destinations. Exactly one action shows focus.
+
+Show up to five landscape previews at the lower right, ending at x 1824.
+Inactive tiles are about 148 × 84 with 14 gaps. The active tile is about
+164 × 92 with a progress line at the bottom. These indicators add no new
+D-pad stops. Omit them for a single feature. Main artwork takes priority.
+Keep preview decodes small and give missing art a fallback. Preserve title
+and controls on errors. Verify a long synopsis, wide and tall logos, absent art,
+busy/saved/retry states and navigation from the hero to a shelf and back.
+
+**Standalone carousels.** Double Feature pairs a large selection with a
+peek at the next card. The Lineup places a selected item beside a short
+vertical list. Filmstrip expands one selection among narrow poster panels.
+They are independent building blocks with their own navigation and host
+actions. No Home placement or hero selector is implied.
+
+### Horizon and Full bleed on Home — HOME-HORIZON-001
+
+**Proposed for the shared app.** Keep the featured order, profile,
+rotation clock and pause rules. Use the current title artwork, logo,
+metadata, rating preference, description and badges. A title without a
+logo uses readable text. Failed background art keeps the summary and
+actions. Respect reduced motion, text scaling and a single focus cue.
+
+- **D1 Horizon** fills the width of the desktop content pane with a
+  right-aligned landscape image, left and lower fades and a left column
+  of copy. Keep **Play**, **My List**, then a round **More info**.
+  At the lower right, **Up next** previews just the next feature with
+  a small landscape still and title. A click or keyboard activation selects
+  the title without starting playback. Show the current position, a
+  segmented indicator and total. Keep the controls clear of the preview
+  at smaller widths. Defer the thumbnail until the main image settles.
+- **M1 Full bleed** runs edge to edge under the existing phone header.
+  Keep the logo, metadata and synopsis left-aligned, followed by the same
+  three actions and a centred page indicator. Swiping horizontally moves
+  one feature. Vertical scrolling still moves the page. Allow text to
+  grow. Both heroes let the viewer open the full synopsis in Details.
+- **R1 Progress cards** apply to Continue Watching on those two surfaces.
+  Each 16:9 still carries actual resumable progress at the lower edge
+  and a time-left label when duration and progress are known. Keep
+  title, episode information and actions below. Preserve resume,
+  click, long press, context menu, retry, removal and focus restoration.
+  Never guess a time for unknown or completed progress.
+
+Omit paging for one feature. Check the last-to-first transition, a saved
+title, a failed image, tapping More info then Back, a wide logo, a long
+synopsis and a title without duration. Search stays in the navigation
+owned by the host. No hero duplicates search or profile controls.
+
 - **Spinner:** 12 (P/D) or 18 (T). The track is `#45454B` and the arc is accent. The one exception is the pull-to-refresh indicator (§9, REFRESH-PULL-001).
 - **Buffering ring:** 48, centred over the video.
 - **Key hints:** D uses `kbd` keycaps. T uses a legend: bottom-right, keycaps with a 2 px 0.28 outline and radius 10, for example "OK Select · BACK Close".
@@ -173,7 +245,7 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Phone headers:** a wordmark + avatar (Home), a screen title, back + sub-page title, or a glass back button over art.
 - **Phone browse header (Home, Movies, Series, Anime, Discover):** a 44 dp wordmark/avatar row. On the pill scopes (Home, Movies, Series, Anime) the All / Movies / Series / Anime pills sit directly beneath it at the same spot on every scope. The page title sits 8 dp below the pills (a Discover page with no pills sits the title below the wordmark instead). The wordmark row and the pills stay pinned while the page scrolls; the page title collapses — its height shrinks and it fades, about 200 ms — as soon as the list scrolls, and returns at the top with no jump. Home has no separate title (the wordmark names it).
 - **Back control (P, tablet, D and web):** a page or sub-page back is always the `Lucide.ChevronLeft` icon, plus an optional label, in a fixed top-left header slot — never a bare text "Back" button. P and tablet: 24 icon in a 44×44 hit target. D and web: 20 icon in a 44-tall hit target, with a 14/600 label when one is shown. The chevron glyph's left edge aligns with the page content edge (P/tablet 16 dp gutter); the hit target extends outward so the glyph never sits inset. The same control, size and slot appear on a page and on every page it opens.
-- **Desktop title bar (Tauri):** 40 tall + hairline. It holds the wordmark, Back / Forward, a centred 460 search, and window controls. It is hidden in the fullscreen player. It has a pairing variant for sign-in (no search).
+- **Desktop title bar:** 48 dp high with Back and Forward, the wordmark where space permits, centred search (36% of window width up to 460 dp, 32 dp high) and native window actions. Below 720 dp, use the centred Search button. Sign-in and profile setup use a simple 40 dp bar. Keep the existing platform drag regions and hide the bar in the fullscreen player.
 - **Rail (D):** 84 wide. Items are 64 × 58 with radius 14: Home, Discover, Live, My List (web adds Search). The bottom holds Settings and the avatar. The current item has a surface-2 fill. No rail, on tablet or desktop, has a Downloads item.
 - **Profile menu (DOWNLOADS-001):** the avatar on phone headers, the tablet and desktop rails and the web title bar opens one anchored popover menu (§8): the profile header (avatar, **Watching as**, name), a divider, then **Downloads** (`Lucide.Download`, only where the platform has downloads), **Switch profile** and **Settings**. It opens below a header avatar and beside a rail avatar, bottom-aligned. The trigger is named **Profile menu**. Layouts, rows and dismissal are in [downloads.md](../specs/behavior/downloads.md#profile-menu).
 - **TV top bar:** a 132 × scale band across the top over a vertical scrim (ground at 0.94, 0.82 at 72 %, then clear). The wordmark sits at 96, 44 × scale; from x 300 × scale one row 56 × scale tall with 8 × scale gaps holds **Search** (a 30 search glyph, a 10 × scale gap, then the label), then the text items **Home**, **Movies**, **Series**, **Anime** (only where anime is available), **Live**, **Calendar**, **My List**; the profile item sits 96 × scale from the right: a round 48 avatar (a 30 user glyph without a profile), a 10 × scale gap, then the profile name, one line up to 240 × scale that reads in full while focused (**Profile** without a profile). Every item names itself in text; no item is an icon alone. Items are 26/32 with 18 × scale side padding, `text.body` at rest; the current item is bold `text.primary` with a 3 × scale underline, and the focused item gets a `raised` fill with radius 8 and the 3 px TV ring. Left/Right walk the row and stop at Search and the profile item; Up from the page lands on the current item, and Up from the bar reaches an outage banner's Retry. The profile item opens a menu with **Switch profile** and **Settings**. At large text, once the wordmark no longer clears the tab row it hides; the row starts at the 96 gutter, ends 16 before the profile item and scrolls horizontally only if it still overflows. A scrolling row fades out over 96 × scale at each edge it can still scroll towards, and the focused item always sits clear of the fade. At 1× and 1.3× text nothing changes.
@@ -193,6 +265,26 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 
 - **Motion:** on P, tablet and D a sheet rises its own height over 300 ms (`motion.panel`), a drawer travels its own width in from its edge over the same 300 ms, and a dialog or popover fades in from 0.98 scale over 200 ms (`motion.arrive`). Every exit takes 200 ms (`motion.leave`) with `motion.easing-exit`. The scrim fades with its container; the page behind it never moves. A pick applies in the frame it is made and focus is set at the start of an exit, so nothing waits on the motion. Durations, reduced motion and the per-container table are in [MOTION-001](../specs/behavior/motion.md#4-opening-and-closing-sheets-drawers-popovers-and-filter-chips).
 - A destructive action uses danger text on surface-3. Cancel stays neutral and gets default focus on D and T.
+- **Review missing channels** (proposed, [LIVE-LINEUP-REVIEW-001](../specs/behavior/live-lineup-review.md)).
+  Use one outline action in the Live TV Organizer, aligned to the preset
+  controls at the existing 16 dp phone, 40 dp wide or 96 × scale TV inset.
+  Open the §8 bottom sheet below 640 dp, the 460 right drawer on wider
+  layouts including tablet, or the 820 right panel on Android TV. Scale TV
+  dimensions by width / 1920. Keep the scrim, timing and reduced motion
+  of the container.
+  - Title and Close first (× on touch and pointer, labelled on TV).
+    Use one lazy vertical list for the preset and counts, instructions,
+    guide note, any result with Undo, the §2 toggle chip and the groups.
+    Keep Add below the list, clear of system bars. If a row cannot fit,
+    scroll the header and footer with the list. Keep focus in view.
+  - Inset 16 on phone, 24 in the drawer, the panel padding above on TV.
+    Separate groups by 16 (TV 24 × scale). Use the section heading for
+    number and station, meta for category. Each source uses the §5 choice
+    row layout, full width and at least 48 high (TV 80 × scale). Stack
+    stream label, source name and evidence with guide status. Use row and meta type,
+    a trailing check when selected and a meta line for any withheld sources.
+    Wrap text and grow rows. Keep the standard focus fill on TV and keyboard
+    ring on desktop and web. No new assets.
 - **Add-on details (proposed, [TRACK-CONSENT-001](../specs/behavior/tracking-addon-consent.md)):** uses the existing containers — P and tablet bottom sheet, D and web 460 dialog, TV **Manage [Addon]** right panel — with the add-on's track-consent status, control, native-overlap warning and kids note inside the **Watch activity** section. Close/Back/Escape/scrim dismisses and returns focus to the add-on row; a failed consent write keeps the details open with the inline error and **Try again**.
 - **Source drawer (proposed, SRC-DRAWER-001):** on desktop and web the source drawer is min(720, 55 % of the window) wide, never under 460 (a window under 640 gets the phone sheet). Other D drawers and the tablet source drawer stay 460. On web, a drawer opened from the Details dialog opens over it behind the 0.55 scrim, and closing it returns to the unchanged dialog. **Streams** in the player opens the picker over the player on every layout: playback keeps going behind the scrim, closing it returns to playback untouched, and a different pick replaces the stream in place. No layout shows a hint about how Play picks a source; TV keeps its status line only while add-ons answer or a stream opens. Geometry, focus, Escape, scrim, return paths, acceptance and the superseded `D3Sources`, `D3SourcesEmpty`, `D3SourcesTorrent`, `CmpDesk3`, `M3Sources`, `Tv3Sources` and `Tv3SourcesLoading` boards are in [source-drawer.md](../specs/behavior/source-drawer.md).
 - **TV Play source panel (proposed, [TV-PLAY-DELIVERY-001](../specs/behavior/source-best-match.md#verified-tv-delivery--tv-play-delivery-001)):** keep the shared TV client's existing 800 × 430 panel in the source picker, with three 752 × 64 rows, 12 between rows, and the footer below. Use the existing TV scale, source summary and focus fill. The delivery contract defines the initial focus and return to the source row.
@@ -265,6 +357,57 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 
 ---
 
+### TV Web playback identity and seeking — PLAY-WEB-LOGO-001
+
+**Proposed for Tv3PlayerBuffer.** On TV Web the 800 × 220 loading area
+centred at (960, 420) always contains transparent artwork. Prefer the
+matching series logo for episodes and the movie logo for movies. The
+bundled transparent VIPTV mark covers pending, missing and failed art.
+Keep the episode caption below, the real startup stage, the progress
+fill and **Press Back to cancel**. A new item clears the old artwork.
+Sound-only retains the mark without loading copy. Keep source choice,
+cancel, retry, first frame and return focus as defined in §9.
+
+**Review only for Tv3PlayerScrub.** During a preview keep the played
+edge visible and place a single thumb at the destination. Above it show
+the target clock with a signed offset from the current position.
+Clamp the readout to the safe insets. Preserve intro, recap, credits,
+buffer ranges, elapsed and remaining time. Left, Right, repeat, release,
+commit and Back keep their transport behavior. No frame decoding, new
+focus stops or changes to live TV. Check both directions, edges, hour-long
+titles, unknown duration, seek cancellation and a rapid track change.
+
+**TV Web playback header.** For on-demand video the same transparent
+artwork identifies the series or movie above the player controls and
+during seeking. Fit the logo in a 440 × 108 slot at (96, 54) and put
+the episode caption below. Keep the delivery badge, live channel names
+and live status. If the artwork is unavailable, use the transparent
+VIPTV mark and retain the title in the smaller information line.
+
+**TV Web control row.** In Tv3PlayerControls use a single
+light pill for the focused action. Keep Play or Pause, Episodes, Audio
+& subtitles, Source and Fit or Fill in a compact icon group at the left.
+Reveal the focused name in place. Keep Next episode and Skip intro or
+Skip recap labelled on the right while offered. Preserve available
+actions, order, 700 ms hold behavior, Up and Down restoration, edges
+and Back. No focus outline around the pill. Allow reduced motion.
+Keep the button transitions on the browser compositor and respect
+reduced motion. If a rapid sequence competes with video, apply focus
+immediately until the sequence ends. Check the full row, film and live
+layouts and a disappearing skip.
+
+### Catalog collections — TV-COLLECTIONS-001
+
+**Proposed for TV Web and wide app layouts.** Use Double Feature for
+movies, The Lineup for series and Filmstrip for saved titles within
+catalog browsing. Preserve Home, hero rotation, profile scope, filters,
+item order, full grid access, Back and return focus. Skip empty or
+unavailable collections. Reuse the current page of cards, keep a bounded
+window, and retain the selected item while its replacement loads.
+Keep transitions brief, honour reduced motion and avoid offscreen images.
+Check empty lists, long titles, both edges, held keys and returning
+from details. Phone and tablet layouts stay as they are.
+
 ## 10. Player controls
 
 | | P (portrait) | D | T |
@@ -312,9 +455,11 @@ This supersedes the segments-or-dropdown threshold of app#57 / app#59 (`useSelec
 - **Streams (SRC-DRAWER-001):** opens the source picker over the player (D drawer, P sheet, P landscape end sheet, tablet drawer, T panel) with the playing source marked **Playing**; the player stays mounted and keeps playing, Escape / Back / × / scrim close only the picker, the playing row closes it, and another row replaces the stream in place. **Choose another source** on the failure page opens the same picker. Rules and acceptance are in [source-drawer.md](../specs/behavior/source-drawer.md#in-the-player).
 - **Errors:** one page on every platform, from the same state: **"This source stopped working"**, the source's failure (`[Source] didn’t respond. Choose another source.`, adding `to continue from [time]` when playback had a position above 0), then **Try [next source]** / **Choose another source** / **Back**. Phone and tablet keep the title and the back chevron in the header; desktop and web put **Back** in the row. On phone and tablet the header stays put on the player and on every page that replaces it in place: the arrow on the 24 dp gutter with its 44 dp target extending outward, its centre 46 dp below the status bar, and the title beside it. There is no Details disclosure. "Playback could not be restored" appears on resume. A source that served a "still being prepared" clip instead of the title uses the same page with **"This source isn't ready yet"** and **Try again** / **Choose another source** / **Back** (proposed, [SRC-STAND-IN-001](../specs/behavior/stand-in-clip.md)). When the video arrived but no picture came, the headline is **"This device couldn't show the video"**; for a download that can't be played it is **"This download stopped working"**. Both put **Try again** first (proposed, [PLAY-LONG-WAIT-001](../specs/behavior/long-wait.md)). A downloaded file that ends too early reads **"This download is incomplete"** without a connection, or when no stream is found, and has no **Try again**; otherwise a stream takes over (proposed, [DL-INCOMPLETE-001](../specs/behavior/incomplete-download.md)).
 - **Playing on a TV (iPhone and iPad, proposed, [PLAY-CAST-001 § Direct AirPlay](../specs/behavior/cast-to-tv.md#direct-airplay)):** `color.bg` covers the picture. The label is centred, up to 460 wide with 24 side padding, and ends 20 above the play button's place, so it never moves when the controls show or hide: the AirPlay glyph (20), 10, then **Playing on [device]** 16/600 on one line, ellipsized. A provider subtitle adds a second line 4 below, 13 `text.secondary`, centred. Where two lines don't fit between the title and the play button (568 × 320), the label shows only while the controls are hidden, in the middle of the screen; while they show, the title's second line (12/16 `text.secondary`) reads **Playing on [device]**, or the subtitle note alone when there is one. It is one polite live region. The opening screen, the end panels and the failure page replace the label.
+- **Web player AirPlay (proposed, [PLAY-CAST-001 § Web player AirPlay](../specs/behavior/cast-to-tv.md#web-player-airplay)):** the web player's cast slot, before picture in picture: in the right group from 1000 wide, in the first row below 1000. A 44 round target, Apple's AirPlay glyph 24, `text.primary`; the accent on an accent 0.16 disc while a TV plays; shown only while a target is available and no Cast sender is available; accessible name **AirPlay**. While the TV plays, the label **Playing on TV** and its subtitle note stand on `color.bg` as in **Playing on a TV** above. Failure notice **Couldn't play on the TV. Playing here.** in the player notice pill.
 - **Picture in picture (iPhone and iPad, [PLAY-PIP-001](../specs/behavior/ios-picture-in-picture.md)):** the web player's control in the web player's place: a 44 round target, glyph 22, after **Next episode** and before **Mute or unmute** below 1000 wide, last in the row from 1000. `text.primary`; the accent on an accent 0.16 disc while the window shows; dimmed while iOS can't open the window; absent on a device without one. While the window shows, `color.bg` covers the picture and the label of **Playing on a TV** stands in its place, with the picture in picture glyph (20), **Playing in picture in picture** and, only with a provider subtitle selected, the note under it. Everything else about that label holds, 568 × 320 included.
 - **iPhone and iPad (proposed):** the player fills the window, so it has no Fullscreen button. The status bar hides and the Home indicator hides until the viewer reaches for it, from opening the player until it closes. The system AirPlay button ([PLAY-CAST-001 § AirPlay](../specs/behavior/cast-to-tv.md#airplay-iphone-and-ipad)) sits at the end of the header: a 44 target level with Back, its glyph on the 24 gutter as Back's is, `text.primary`, the accent while a TV plays. It fades with the controls, and the title ends 12 before it.
-- **Live:** no timeline or next. It shows the channel name, "Live TV" and the live dot, and audio / exit only on TV.
+- **Live:** no timeline or next. It shows the channel name, "Live TV" and the live dot. The Android TV fullscreen control row starts with **Audio & subtitles** and includes **Source** when available.
+- **Android TV fullscreen favourite (proposed, [LIVE-TV-FAVOURITE-001](../specs/behavior/live-native-tv.md#android-tv-fullscreen-favourite--live-tv-favourite-001)):** at 1920 × 1080 the row starts at x = 96 and its bottom edge is 178 above the bottom of the screen. Keep its 12 gap and existing scale (`viewport width / 1920`). The star is a 56 × 56 glass action, radius 28 and glyph 24 at that scale, vertically centred in the row immediately after **Source**, or at the end when **Source** is absent. Keep the existing TV pressed/focus fill, without a second ring. At rest, use the guide's outline star in the control's normal ink when off and its filled star in `accent` when on. On the light focus or press fill, draw either state in the player's dark ink. The slot and glyph size do not change while saving or on failure. Copy is accessible, not a separate label or focus stop.
 - **Live guide and banner ([LIVE-TV-001](../specs/behavior/live-native-tv.md)):** TV Live: the web/desktop Live layout at TV scale — the search field (460 wide) and one chip row with **Group**, **Favourites** and **Organize**; the selected-channel panel, a 320 × 180 tile on the left with **[number] · [name]**, the quality badge and the **Watch**, **Favourite channel** and **Full guide** buttons to its right; then the grid: a **Channel** header over the channel column (number, logo, clean name with the quality badge under it), 276 wide at web type and scaled with the TV name type (16/13 × the TV text size, about 340 at 1×) so full names fit, 60-tall rows with 6 gaps, taller at a larger text size so both lines of every cell fit (TV-TEXT-001, §9), about 2.5 h across the rest of the width in 30-minute columns, a 2-wide `#FF5A4E` now line; programme and Live blocks radius 8 with the title over the start time, `raised` while on now, `surface` after, the selected row ringed 2.5 in the accent across its channel cell and block (§7). Every gap in a row is a Live block; gaps under 3 minutes are absorbed by the block before. Banner: a bottom scrim 420 tall (0 → 0.94), the number 54 display over a 150 × 96 logo, title 38 display, a 620 × 5 bar between start and end times, clock and the **Last** pill on the right. Phone Live: the same controls, panel and grid at phone size — the search field across the page and the chip row under it (one line in landscape); the panel's 132-wide 16:9 tile beside **[number] · [name]**, the guide and time lines, with **Watch**, **Full guide** and the icon-only favourite star under them, collapsing to a 48-tall strip in landscape; a sticky **Channel** column 56 wide (64 in landscape) with the logo over the number, and above each row's 48-tall blocks a name strip that stays put while the timeline scrolls: the clean name (wrapping, never truncated), the quality badge, the favourite star and the group; rows with 4 gaps, the tile, strip and blocks one tap target ringed together when selected, the TV blocks and now line, **Jump to now** floating at the bottom.
 
 

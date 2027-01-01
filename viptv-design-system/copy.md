@@ -226,7 +226,18 @@ repeats once per failed provider and never replaces the results that loaded.
 
 ## Home
 
-Desktop and web draw the hero's eyebrow: **Featured**, and **Featured · [N] of
+**Horizon and Full bleed (proposed).** On wide app and phone Home use
+**Play**, **My List** and a round **More info** action. Use **Up next**
+for the next desktop feature, and keep **Search movies and series** in the
+custom desktop title bar. Continue Watching shows **[N]m left** when
+available. Hero and card controls keep their existing accessible names.
+
+**Premiere (proposed).** On TV Home, omit the eyebrow. Use
+**Play**, **My List** with plus or check and **More info** as the
+accessible name of the round info action. Keep the save action's accessible
+name, failure and pending states. Other layouts retain the following rules.
+
+Narrow desktop and web layouts using the compact desktop hero draw the eyebrow: **Featured**, and **Featured · [N] of
 [M]** while the carousel carries more than one slide. Phone, tablet and TV draw
 no eyebrow. The Continue Watching hover preview replaces the eyebrow with the
 shelf's own heading — **Continue watching** when the snapshot sends none — and
@@ -279,11 +290,38 @@ Live preview (LIVE-PREVIEW-001): the preview frames the programme the guide pick
 
 - **Preview:** the channel line reads **"[number] · [channel]"** (**101 · BBC One HD**), then the programme's title, then the description on TV and the desktop; phone stops after the status line. Tablet, desktop and the browser draw **Watch** (play icon) as the primary beside it and **Full guide** (grid icon) when the channel has a guide that day; the guide replaces the preview and a **Show preview** text button brings it back. Phone Live's panel carries **Watch**, **Full guide** and the favourite star.
 - **Favourite:** one control, one wording. **Favourite channel** saves it, **Remove favourite channel** removes it, and **Saving…** replaces the label while the write is in flight. A failed save puts the label back and draws the existing inline failure with **Retry** beside it. The phone channel rows' star carries the same two labels as its accessible name, and the filter chip is **Favourites**.
+- **Android TV fullscreen favourite** (proposed, [LIVE-TV-FAVOURITE-001](../specs/behavior/live-native-tv.md#android-tv-fullscreen-favourite--live-tv-favourite-001)): icon-only, with the same localized **Favourite channel** (off) and **Remove favourite channel** (on) accessible names. **Saving…** is an announced status, not a replacement action name. On failure the player notice uses the existing save-failure wording (§Errors); for no answer, **Could not save this change. Try again.** The star itself is the retry, so no separate **Retry** label appears. No success copy.
 - **TV preview:** the same star action under the programme, with the server's own line above it and **Retry** (rotate icon) on the button itself once the save has failed; the artwork tile beside it is one focus stop reading **OK to watch** (play icon) over the picture.
 - **Channel rows** (phone, tablet, desktop): the programme on now, then **"[start]–[end]"** beside the progress bar, then **"Next: [programme] [time]"** when the guide knows what follows. The row's thumbnail carries the channel number under its artwork.
 - **Live guide and surfing ([LIVE-TV-001](../specs/behavior/live-native-tv.md)):** a channel, or a gap in a row, without a programme reads **Live · [detail]** (**Live · Sports**) after a red dot; an empty event slot reads **Nothing scheduled**; the grid ruler starts with **Today**; the guide preview reads **Playing · [number] [channel]**; the TV and phone panels' guide line reads **No programme guide for this channel** when the channel has none; the TV banner adds **Next [time]   [programme]** when the guide knows it and **Last [number] [channel]** after a channel change, and reads **Can't play this channel** for a channel with no playable source; number entry shows the digits with dashes left (**377–**) and **No channel [n]** for a number with no channel; the phone grid has **Jump to now**.
 - **Favourites with nothing to show:** **No favourite channels from [source].**, **No favourite channels from this source.** when the server named no source, or **Loading favourite channels…** while the first read is still open, with the **All channels** action.
 - **Channel search:** the field's placeholder and its accessible name are **Search channels**; the server matches channel names only. **Clear search** empties it and asks for the whole directory again, keeping the chosen source and group. A term that matches nothing draws **No channels match your search.** (the §Empty states row) with **Clear search** as its action, and the chip row stays on the page.
+
+### Review missing channels
+
+Proposed for [LIVE-LINEUP-REVIEW-001](../specs/behavior/live-lineup-review.md).
+
+| Place | Copy |
+|---|---|
+| Organizer action and panel title | **Review missing channels** |
+| Summary and filter | **[preset] · [n] missing · [m] with suggestions** and **Show all missing** |
+| Instructions | **Choose one source per channel. Select it again to clear it. Existing channels stay as they are.** |
+| Guide note | **A listing doesn’t confirm playback or audio language.** |
+| Group | **[number] · [station]** and **[category]** |
+| Source | **[stream label]**, **[source name]**, **[match] · [guide]** |
+| Match | **Exact name**, **Alternate name** or **Platform label** |
+| Guide | **Listing now** or **No current listing** |
+| Conflicts or no match | **Sources with conflicting labels are hidden.** or **No clear match.** |
+| Empty | **No channels are missing.** or **No suggestions available.** |
+| Add | **Add channels** at zero, **Add 1 channel** or **Add [n] channels**. At the limit, **You can add up to 50 channels at a time.** |
+| Saving and result | **Adding…** then **Added 1 channel.** or **Added [n] channels.** |
+| Undo | **Undo last addition**, **Undoing…** then **Removed 1 channel.** or **Removed [n] channels.** |
+| Read failure | **Could not load missing channels.** and **Try again** |
+| Write failure | **Could not add channels. Try again.** or **Could not undo the last addition. Try again.** |
+| Stale | **The lineup changed. Review it again.** or **This addition can’t be undone.** with **Refresh** |
+| Uncertain outcome | **Could not confirm the change. Refresh to check your lineup.** with **Refresh** |
+| Unavailable or refused | **Channel review is unavailable.** or **You don’t have permission to change this lineup.** |
+| Close action and accessible name | **Close** |
 
 ## Calendar
 
@@ -339,6 +377,7 @@ A title's page (`components.md` §6). Phone and tablet switch sections with the 
 - Still loading, slower than usual. / This device needs a little longer. (player notice after 10 s of waiting, proposed, [PLAY-LONG-WAIT-001](../specs/behavior/long-wait.md))
 - Closed after 30 minutes paused / Closed after 30 minutes without activity (Home notice after an idle player closes: the first when it was paused, the second when it was buffering, before its first frame or on a failure; [PLAY-IDLE-CLOSE-001](../specs/behavior/idle-player-close.md))
 - Error-slate notice ([SRC-ERROR-SLATE-001](../specs/behavior/error-slate-detect.md)): **This source might not be working.** Then **[Add-on] handed back this video. Its settings may need a new key.** (no provider name: **This source's settings may need a new key.**) with **Configure source** and **Choose another source**.
+- **TV Web opening (proposed).** Keep the episode caption below the clearlogo. The artwork slot contains no episode text.
 - Preparing playback…
 - Player opening screen (proposed, [SRC-BEST-MATCH-001](../specs/behavior/source-best-match.md) and [components §9](components.md#9-feedback)): the muted title art fills left to right with real startup progress before the first frame and the status line under it names the stage. It reuses the existing lines — **Finding sources**, **Still checking sources**, **Opening [provider] [quality]…** — and never shows a percentage or a byte counter. On TV (app TV layout and tv-web), which has no visible close control, the line **Press Back to cancel** sits under the status line until the first frame; phone, desktop and web keep their visible close control and show no such line.
 - Loading more titles… / Loading more channels… / Loading more channels… [120] of [860]
@@ -686,13 +725,14 @@ The label is the visible status and is also included in the add-on row's accessi
 ## Casting — proposed ([PLAY-CAST-001](../specs/behavior/cast-to-tv.md))
 
 - Cast button accessible names: **Cast** · **Connecting to [device]** · **Casting to [device]**. iOS: the system **AirPlay** name.
+- Web player AirPlay button accessible name: **AirPlay**. Failure notice: **Couldn't play on the TV. Playing here.**
 - Picker: the system's own words (**Cast to**, **Stop casting**).
 - Mini controller and expanded controller: **Casting to [device]** (AirPlay: **Playing on [device]**) · **Preparing on TV** · **Channel up** · **Channel down** · **Stop** · **Channels** · **Play here** · **Audio & subtitles** · **Streams** · **Volume** · **Mute or unmute**. The Live row of the channel playing on the TV: **On TV**.
 - Disconnected: **Disconnected from [device]** · **Play here** · **Reconnect**. Another sender: **[Device] is playing from another device** (toast).
 - Profile mismatch: **[Device] is playing for [profile]** · **Take over** · **Leave**.
 - Failures: **[Channel] didn't start on [device].** · **Try again** · **Next channel**. **This source can't play on [device].** · **Choose another source** · **Play here**.
 - Track panel while casting: **Not available while casting** under an image subtitle track.
-- Direct AirPlay from the phone's player: **Playing on [device]** (**Playing on TV** without a name), with **These subtitles can’t show on the TV** while a provider subtitle is selected. Track panel: **Not available on the TV** under a provider subtitle, and **Subtitle styles don’t apply on the TV.** under the inline settings.
+- Direct AirPlay from the phone's player and AirPlay from the web player: **Playing on [device]** (**Playing on TV** without a name), with **These subtitles can’t show on the TV** while a provider subtitle is selected. Track panel: **Not available on the TV** under a provider subtitle, and **Subtitle styles don’t apply on the TV.** under the inline settings.
 - Receiver (TV): **Ready to cast from [device]** · **[Profile] · Cast from [device]**.
 - VIPTV to VIPTV (later): picker group **VIPTV apps** · **[TV] can't use [profile]** · TV notification **[Profile] wants to play [title]** with **Open**.
 
