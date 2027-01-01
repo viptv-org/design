@@ -1,5 +1,12 @@
 # Design changes
 
+## 2027-01-01 — A recap and an intro skip in one go
+
+[PLAY-AUTO-SKIP-001](specs/behavior/auto-skip-segments.md#when-a-segment-skips)
+(proposed): a recap and an intro that overlap, touch or are at most 3 s apart
+are passed in one jump, with one notice (`Skipped recap and intro`) and one
+**Undo**. Refs [design#509](https://github.com/viptv-org/design/issues/509).
+
 ## Review missing channels in the Live TV Organizer
 
 [LIVE-LINEUP-REVIEW-001](specs/behavior/live-lineup-review.md) proposes an
