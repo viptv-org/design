@@ -107,12 +107,16 @@ A channel has no end. When its stream ends without a failure, because the
 connection was closed or its playlist says it is over, it reconnects like after
 a failure, with the same waits, tries and backup sources.
 
+- **It had played for 20 s or more without a break:** it reconnects at once and
+  the end uses no try, however often this happens. Some providers close every
+  connection after less than a minute. An end at the same place as the end before
+  is a clip that repeats, and does use a try.
 - **It comes back with the end of what already played,** in a playlist that is
   over: still down. The old seconds aren't shown, and it counts as a try.
 - **A recording listed as a channel** does end. It says so when it starts: its
-  length or size is known, or its playlist is complete. At its end it isn't
-  opened again and no backup source starts. The page says that
-  [the recording has ended](#what-the-viewer-sees).
+  length or size is known, or its playlist is complete. At its end, a minute or
+  more from its start, it isn't opened again and no backup source starts. The page
+  says that [the recording has ended](#what-the-viewer-sees).
 - **A recording that doesn't say so** gives itself away by ending twice at the
   same place, a minute or more from its start: the same page. A shorter one uses
   up its tries.
@@ -229,8 +233,10 @@ failed. It adds the number of decoded frames, and no title or address.
     reason and **Try again** focused, no other source. **Try again** while it is
     still full: the same page. Once there is room, **Try again** and another
     source play on at the place the viewer wanted.
-21. The server of a live channel closes the connection: **Reconnecting**, and the
-    channel plays on 3 s later. It comes back with a playlist that is over: still
+21. The server of a live channel closes the connection after 45 s, over and over:
+    **Reconnecting** each time, the channel plays on at once, and it never stops
+    for good. It closes the connection in the first 20 s: the channel plays on 3 s
+    later. It comes back with a playlist that is over: still
     **Reconnecting**, no old picture, five tries, then the failure page.
 22. A channel that is a file of known length plays to its end: **This recording
     has ended** with **Replay** focused, no reconnect, no other source, also ten
