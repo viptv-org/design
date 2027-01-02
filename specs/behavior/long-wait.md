@@ -125,8 +125,11 @@ reconnect to the same source follows the same rule.
 - **It can't find the place:** the clock started again and no picture is the same.
   The new connection plays from its start, and seconds can show twice. The app never
   leaves out seconds on a guess, because leaving out new ones is a stop.
-- **It brings only old seconds,** or no new picture within 25 s: it isn't shown. The
-  media in hand plays out, then the rules below apply.
+- **It brings only old seconds:** it isn't shown. The media in hand plays out, then
+  the rules below apply.
+- **It brings old seconds so slowly that no new picture comes within 25 s:** the same,
+  and the connection after that plays from its start. A channel that repeats is
+  better than one that never comes back.
 
 - **The next connection is refused, or says that it ends:** it isn't shown. The
   media in hand plays out, then the rules below apply.
@@ -305,5 +308,7 @@ did about that. The last two also go to the server with the playback report.
     a stop.
 30. The next connection brings only seconds that were already shown: none of them
     shows, the media in hand plays out, then **Reconnecting**.
-31. The clock inside one connection jumps 10 s ahead: everything after the jump
+31. Each connection starts 50 s back and sends no faster than it plays: **Reconnecting**
+    once, then the channel plays on, with seconds that show twice.
+32. The clock inside one connection jumps 10 s ahead: everything after the jump
     plays.
