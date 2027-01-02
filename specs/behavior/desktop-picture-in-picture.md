@@ -222,8 +222,14 @@ unmute**, the slider, **LIVE**, then **Favourite channel** and **Keep on top**.
 
 ## Unknowns
 
-- The move is measured on Linux only: 2 to 13 ms from the request to the first
-  picture in the other window, and no black frame.
+- The move is measured in the packaged Windows and Linux apps on virtual
+  machines: 4 to 39 ms from the request to the first picture in the other
+  window, at most 55 ms between two pictures, no black frame and one connection
+  to the video. Real graphics hardware is not measured.
+- On macOS only an unpackaged build is measured, because VIPTV has no macOS
+  package yet.
+- A Linux desktop without a compositor shows a dark patch for a few frames where
+  the small window was.
 - Some Linux desktops (Wayland without X11) decide themselves where a window
   goes and whether it stays on top.
 - On Linux with the optional GPU picture path the button is absent, because that
