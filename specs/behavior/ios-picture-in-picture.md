@@ -8,7 +8,8 @@ shows the video and iOS's own controls, never VIPTV's panels, prompts or
 subtitles.
 
 Android's window has its own rules in
-[AUTOPLAY § Picture-in-picture](next-episode-autoplay.md#picture-in-picture).
+[AUTOPLAY § Picture-in-picture](next-episode-autoplay.md#picture-in-picture),
+the desktop app's in [PLAY-PIP-DESKTOP-001](desktop-picture-in-picture.md).
 
 ## Where the picture is
 
@@ -141,4 +142,5 @@ another profile.
 - No device evidence. The simulator has no window, so 2 to 6 and the subtitles
   in the window need an iPhone.
 - The window shows one player at a time over the app. Browsing VIPTV with the
-  window open needs a player that outlives its page, which no VIPTV client has.
+  window open needs a player that outlives its page. Only the desktop app is to
+  have one ([PLAY-PIP-DESKTOP-001](desktop-picture-in-picture.md), proposed).

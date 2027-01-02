@@ -1,5 +1,13 @@
 # Design changes
 
+## 2027-01-02 — Picture in picture in its own window on desktop
+
+[PLAY-PIP-DESKTOP-001](specs/behavior/desktop-picture-in-picture.md) (proposed):
+the video moves into a small window above other apps while VIPTV stays free for
+browsing. Only the picture with the mouse away, controls along the bottom with
+the mouse over it. It is dragged by its top band and resized from every edge.
+Refs [design#515](https://github.com/viptv-org/design/issues/515).
+
 ## 2027-01-01 — Focus, timing and clicks of the collection heroes
 
 [TV-COLLECTIONS-001](viptv-design-system/components.md#catalog-collections--tv-collections-001)
