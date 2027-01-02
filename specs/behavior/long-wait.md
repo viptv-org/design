@@ -111,8 +111,22 @@ from its stream, without a playlist, keeps it for 25 s without data.
 When such a connection ends after 20 s or more of the channel, the app opens the
 next one while the media in hand still plays, once 10 s or less of it are left.
 The channel goes on without a stop, without **Reconnecting** and without using a
-try. A few seconds can be missing or show twice at the change, because the server
-decides where the new connection starts. Sound track, subtitles and volume stay.
+try. Sound track, subtitles and volume stay.
+
+The server decides where the new connection starts, and that can be up to a minute
+back. A picture that was already shown isn't shown again: the app leaves out the old
+seconds and goes on with the first full picture after the last one shown. Picture,
+sound and subtitles start there together, so a few seconds can be missing. A
+reconnect to the same source follows the same rule.
+
+- **How it finds the place:** by the stream's own clock. When the server started
+  that clock again, by the pictures: the same picture in both connections is the
+  same place.
+- **It can't find the place:** the clock started again and no picture is the same.
+  The new connection plays from its start, and seconds can show twice. The app never
+  leaves out seconds on a guess, because leaving out new ones is a stop.
+- **It brings only old seconds,** or no new picture within 25 s: it isn't shown. The
+  media in hand plays out, then the rules below apply.
 
 - **The next connection is refused, or says that it ends:** it isn't shown. The
   media in hand plays out, then the rules below apply.
@@ -207,6 +221,11 @@ no decoded frame, decoded frames without the position moving, a player that
 didn't answer, one that gave up by itself, or a decoder or sound output that
 failed. It adds the number of decoded frames, and no title or address.
 
+On Android and Android TV, each connection of a channel played straight from its
+stream leaves one line in the device log: how it ended, how long it was open, how
+much it brought, where it started against the last picture shown, and what the app
+did about that. The last two also go to the server with the playback report.
+
 ## Acceptance
 
 1. A skip on a slow device whose picture comes after 40 s: the pill shows from
@@ -278,3 +297,13 @@ failed. It adds the number of decoded frames, and no title or address.
 27. The same channel closes each connection after exactly 72 s: it goes on. A
     72 s clip without a stated length: **This recording has ended** after it has
     played once.
+28. The same channel starts each connection 20 to 50 s before the last picture
+    shown: it goes on with new pictures, in sync with the sound, and no second shows
+    twice. At most the seconds up to the next full picture are missing.
+29. The server starts its clock again with the new connection. It holds the last
+    pictures shown: as in 28. It holds none of them: it plays from its start, without
+    a stop.
+30. The next connection brings only seconds that were already shown: none of them
+    shows, the media in hand plays out, then **Reconnecting**.
+31. The clock inside one connection jumps 10 s ahead: everything after the jump
+    plays.
