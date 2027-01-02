@@ -53,16 +53,15 @@ replacement, focus in the main window doesn't move.
 
 ## Shape, size and place
 
-- The window has no title bar and no border of the system. Radius 12 and a
-  1 px `rgba(255,255,255,.14)` inner line where the system can draw a window
-  with round corners; square where it can't.
+- The window has no title bar and no border of the system. Windows 11 rounds its
+  corners as it does for every window; on Linux and macOS they are square.
 - It has the shape of the video, so there are no black bars. Every edge and
   corner resizes it, and the shape stays. The edge or corner opposite the
   pointer stays where it is.
 - The first time it is 480 wide (a tall video: 480 high), 24 from the right and
   bottom of the free screen area.
 - Smallest: 240 wide, or 100 high for a very wide video. Largest: as much of
-  the screen as the shape allows.
+  the free screen area as the shape allows.
 - The top band moves it: the whole width, 44 high (36 below 340 wide), except
   the two buttons in it. It works with the controls shown or hidden. The window
   goes anywhere and stays where it is left. Nothing snaps.
@@ -192,7 +191,7 @@ unmute**, the slider, **LIVE**, then **Favourite channel** and **Keep on top**.
 
 ## Accessibility
 
-- The window's name is **Picture in picture**, then the title.
+- The window's name is **Picture in picture · [Title]**.
 - Every button has the name in this spec, and the toggles say on or off.
 - With reduced motion the controls appear and go without a fade.
 
